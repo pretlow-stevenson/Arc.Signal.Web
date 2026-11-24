@@ -1,5 +1,5 @@
 {
-  "appVersion" : "1.3.0",
+  "appVersion" : "1.4.0",
   "articles" : [
     {
       "category" : "gettingStarted",
@@ -60,9 +60,9 @@
             "title" : "Choose an app icon"
           },
           {
-            "body" : "In Spectra’s **Settings** → **Preferences**, turn on **Compact Scan view** to replace the illustrated introduction with a compact **Quick Check** card. **General signal checks** groups Quick Check, Area Sweep and Monitor above **Focused Bluetooth checks**. It is off by default. The same checks, measurement choices and access requirements remain available. The choice stays on this iPhone across launches; **Reset Spectra** restores the illustrated view. **Which check should I use?** on the Scan screen opens a short comparison; travel guidance remains in **Guide**.",
+            "body" : "In Spectra’s **Settings** → **Preferences** → **Scan layout**, choose **Compact** for a **Quick Check** card or **Illustrated** for a larger introduction. Compact is the default. In Compact, **General signal checks** groups Quick Check, Area Sweep and Monitor above **Focused Bluetooth checks**. Both layouts offer the same checks, measurement choices and access requirements. Your choice stays on this iPhone across launches. **Reset Spectra** restores Compact. **Which check should I use?** on the Scan screen opens a short comparison. Travel guidance remains in **Guide**.",
             "id" : "compact-scan",
-            "title" : "Choose a compact Scan view"
+            "title" : "Choose your Scan layout"
           },
           {
             "body" : "In Spectra’s iPhone **Settings** → **Preferences**, turn on **Completion haptic** for a short touch when an iPhone check ends. It is off by default and separate from the Watch’s setting. iOS may suppress feedback or the device may not support it. Feedback does not confirm that the session was saved, that coverage was complete, or that an area is safe. Read the completed results and saved status.",
@@ -121,7 +121,7 @@
         "navigationTitle" : "Choose a check",
         "sections" : [
           {
-            "body" : "A 30-second look at nearby broadcasts. Choose Bluetooth, local network, or both.",
+            "body" : "A 30-second look at nearby broadcasts. Choose Bluetooth, local network, or both. Open **Signal breakdown** for counts by type. The finished recap shows what ran and highlights a finding when there’s a supported match.",
             "id" : "quick-check",
             "title" : "Quick Check"
           },
@@ -477,7 +477,7 @@
         "takeaway" : "Use signal strength to compare observations—not to measure distance.",
         "technicalSections" : [
           {
-            "body" : "The live number shows received signal strength (RSSI) in dBm. Less-negative values are stronger: −40 dBm is stronger than −80 dBm. After ten seconds without a reading, the current value is replaced by **No current reading**; the previous value remains time-labeled briefly. Silence does not mean zero signal or prove a device has left. The reference comparison uses the median of up to six recent readings and shows the change in dB, not metres or a bearing. **Technical details** retain the earlier check’s signal evidence.",
+            "body" : "The live number shows received signal strength (RSSI) in dBm. Less-negative values are stronger: −40 dBm is stronger than −80 dBm. After ten seconds without a reading, the current value is replaced by **No current reading**; the previous value remains time-labeled briefly. Silence does not mean zero signal or prove a device has left. With a current reading, **Stable reading**, **Variable reading**, or **Reading needs attention** explains the consistency of reception, not the device’s identity. The reference comparison uses the median of up to six recent readings and shows the change in dB, not metres or a bearing. **Technical details** retain the earlier check’s signal evidence.",
             "id" : "rssi",
             "title" : "The underlying measurement"
           },
@@ -525,7 +525,7 @@
             "title" : "Practice before an unfamiliar-space sweep"
           },
           {
-            "body" : "Some devices produce little detectable magnetic change. Sensor position, distance, shielding, and magnetic accessories can also affect the response. No change does not rule out a device. A speaker’s magnet may cause a local change, but not every speaker or microphone produces a change the phone can resolve at your position. Watch **Actual Field** or **Δ Reference**, not just the saved event count. Confirm that live readings are arriving in **Measurement Details**; an unavailable or stale reading is not a quiet field.",
+            "body" : "Some devices produce little detectable magnetic change. Sensor position, distance, shielding, and magnetic accessories can also affect the response. No change does not rule out a device. A speaker’s magnet may cause a local change, but not every speaker or microphone produces a change the phone can resolve at your position. Watch **Actual Field** or **Δ Reference**, not just the saved event count. Confirm that live readings are arriving in **Measurement Details**; an unavailable or stale reading is not a quiet field. **Last actual field** and **Last reading** label retained values when readings pause or measurement ends.",
             "id" : "quiet-reading",
             "title" : "Near a device, but no change?"
           },
@@ -663,6 +663,11 @@
             "title" : "Give the starting comparison time"
           },
           {
+            "body" : "Keep the phone in one position while monitoring. Folding or unfolding iPhone Duo ends Monitor and records why it ended. Results use your normal saving preference. If saving is off or fails, keep the completed results open and use Save session or the recovery controls. Start a new Monitor once the phone is stationary. Quick Check, Area Sweep and focused Bluetooth checks can continue while the layout changes.",
+            "id" : "duo",
+            "title" : "Using Monitor on iPhone Duo"
+          },
+          {
             "body" : "Baseline signals remain in the retained inventory. A potentially concerning device already present is not cleared or hidden. **New identities recorded** requires a first sighting after this baseline and enough history to establish that the identity was not seen earlier in this Monitor session. A previously seen identity does not become new after a fresh baseline, a quiet period, or inventory eviction. Newly observed does not mean newly arrived, authenticated, or unsafe.",
             "id" : "meaning",
             "title" : "Initially observed does not mean trusted"
@@ -779,7 +784,7 @@
             "title" : "Find a check by day"
           },
           {
-            "body" : "Use **Search sessions** at the bottom of the screen to match saved session names, notes, scan types, and recorded source information. The filter menu narrows by type, collector, or **Imported** status. This searches the session list, not device names or raw evidence inside every capture. A matching recheck can show its original as **Original capture · Context** so the relationship stays clear; that context is not another match and cannot be selected. Clearing search and filters returns to the full library. **Search Guide** in the Guide tab searches help instead.",
+            "body" : "Use **Search sessions** at the bottom of the screen to match saved session names, notes, scan types, and recorded source information. The filter menu narrows by type, collector, or **Imported** status. Turn on **Pinned findings** to find sessions that contain a finding you pinned. A small pin appears beside each of those session names. The search field matches the session list, not device names or raw evidence inside every capture. A matching recheck can show its original as **Original capture · Context** so the relationship stays clear; that context is not another match and cannot be selected. Clearing search and filters returns to the full library. **Search Guide** in the Guide tab searches help instead.",
             "id" : "search",
             "title" : "Find a saved session"
           },
@@ -799,7 +804,7 @@
             "title" : "Review the original capture"
           },
           {
-            "body" : "Open a session and tap the pencil beside its heading to rename it. You can also choose **Rename session** from its list-row menu. Names can be up to 80 characters. Clearing a custom name restores the check-type name. Session notes hold up to 1,000 characters of your own context; they do not become detector evidence. A rename does not change the original scan time.",
+            "body" : "Open a session and tap the pencil beside its heading to rename it. You can also choose **Rename session** from its list-row menu. Names can be up to 80 characters. Clearing a custom name restores the check-type name. Session notes hold up to 1,000 characters of your own context; they do not become detector evidence. Tap **Save** to keep a name or note edit. With unsaved changes, **Cancel** asks before discarding. Dismiss the prompt to keep editing, or choose **Discard changes**. A rename does not change the original scan time.",
             "id" : "names",
             "title" : "Give a session a useful name"
           },
@@ -809,7 +814,7 @@
             "title" : "Keep rechecks with their capture"
           },
           {
-            "body" : "In a saved session, use **Pin** on an individual finding card for a shortcut. For grouped radio results, expand the group or open **Show all signals** to pin one exact identity. You can also open **Details** and use **Your finding review**: choose **Pin finding** or **Add personal note** to record up to 512 characters of your own context. **Unpin finding** removes only the shortcut; clear a personal note and tap **Save** to remove that note. For grouped radio results, choose one exact identity before editing. **Pinned findings** and **Findings with personal notes** open your reviewed records regardless of visible results filters. If rechecking removes a specialist match, its retained personal review stays accessible here as **Not a specialist match**, with no analysis or signal comparison. The separate **Other observed Bluetooth activity** view remains evidence-only. Pins and personal notes do not change recognition, counts, or safety. They are separate from the **Expected** label recorded during a check. A new recheck copies the source session’s current pins and personal notes for identities it retains; each saved copy can then be edited independently. Fresh checks do not inherit them. These local annotations are excluded from JSON, Technical archives, session ZIP collections, and AI explanations; exporting and importing a session does not back them up or restore them.",
+            "body" : "In a saved session, swipe right on an individual finding to reveal **Pin** or **Unpin**. A full swipe performs that action. A blue border and filled pin identify pinned findings. For grouped radio results, expand the group or open **Show all signals** to pin one exact identity. You can also open a finding’s details and use **Your finding review**: choose **Pin finding** or **Add personal note** to record up to 512 characters of your own context. Tap **Save** to keep a personal note. With unsaved changes, **Cancel** asks before discarding. Dismiss the prompt to keep editing, or choose **Discard changes**. **Unpin finding** removes only the shortcut; clear a personal note and tap **Save** to remove that note. For grouped radio results, choose one exact identity before editing. **Pinned findings** and **Findings with personal notes** open your reviewed records regardless of visible results filters. If rechecking removes a specialist match, its retained personal review stays accessible here as **Not a specialist match**, with no analysis or signal comparison. The separate **Other observed Bluetooth activity** view remains evidence-only. Pins and personal notes do not change recognition, counts, or safety. They are separate from the **Expected** label recorded during a check. A new recheck copies the source session’s current pins and personal notes for identities it retains; each saved copy can then be edited independently. Fresh checks do not inherit them. These local annotations are excluded from JSON, Technical archives, session ZIP collections, and AI explanations; exporting and importing a session does not back them up or restore them.",
             "id" : "finding-review",
             "title" : "Keep track of individual findings"
           },
@@ -829,7 +834,7 @@
             "title" : "Your original stays unchanged"
           },
           {
-            "body" : "In a saved recheck with recorded changes, open **What changed?** to compare its previous and updated interpretations. The comparison uses that recheck’s immediate source session, which may itself be a recheck. Each entry keeps its recorded labels and available confidence; **Recorded interpretation details** expands supporting context. **View updated finding** opens that exact saved finding when it is available within the check’s scope. No new scan runs. At most 64 change details are retained; when there are more, the view states how many are shown and how many are unavailable. Skipped records were not reassessed, not confirmed unchanged. If the source was deleted or cannot be loaded, recorded labels remain available, but missing previous confidence and supporting details are not guessed. A new identification is not a newly arrived device, and a match no longer supported does not prove a device left.",
+            "body" : "In a saved recheck with recorded changes, open **What changed?** to compare its previous and updated interpretations. The comparison uses that recheck’s immediate source session, which may itself be a recheck. Each entry keeps its recorded labels and available confidence; **Recorded interpretation details** expands supporting context. Use the change number and session alias to distinguish repeated model labels. **View updated finding** opens that exact saved finding when it is available within the check’s scope. No new scan runs. At most 64 change details are retained; when there are more, the view states how many are shown and how many are unavailable. Skipped records were not reassessed, not confirmed unchanged. If the source was deleted or cannot be loaded, recorded labels remain available, but missing previous confidence and supporting details are not guessed. A new identification is not a newly arrived device, and a match no longer supported does not prove a device left.",
             "id" : "recheck-changes",
             "title" : "Review what changed"
           },
@@ -1227,8 +1232,8 @@
       }
     }
   ],
-  "build" : "1100",
-  "buildIdentifier" : "1D1100",
+  "build" : "1105",
+  "buildIdentifier" : "1E1105",
   "minimumOS" : "iOS 27 or later",
   "minimumWatchOS" : "watchOS 27 or later",
   "privacyPolicyURL" : "https://arcsignal.app/spectra-privacy.html",

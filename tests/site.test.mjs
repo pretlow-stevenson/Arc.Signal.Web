@@ -249,13 +249,13 @@ test('app screenshots have matching dimensions and explicit simulated-data discl
   const provenance = JSON.parse(await readFile(join(root, 'assets/data/spectra-screenshots.json'), 'utf8'));
   assert.equal(provenance.exampleData, true);
   assert.equal(provenance.platform, 'iOS');
-  assert.match(html, /The 1\.3\.0 candidate uses this Home screen; the public App Store version is 1\.2\.0/);
-  assert.match(pages.get('index.html'), /Spectra · 1\.3\.0 candidate · Public: 1\.2\.0/);
+  assert.match(html, /Preview of the 1\.4\.0 Compact layout\. The public App Store version is 1\.3\.1/);
+  assert.match(pages.get('index.html'), /Spectra · 1\.4\.0 preview · Public: 1\.3\.1/);
   const home = provenance.items.find(item => item.id === '01-quick-check');
-  assert.equal(home.captureProducer.bundleBuild, '1099');
-  assert.equal(home.captureProducer.captureMode, 'standard');
-  assert.equal(home.sourcePackage, 'home-1C1099');
-  assert.equal(home.sourceSHA256, 'c7ceb2b158065f865047b9a53a34a9f143650f3d67ab5ceecdb7140e357ca6e6');
+  assert.equal(home.captureProducer.bundleBuild, '1105');
+  assert.equal(home.captureProducer.captureMode, 'compact');
+  assert.equal(home.sourcePackage, 'home-1E1105');
+  assert.equal(home.sourceSHA256, 'b5b55ac27f4ee7ad9a554f621b353456b1c6e7d127af1b9785981dcc5b141dd9');
   assert.match(home.captureProducer.captureProvenanceSHA256, /^[a-f0-9]{64}$/);
   assert.equal(home.captureProducer.captureTestIdentifier, 'AppStoreCaptureTests/testCaptureStandardAndCompactHome()');
   const guide = JSON.parse(await readFile(join(root, 'assets/data/spectra-guide.json'), 'utf8'));
@@ -606,7 +606,7 @@ test('magnetic guidance explains placement, practice, and inconclusive quiet rea
 
 test('website Guide is generated from all native topics with release and support context', async () => {
   const payload = JSON.parse(await readFile(join(root, 'assets/data/spectra-guide.json'), 'utf8'));
-  assert.equal(payload.appVersion, '1.3.0');
+  assert.equal(payload.appVersion, '1.4.0');
   assert.match(payload.build, /^\d{4,}$/);
   assert.match(payload.buildIdentifier, /^\d+[A-Z]+\d{4,}$/);
   assert.ok(payload.buildIdentifier.endsWith(payload.build));

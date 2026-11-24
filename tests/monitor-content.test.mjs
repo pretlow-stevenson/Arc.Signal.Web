@@ -38,15 +38,15 @@ test('public Monitor help follows the native recorded-count and fixed-snapshot c
   ]);
 });
 
-test('candidate Guide is distinguished from public1.2.0 without mislabeling released Monitor controls', async () => {
+test('candidate Guide is distinguished from public 1.3.1 without mislabeling released Monitor controls', async () => {
   const publication = JSON.parse(await text('content/guide-publication.json'));
   const guide = JSON.parse(await text('assets/data/spectra-guide.json'));
   assert.equal(publication.documentationVersion, guide.appVersion);
   assert.equal(publication.documentationBuild, guide.build);
   assert.equal(publication.status, 'release-candidate');
-  assert.equal(publication.publicVersion, '1.2.0');
-  assert.equal(publication.publicBuild, '1093');
-  assert.match(await text('guide.html'), /This Guide covers the 1\.3\.0 release candidate\. The public App Store version is 1\.2\.0/);
+  assert.equal(publication.publicVersion, '1.3.1');
+  assert.equal(publication.publicBuild, '1101');
+  assert.match(await text('guide.html'), /This Guide covers the 1\.4\.0 release candidate\. The public App Store version is 1\.3\.1/);
   const product = plain(await text('spectra.html'));
   for (const phrase of ['New identities recorded', 'excludes identities seen earlier in this Monitor session',
     'fixed snapshot while measurement continues', 'full retained inventory']) {

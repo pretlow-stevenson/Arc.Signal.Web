@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "appVersion": "1.3.0",
+  "appVersion": "1.4.0",
   "sources": {
     "iOS": {
       "appVersion": "1.0.0",
@@ -18,21 +18,21 @@
   "itemSources": {
     "iOS": {
       "01-quick-check": {
-        "appVersion": "1.2.1",
-        "bundleBuild": "1099",
-        "buildIdentifier": "1C1099",
-        "appSourceCommit": "1dbb52cdd48729da2b7e50f4ba7bb84f321f7328",
+        "appVersion": "1.4.0",
+        "bundleBuild": "1105",
+        "buildIdentifier": "1E1105",
+        "appSourceCommit": "5475f953e0aeb97357ca6c636a1c7d0d924cda8c",
         "bundleIdentifier": "dev.arcsignal.Spectra",
         "minimumOSVersion": "27.0",
-        "bundleInfoPlistSHA256": "dd9824933e44119c22775344f6ccd1877802534927488782ccaa7ae76c18bcdf",
-        "bundleExecutableSHA256": "786566e4b3a6d92fa3f3dafdce566059b47c92f67a2470d7e8eb89f5bf998f59",
-        "archiveInputsSHA256": "613a564ad84b2af948724c7e579e4cd03c0f343f31ccc9a94cd3531d0291edff",
-        "captureDevice": "iPhone 17 Pro Max",
-        "captureRuntime": "iOS 27.0 Simulator (24A5423a)",
-        "captureMode": "standard",
+        "bundleInfoPlistSHA256": "f272fbd8bf6d15efc99de649177c7a0d947ff4da0c5f2d5543fcff69046ad87a",
+        "bundleExecutableSHA256": "77c88891ad706b1e859850c83409200fa27e27ba6b1b7699479ec41d2bdaf206",
+        "simulatorDebugImageSHA256": "c87de8c2c72c593fae04245361a5cbdf75551f7720742a8af39b37d164f036ed",
+        "captureDevice": "iPhone 18 Pro Max",
+        "captureRuntime": "iOS 27.2 Simulator",
+        "captureMode": "compact",
         "captureTestIdentifier": "AppStoreCaptureTests/testCaptureStandardAndCompactHome()",
-        "captureTimestamp": 1794152868.254,
-        "captureProvenanceSHA256": "aeb6254beae77ad1dafeb974b8a3b1f6039ce0dc8c053c0daeb753339ba33293"
+        "captureTimestamp": 1795507713.702,
+        "captureProvenanceSHA256": "7684c4dd7a1525dddb595c566bd6863a1faf8e8ee2f9d9a3fe0fcda299cfe78d"
       },
       "05-monitor": {
         "appVersion": "1.1.0",
@@ -48,25 +48,8 @@
       }
     }
   },
-  "reviewedGuideBuild": "1100",
-  "reviewedGuideBuildIdentifier": "1D1100",
-  "reviewedOn": "2026-11-08",
-  "reason": "The 1.3.0 candidate carries the Compact Scan view, General signal checks grouping, short Guide comparison, 27 icon choices and confirmed-icon privacy cover introduced during internal testing. All 527 non-identity runtime inputs match the accepted 1099 source byte-for-byte; only the version/build/train assignments differ in the remaining configuration file. The existing Standard light native Home image and lossless WebP are reused without changing any pixel, file hash or original 1.2.1/1099 producer, binary hash, source, timestamp or capture-provenance binding. Website captions identify applicability to the 1.3.0 candidate rather than claiming a fresh 1100 capture. Public App Store 1.2.0/1093 remains unchanged. Smart Glasses and magnetic Area Sweep retain their actual 1073 producer and bytes; Monitor retains its actual 1084 producer and bytes; Experimental Watch idle/completion retain their actual 1028 producer and bytes. Their reviewed workflows remain representative, not a claim that every historical screen is unchanged. The canonical Guide content is unchanged apart from its three release-identity fields. No image is regenerated, copied or relabeled, and no fresh capture execution is attributed to 1100. All examples remain synthetic and separate from real history. App Review submission and App Store image uploads remain on hold pending the owner product-image decision; this website applicability review does not approve that separate provisional image package. Revalidate at the next Guide build or affected pictured-workflow change. Browser rendering, physical-device timing and hands-on accessibility remain separate checks.",
-  "sourceEquivalence": {
-    "candidateSourceCommit": "3e83895fe5e9ee3896478bc155a24355c7adada6",
-    "candidateSourceFreezeSHA256": "df3db39d60e317ce21a2cbaa824840257ed3afbcbff118a25bbd44680cc0e449",
-    "priorSourceCommit": "1dbb52cdd48729da2b7e50f4ba7bb84f321f7328",
-    "priorArchiveInputsSHA256": "613a564ad84b2af948724c7e579e4cd03c0f343f31ccc9a94cd3531d0291edff",
-    "runtimeInputCount": 528,
-    "unchangedRuntimeInputCount": 527,
-    "changedInputs": [
-      "Configurations/BuildNumber.xcconfig"
-    ],
-    "onlyEffectiveAssignmentChanges": [
-      "SPECTRA_RELEASE_VERSION",
-      "SPECTRA_BUILD_NUMBER",
-      "SPECTRA_RELEASE_TRAIN"
-    ],
-    "freshCapturesAttributedTo1100": 0
-  }
+  "reviewedGuideBuild": "1105",
+  "reviewedGuideBuildIdentifier": "1E1105",
+  "reviewedOn": "2026-11-24",
+  "reason": "The new Home image shows the default Compact layout from the 1.4.0 source. The older examples show existing scan and Watch workflows and retain their original capture identities. Example measurements are labeled outside the images."
 }

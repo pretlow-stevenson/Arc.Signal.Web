@@ -16,7 +16,7 @@ this is not access control. Keep it crawlable so search engines can read that di
 
 ## Development
 
-November 8 candidate identity alignment: the native-derived Guide describes 1.3.0 / 1D1100 from frozen source `3e83895fe5e9ee3896478bc155a24355c7adada6`, while the verified public App Store version remains 1.2.0 / 1093. The canonical Guide changes only its version, build and public build-identifier fields from the accepted 1099 export. All 527 non-identity runtime inputs match 1099; only the three effective release-identity assignments differ in the remaining configuration file. The website preserves its genuine 1.2.1/1099 Standard Home image producer and every image byte, including all historical feature/Watch sources. Visible candidate captions describe applicability without implying a fresh 1100 capture. App Review submission and App Store screenshot uploads remain on hold pending the owner product-image decision; the separate reference package is provisional. Website publication updates candidate documentation only and does not establish app submission, approval or public release.
+The 1.4.0 preview Guide and Compact Home screenshot correspond to build 1E1105 from `5475f953e0aeb97357ca6c636a1c7d0d924cda8c`. The public App Store version is 1.3.1 / 1D1101. The remaining images retain their original capture provenance.
 
 Build 1B1086 alignment (October 21, New York): the native-derived Guide and
 Findings/Monitor support distinguish the comparison-to-date **New identities
