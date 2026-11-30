@@ -159,7 +159,8 @@ async function rendererFixture(t) {
   const manifest = JSON.parse(await text('content/support/articles.json'));
   for (const file of ['scripts/render-support.mjs', 'scripts/site-files.mjs', 'scripts/guide-inline.mjs',
     'assets/css/site.css', 'assets/css/guide.css',
-    'spectra.html', 'content/support/articles.json', ...manifest.map(item => item.file), ...supportDocuments]) {
+    'spectra.html', 'content/support/articles.json', 'content/support/supplemental.json',
+    ...manifest.map(item => item.file), ...supportDocuments]) {
     await mkdir(dirname(join(directory, file)), { recursive: true });
     await copyFile(join(root, file), join(directory, file));
   }
@@ -167,6 +168,28 @@ async function rendererFixture(t) {
 }
 const checkFixture = directory => spawnSync(process.execPath, ['scripts/render-support.mjs', '--check'], {
   cwd: directory, encoding: 'utf8', timeout: 15_000,
+});
+
+test('support check rejects stale supplemental mirrors without repairing or changing pages', async t => {
+  const { directory } = await rendererFixture(t);
+  const file = join(directory, 'content/support/supplemental.json');
+  const original = JSON.parse(await readFile(file, 'utf8'));
+  const altered = structuredClone(original);
+  altered[1].html += '<p>Stale fixture</p>';
+  const stale = JSON.stringify(altered, null, 2) + '\n';
+  await writeFile(file, stale);
+  const page = await readFile(join(directory, 'help/contact.html'));
+  const check = checkFixture(directory);
+  assert.notEqual(check.status, 0);
+  assert.match(check.stderr, /Stale supplemental support mirror/);
+  assert.equal(await readFile(file, 'utf8'), stale);
+  assert.deepEqual(await readFile(join(directory, 'help/contact.html')), page);
+  const rendered = spawnSync(process.execPath, ['scripts/render-support.mjs'], {
+    cwd: directory, encoding: 'utf8', timeout: 15_000,
+  });
+  assert.equal(rendered.status, 0, rendered.stdout + rendered.stderr);
+  assert.deepEqual(JSON.parse(await readFile(file, 'utf8')), original);
+  assert.equal(checkFixture(directory).status, 0);
 });
 
 test('support check fails closed on missing, duplicate and source-path-substituted inventory entries', async t => {

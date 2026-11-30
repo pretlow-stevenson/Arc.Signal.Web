@@ -125,10 +125,24 @@ ${contact}`;
 
 if(process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href){
   const pages=await renderSupport();
+  const articles=await supportSources();
+  const mirrors=JSON.parse(await readFile(join(root,'content/support/supplemental.json'),'utf8'));
+  if(!Array.isArray(mirrors) || JSON.stringify(mirrors.map(item=>item.source))
+    !== JSON.stringify(['magnetic','monitoring','travel,limitations','troubleshooting'])) {
+    throw new Error('Unexpected supplemental support inventory');
+  }
+  const updatedMirrors=await Promise.all(mirrors.map(async item=>{
+    const matches=articles.filter(article=>article.title===item.title);
+    if(matches.length!==1) throw new Error('Supplemental support title must identify one canonical manuscript');
+    return {...item,html:(await readFile(join(root,matches[0].file),'utf8')).trim()};
+  }));
+  const mirrorJSON=JSON.stringify(updatedMirrors,null,2)+'\n';
   if(process.argv.includes('--check')){
+    if(await readFile(join(root,'content/support/supplemental.json'),'utf8')!==mirrorJSON) throw new Error('Stale supplemental support mirror');
     for(const [file,html] of pages) if(await readFile(join(root,file),'utf8')!==html) throw new Error('Stale support page '+file);
   }else{
     await mkdir(join(root,'help'),{recursive:true});
+    await writeFile(join(root,'content/support/supplemental.json'),mirrorJSON);
     for(const [file,html] of pages) await writeFile(join(root,file),html);
   }
 }

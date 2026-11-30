@@ -54,7 +54,7 @@ test('import is previewed and explicitly confirmed, not an automatic fresh captu
     'Review the original capture time', 'then confirm the import', 'no unzipping is needed',
     'Cancel leaves history unchanged', 'Analysis JSON', 'Reduced identifying information',
     'validation and saving run on device', 'separate from the original collector and capture date',
-    'does not discard the open results']) assert.ok(preview.includes(phrase), phrase);
+    'preserves the open results']) assert.ok(preview.includes(phrase), phrase);
   const privacy = section('privacy', 'import');
   assert.match(privacy, /not a fresh measurement or authenticated capture/);
   assert.match(privacy, /names, notes, collector details, and any location remain claims/);

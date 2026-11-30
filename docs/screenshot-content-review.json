@@ -1,12 +1,16 @@
 {
   "schemaVersion": 2,
-  "appVersion": "1.3.0",
+  "appVersion": "1.4.2",
   "sources": {
     "iOS": {
-      "appVersion": "1.0.0",
-      "bundleBuild": "1073",
-      "buildIdentifier": "1A1073",
-      "appSourceCommit": "5259e8ea0a0814c5272f8e0383cec7ca27984caf"
+      "appVersion": "1.4.2",
+      "bundleBuild": "1107",
+      "buildIdentifier": "1E1107",
+      "appSourceCommit": "bafc9a3f515e47a6fb464ae5a31055631f9e3add",
+      "bundleInfoPlistSHA256": "6e16d8a2adb4e9d5151ddccf687591739f8359d91e2973040ad1903cc323a9ea",
+      "bundleExecutableSHA256": "90a8e923376d59416a36a78f5047ca8b04d8b3424bfd5d85a1a2d08506b7815f",
+      "bundleDebugRuntimeSHA256": "c668ab64408a9d8a9bb1f03849429d806b73ae7b45b4fad35c821b8613959c26",
+      "runtimeInputManifestSHA256": "98111183470ed5d232f51a0c3486b2a849606cc1d906c8fc6f71af18f98472ad"
     },
     "watchOS": {
       "appVersion": "1.0.0",
@@ -16,57 +20,40 @@
     }
   },
   "itemSources": {
-    "iOS": {
-      "01-quick-check": {
-        "appVersion": "1.2.1",
-        "bundleBuild": "1099",
-        "buildIdentifier": "1C1099",
-        "appSourceCommit": "1dbb52cdd48729da2b7e50f4ba7bb84f321f7328",
-        "bundleIdentifier": "dev.arcsignal.Spectra",
+    "watchOS": {
+      "watch-complete": {
+        "appVersion": "1.4.2",
+        "bundleBuild": "1107",
+        "buildIdentifier": "1E1107",
+        "appSourceCommit": "bafc9a3f515e47a6fb464ae5a31055631f9e3add",
+        "bundleIdentifier": "dev.arcsignal.Spectra.watchkitapp",
         "minimumOSVersion": "27.0",
-        "bundleInfoPlistSHA256": "dd9824933e44119c22775344f6ccd1877802534927488782ccaa7ae76c18bcdf",
-        "bundleExecutableSHA256": "786566e4b3a6d92fa3f3dafdce566059b47c92f67a2470d7e8eb89f5bf998f59",
-        "archiveInputsSHA256": "613a564ad84b2af948724c7e579e4cd03c0f343f31ccc9a94cd3531d0291edff",
-        "captureDevice": "iPhone 17 Pro Max",
-        "captureRuntime": "iOS 27.0 Simulator (24A5423a)",
-        "captureMode": "standard",
-        "captureTestIdentifier": "AppStoreCaptureTests/testCaptureStandardAndCompactHome()",
-        "captureTimestamp": 1794152868.254,
-        "captureProvenanceSHA256": "aeb6254beae77ad1dafeb974b8a3b1f6039ce0dc8c053c0daeb753339ba33293"
-      },
-      "05-monitor": {
-        "appVersion": "1.1.0",
-        "bundleBuild": "1084",
-        "buildIdentifier": "1B1084",
-        "appSourceCommit": "6bc11baa2bc10e42735f2728020d6d2d7be763b2",
-        "runtimeSourceCommit": "0e1cdfae8964f3afb626b1ccafbdb9ff0fe786cb",
-        "bundleIdentifier": "dev.arcsignal.Spectra",
-        "minimumOSVersion": "27.0",
-        "bundleInfoPlistSHA256": "93d5fa185d2e8a1275c24a614f841bc8f70d8d455992434169778e124b3dd871",
-        "captureDevice": "iPhone 17 Pro Max",
-        "captureRuntime": "iOS 27.0 Simulator; Xcode 27.1; Build version 27A9275"
+        "bundleInfoPlistSHA256": "949ed18895344166710d25204e5c5061ed5212a359cdb5796ba2f66c5c58de60",
+        "bundleExecutableSHA256": "534c8e3df5dddea5af915a422e64308a82daa344e0df7967d18f424a80f1c66d",
+        "bundleDebugRuntimeSHA256": "913afbff13ca78508aa70d555049598dfc433370a9ef11f3e1b05ead4efbfc5c",
+        "captureDevice": "Apple Watch SE 3 (44mm)",
+        "captureRuntime": "watchOS 27.2 (24S118) Simulator; Xcode 27.2 (27B52); arm64",
+        "captureTimestamp": 1796023167.068608,
+        "captureMethod": "xcrun simctl io screenshot",
+        "launchArguments": [
+          "--watch-example-complete",
+          "--watch-capture-preview",
+          "--watch-handoff-added"
+        ],
+        "statusBarTimeOverride": "Unsupported by watchOS Simulator; native system clock retained.",
+        "fixtureDisclosure": "Simulator-only completion and handoff fixture. Example data remains visible. Added to Sessions on iPhone is a display example, not a connectivity test. Bluetooth identities are not confirmed device counts.",
+        "runtimeInputManifestSHA256": "98111183470ed5d232f51a0c3486b2a849606cc1d906c8fc6f71af18f98472ad"
       }
     }
   },
-  "reviewedGuideBuild": "1100",
-  "reviewedGuideBuildIdentifier": "1D1100",
-  "reviewedOn": "2026-11-08",
-  "reason": "The 1.3.0 candidate carries the Compact Scan view, General signal checks grouping, short Guide comparison, 27 icon choices and confirmed-icon privacy cover introduced during internal testing. All 527 non-identity runtime inputs match the accepted 1099 source byte-for-byte; only the version/build/train assignments differ in the remaining configuration file. The existing Standard light native Home image and lossless WebP are reused without changing any pixel, file hash or original 1.2.1/1099 producer, binary hash, source, timestamp or capture-provenance binding. Website captions identify applicability to the 1.3.0 candidate rather than claiming a fresh 1100 capture. Public App Store 1.2.0/1093 remains unchanged. Smart Glasses and magnetic Area Sweep retain their actual 1073 producer and bytes; Monitor retains its actual 1084 producer and bytes; Experimental Watch idle/completion retain their actual 1028 producer and bytes. Their reviewed workflows remain representative, not a claim that every historical screen is unchanged. The canonical Guide content is unchanged apart from its three release-identity fields. No image is regenerated, copied or relabeled, and no fresh capture execution is attributed to 1100. All examples remain synthetic and separate from real history. App Review submission and App Store image uploads remain on hold pending the owner product-image decision; this website applicability review does not approve that separate provisional image package. Revalidate at the next Guide build or affected pictured-workflow change. Browser rendering, physical-device timing and hands-on accessibility remain separate checks.",
+  "reviewedGuideBuild": "1107",
+  "reviewedGuideBuildIdentifier": "1E1107",
+  "reviewedOn": "2026-11-30",
+  "reason": "All four iPhone gallery images are fresh native 1.4.2/1107 captures. Compact Home contains no measured results. Smart Glasses, magnetic Area Sweep and Monitor use intentionally simulated measurement fixtures, with the site disclosure retained. Each frame records its actual test, timestamp and observed light appearance. The exact 407 runtime input digests match frozen source bafc9a3f515e47a6fb464ae5a31055631f9e3add. The Info.plist, executable stub, separate Debug runtime and input-manifest hashes identify the producing build. Watch completion is refreshed from that candidate embedded Watch app on Apple Watch SE 3 (44mm), watchOS27.2 Simulator, using the existing explicit completion and Added-to-Sessions display fixtures. Its Example data label remains visible. Clock override is unsupported on watchOS, so the native clock is retained. The Watch Start image and frame remain byte-identical to their actual historical 1028 producer. Start controls and capture scope remain accurate. App Store Watch Start and Header are outside this website replacement and remain preserved. Every converted image passed exact decoded-pixel equality. These screenshots establish UI appearance and fixture behavior, without claiming physical radio, WatchConnectivity or hands-on accessibility validation.",
   "sourceEquivalence": {
-    "candidateSourceCommit": "3e83895fe5e9ee3896478bc155a24355c7adada6",
-    "candidateSourceFreezeSHA256": "df3db39d60e317ce21a2cbaa824840257ed3afbcbff118a25bbd44680cc0e449",
-    "priorSourceCommit": "1dbb52cdd48729da2b7e50f4ba7bb84f321f7328",
-    "priorArchiveInputsSHA256": "613a564ad84b2af948724c7e579e4cd03c0f343f31ccc9a94cd3531d0291edff",
-    "runtimeInputCount": 528,
-    "unchangedRuntimeInputCount": 527,
-    "changedInputs": [
-      "Configurations/BuildNumber.xcconfig"
-    ],
-    "onlyEffectiveAssignmentChanges": [
-      "SPECTRA_RELEASE_VERSION",
-      "SPECTRA_BUILD_NUMBER",
-      "SPECTRA_RELEASE_TRAIN"
-    ],
-    "freshCapturesAttributedTo1100": 0
+    "candidateSourceCommit": "bafc9a3f515e47a6fb464ae5a31055631f9e3add",
+    "runtimeInputCount": 407,
+    "unchangedRuntimeInputCount": 407,
+    "runtimeInputManifestSHA256": "98111183470ed5d232f51a0c3486b2a849606cc1d906c8fc6f71af18f98472ad"
   }
 }

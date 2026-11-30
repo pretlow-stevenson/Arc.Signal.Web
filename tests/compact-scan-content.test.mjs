@@ -7,27 +7,35 @@ const text=file=>readFile(join(root,file),'utf8');
 const guide=JSON.parse(await text('assets/data/spectra-guide.json'));
 const setup=guide.articles.find(x=>x.content.id==='setup').content;
 
-test('candidate Guide describes the Compact-only grouping without changing measurement access',async()=>{
+test('candidate Guide describes the default Compact layout and keeps Illustrated available',async()=>{
   const compact=setup.sections.find(x=>x.id==='compact-scan').body;
-  for(const phrase of ['**Settings** → **Preferences**','**Compact Scan view**','**General signal checks**',
-    'groups Quick Check, Area Sweep and Monitor above **Focused Bluetooth checks**',
-    'off by default','same checks, measurement choices and access requirements',
-    'across launches','**Reset Spectra**','**Which check should I use?**','travel guidance remains']){
+  for(const phrase of ['**Settings** → **Preferences** → **Scan layout**','**Compact**','**Illustrated**',
+    'Compact is the default','**General signal checks** groups Quick Check, Area Sweep and Monitor',
+    '**Focused Bluetooth checks**','same checks, measurement choices and access requirements',
+    'across launches','**Reset Spectra** restores Compact','**Which check should I use?**']){
     assert.ok(compact.includes(phrase),phrase);
   }
   const support=await text('help/getting-started.html');
-  assert.match(support,/1\.3\.0 candidate Guide/);
-  assert.match(support,/public App Store version is 1\.2\.0/);
-  assert.match(support,/General signal checks/);
+  assert.match(support,/<strong>Settings → Preferences → Scan layout<\/strong>/);
+  assert.match(support,/<strong>Compact<\/strong> is the default for fresh installs/);
+  assert.match(support,/existing layout choices carry over/);
   const publication=JSON.parse(await text('content/guide-publication.json'));
-  const review=JSON.parse(await text('docs/screenshot-content-review.json'));
-  assert.deepEqual(publication.holds,{appReviewSubmission:true,appStoreScreenshotUploads:true});
   assert.equal(publication.documentationVersion,guide.appVersion);
   assert.equal(publication.documentationBuild,guide.build);
-  assert.equal(review.sourceEquivalence.candidateSourceCommit,publication.nativeSourceCommit);
   assert.match(publication.nativeSourceCommit,/^[a-f0-9]{40}$/);
-  assert.equal(review.sourceEquivalence.unchangedRuntimeInputCount,527);
-  assert.equal(review.sourceEquivalence.freshCapturesAttributedTo1100,0);
+});
+
+test('Quick Check recap and saved pin help describe the candidate features accurately',async()=>{
+  const product=await text('spectra.html');
+  const findings=await text('help/findings.html');
+  const sessions=await text('help/sessions.html');
+  assert.match(product,/The recap shows which measurements ran and can highlight a finding with a supported possible match/);
+  assert.match(findings,/When a supported match is available, the recap can highlight one finding/);
+  assert.match(product,/Swipe right on an individual saved finding/);
+  assert.match(sessions,/Swipe right on an individual finding in a saved session to reveal <strong>Pin<\/strong> or <strong>Unpin<\/strong>/);
+  assert.match(sessions,/<strong>Pinned findings<\/strong> filter to find sessions that contain a pin/);
+  assert.match(sessions,/Finding pins and personal finding notes stay on this iPhone and are excluded from exports/);
+  assert.doesNotMatch(product,/iPhone Duo|unfolded|split panes/i);
 });
 
 test('the short mode comparison remains complete without empty reference blocks',async()=>{

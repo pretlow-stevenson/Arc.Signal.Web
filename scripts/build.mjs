@@ -17,7 +17,8 @@ if (suites.length === 0) throw new Error('No website regression suites found');
 // Inheriting node:test's worker marker can skip all suites and falsely succeed.
 const regressionEnvironment = { ...process.env };
 delete regressionEnvironment.NODE_TEST_CONTEXT;
-const result = spawnSync(process.execPath, ['--test', ...suites], {
+// Keep suite workers sequential so local publication checks have predictable CPU use.
+const result = spawnSync(process.execPath, ['--test', '--test-concurrency=1', ...suites], {
   cwd: root, stdio: 'inherit', env: regressionEnvironment,
 });
 if (result.error || result.status !== 0) process.exit(1);

@@ -49,8 +49,15 @@ function assertCaptureReview(review, provenance, guide) {
   for (const key of ['appVersion', 'bundleBuild', 'buildIdentifier', 'appSourceCommit']) {
     assert.equal(source[key], provenance[key], `${provenance.platform}: reviewed ${key}`);
   }
+  if (provenance.platform === 'iOS') {
+    assert.equal(provenance.bundleIdentifier, 'dev.arcsignal.Spectra');
+    for (const key of ['bundleInfoPlistSHA256', 'bundleExecutableSHA256', 'bundleDebugRuntimeSHA256', 'runtimeInputManifestSHA256']) {
+      assert.match(provenance[key], /^[a-f0-9]{64}$/);
+      assert.equal(source[key], provenance[key], `iOS: reviewed ${key}`);
+    }
+  }
   const overrides = provenance.items?.filter(item => item.captureProducer) ?? [];
-  assert.deepEqual(overrides.map(item => item.id), provenance.platform === 'iOS' ? ['01-quick-check', '05-monitor'] : []);
+  assert.deepEqual(overrides.map(item => item.id), provenance.platform === 'watchOS' ? ['watch-complete'] : []);
   for (const item of overrides) {
     const accepted = review.itemSources?.[provenance.platform]?.[item.id];
     assert.ok(accepted, `${item.id}: explicit replacement review`);
@@ -249,15 +256,19 @@ test('app screenshots have matching dimensions and explicit simulated-data discl
   const provenance = JSON.parse(await readFile(join(root, 'assets/data/spectra-screenshots.json'), 'utf8'));
   assert.equal(provenance.exampleData, true);
   assert.equal(provenance.platform, 'iOS');
-  assert.match(html, /The 1\.3\.0 candidate uses this Home screen; the public App Store version is 1\.2\.0/);
-  assert.match(pages.get('index.html'), /Spectra · 1\.3\.0 candidate · Public: 1\.2\.0/);
+  assert.match(html, /Preview of the 1\.4\.2 candidate\. The public App Store version is 1\.4\.1/);
+  assert.match(pages.get('index.html'), /Spectra · 1\.4\.2 preview · Public: 1\.4\.1/);
   const home = provenance.items.find(item => item.id === '01-quick-check');
-  assert.equal(home.captureProducer.bundleBuild, '1099');
-  assert.equal(home.captureProducer.captureMode, 'standard');
-  assert.equal(home.sourcePackage, 'home-1C1099');
-  assert.equal(home.sourceSHA256, 'c7ceb2b158065f865047b9a53a34a9f143650f3d67ab5ceecdb7140e357ca6e6');
-  assert.match(home.captureProducer.captureProvenanceSHA256, /^[a-f0-9]{64}$/);
-  assert.equal(home.captureProducer.captureTestIdentifier, 'AppStoreCaptureTests/testCaptureStandardAndCompactHome()');
+  assert.equal(provenance.appVersion, '1.4.2');
+  assert.equal(provenance.bundleBuild, '1107');
+  assert.equal(provenance.buildIdentifier, '1E1107');
+  assert.equal(provenance.bundleIdentifier, 'dev.arcsignal.Spectra');
+  assert.equal(provenance.bundleInfoPlistSHA256, '6e16d8a2adb4e9d5151ddccf687591739f8359d91e2973040ad1903cc323a9ea');
+  assert.equal(provenance.bundleExecutableSHA256, '90a8e923376d59416a36a78f5047ca8b04d8b3424bfd5d85a1a2d08506b7815f');
+  assert.equal(provenance.bundleDebugRuntimeSHA256, 'c668ab64408a9d8a9bb1f03849429d806b73ae7b45b4fad35c821b8613959c26');
+  assert.equal(provenance.runtimeInputManifestSHA256, '98111183470ed5d232f51a0c3486b2a849606cc1d906c8fc6f71af18f98472ad');
+  assert.equal(home.sourceSHA256, '0db132428a2fe602af82236fda6522235054d63ba824b7442e1e20e20d75438b');
+  assert.equal(home.captureTestIdentifier, 'Marketing142CaptureTests/testCaptureCompactHome()');
   const guide = JSON.parse(await readFile(join(root, 'assets/data/spectra-guide.json'), 'utf8'));
   if (provenance.bundleBuild !== guide.build) {
     // A release not changing pictured screens can retain accurate imagery without falsifying its
@@ -269,11 +280,16 @@ test('app screenshots have matching dimensions and explicit simulated-data discl
   }
   assertCaptureIdentity(provenance);
   assert.equal(provenance.minimumOSVersion, '27.0');
+  const publication = JSON.parse(await readFile(join(root, 'content/guide-publication.json'), 'utf8'));
+  assert.equal(provenance.appSourceCommit, publication.nativeSourceCommit);
   assert.match(provenance.bundleInfoPlistSHA256, /^[a-f0-9]{64}$/);
   assert.match(provenance.appSourceCommit, /^[a-f0-9]{40}$/);
   assert.match(provenance.transformation, /Lossless WebP/);
   assert.deepEqual(provenance.items.map(item => item.id), ['01-quick-check', '02-smart-glasses', '03-magnetic-sweep', '05-monitor']);
   for (const item of provenance.items) {
+    assert.equal(item.appearance, 'light');
+    assert.ok(Number.isFinite(item.captureTimestamp) && item.captureTimestamp > 0);
+    assert.match(item.captureTestIdentifier, /^[A-Za-z0-9_]+\/[A-Za-z0-9_]+\(\)$/);
     assert.match(item.output, /^assets\/images\/spectra-[a-z-]+\.webp$/);
     const image = await readFile(join(root, item.output));
     assert.equal(image.subarray(0, 4).toString(), 'RIFF');
@@ -405,14 +421,18 @@ test('platform capture reviews reject stale releases and altered provenance', as
       assert.throws(() => assertCaptureReview(inconsistentReview, { ...provenance, buildIdentifier: value }, guide));
     }
   }
-  const monitor = ios.items.find(item => item.id === '05-monitor');
-  assert.ok(readme.includes(`Monitor alone is version ${monitor.captureProducer.appVersion} / ${monitor.captureProducer.buildIdentifier} / ${monitor.captureProducer.bundleBuild}`));
-  const changedProducer = structuredClone(ios);
+  const watch = JSON.parse(await readFile(join(root, 'assets/data/spectra-watch-screenshots.json'), 'utf8'));
+  const changedProducer = structuredClone(watch);
   changedProducer.items.at(-1).captureProducer.bundleBuild = '1086';
   assert.throws(() => assertCaptureReview(review, changedProducer, guide));
   const missingReview = structuredClone(review);
-  delete missingReview.itemSources.iOS['05-monitor'];
-  assert.throws(() => assertCaptureReview(missingReview, ios, guide));
+  delete missingReview.itemSources.watchOS['watch-complete'];
+  assert.throws(() => assertCaptureReview(missingReview, watch, guide));
+  for (const key of ['bundleInfoPlistSHA256', 'bundleExecutableSHA256', 'bundleDebugRuntimeSHA256', 'runtimeInputManifestSHA256']) {
+    const altered = structuredClone(review);
+    altered.sources.iOS[key] = 'a'.repeat(64);
+    assert.throws(() => assertCaptureReview(altered, ios, guide), `iOS: altered ${key}`);
+  }
 });
 
 test('Spectra product wordmark preserves approved pixels and accessible placement', async () => {
@@ -606,7 +626,7 @@ test('magnetic guidance explains placement, practice, and inconclusive quiet rea
 
 test('website Guide is generated from all native topics with release and support context', async () => {
   const payload = JSON.parse(await readFile(join(root, 'assets/data/spectra-guide.json'), 'utf8'));
-  assert.equal(payload.appVersion, '1.3.0');
+  assert.equal(payload.appVersion, '1.4.2');
   assert.match(payload.build, /^\d{4,}$/);
   assert.match(payload.buildIdentifier, /^\d+[A-Z]+\d{4,}$/);
   assert.ok(payload.buildIdentifier.endsWith(payload.build));

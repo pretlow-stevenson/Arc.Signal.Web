@@ -41,6 +41,65 @@ test('capture importers reject missing or contradictory identity before publicat
   assert.deepEqual(await readFile(join(root, 'spectra.html')), before);
 });
 
+test('explicit candidate capture packages keep the organization identity separate from the historical default', async t => {
+  const directory = await mkdtemp(join(tmpdir(), 'arc-signal-candidate-input-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const legacy = join(directory, 'docs/release/app-store-assets/en-US');
+  const candidate = join(directory, 'candidate-gallery');
+  await mkdir(legacy, { recursive: true });
+  await mkdir(candidate);
+  const before = await readFile(join(root, 'assets/data/spectra-screenshots.json'));
+  const sha = 'a'.repeat(40);
+  const legacyBuild = { appSourceCommit: sha, appVersion: '1.0.0', bundleBuild: '1020', buildIdentifier: '1A1020',
+    bundleIdentifier: 'com.arcsignal.Spectra', minimumOSVersion: '27.0', bundleInfoPlistSHA256: 'b'.repeat(64) };
+  for (const path of [legacy, candidate]) {
+    await writeFile(join(path, 'manifest.json'), JSON.stringify({ appSourceCommit: sha, exampleData: true }));
+    await writeFile(join(path, 'capture-build.json'), JSON.stringify(legacyBuild));
+  }
+  const invoke = (...args) => spawnSync(process.execPath, [join(root, 'scripts/import-spectra-captures.mjs'), directory, ...args]);
+  for (const empty of ['', '   ', '\t']) {
+    const result = invoke(empty);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr.toString(), /Pass the Spectra repository path/);
+    assert.doesNotMatch(result.stderr.toString(), /git failed/);
+  }
+  // A valid historical identity passes provenance and then stops at the absent
+  // Git object, before image tools or website mutations can run.
+  assert.match(invoke().stderr.toString(), /git failed/);
+  assert.match(invoke(candidate).stderr.toString(), /Invalid captured build provenance/);
+  const candidateBuild = { ...legacyBuild, appVersion: '1.4.2', bundleBuild: '1107', buildIdentifier: '1E1107',
+    bundleIdentifier: 'dev.arcsignal.Spectra', bundleExecutableSHA256: 'c'.repeat(64),
+    bundleDebugRuntimeSHA256: 'd'.repeat(64), runtimeInputManifestSHA256: 'e'.repeat(64) };
+  const candidateManifest = { appSourceCommit: sha, exampleData: true,
+    items: ['01-quick-check', '02-smart-glasses', '03-magnetic-sweep', '05-monitor'].map(id => ({
+      id, capture: `captures/${id}.png`, captureSHA256: 'f'.repeat(64), appearance: 'light',
+      captureTestIdentifier: 'ExampleCaptureTests/testCapture()', captureTimestamp: 1796000000 })) };
+  await writeFile(join(candidate, 'manifest.json'), JSON.stringify(candidateManifest));
+  await writeFile(join(candidate, 'capture-build.json'), JSON.stringify(candidateBuild));
+  assert.match(invoke(candidate).stderr.toString(), /git failed/);
+  for (const patch of [{ appSourceCommit: 'c'.repeat(40) }, { bundleIdentifier: 'other.example.App' },
+    { buildIdentifier: '1E1106' }, { minimumOSVersion: '26.0' }, { bundleInfoPlistSHA256: undefined },
+    { bundleExecutableSHA256: undefined }, { bundleDebugRuntimeSHA256: 'invalid' }, { runtimeInputManifestSHA256: '' },
+    ...['bundleExecutableSHA256', 'bundleDebugRuntimeSHA256', 'runtimeInputManifestSHA256']
+      .map(key => ({ [key]: ['c'.repeat(64)] }))]) {
+    await writeFile(join(candidate, 'capture-build.json'), JSON.stringify({ ...candidateBuild, ...patch }));
+    assert.match(invoke(candidate).stderr.toString(), /Invalid captured build provenance/);
+  }
+  await writeFile(join(candidate, 'capture-build.json'), JSON.stringify(candidateBuild));
+  for (const patch of [{ captureTestIdentifier: ['ExampleCaptureTests/testCapture()'] },
+    { captureSHA256: ['f'.repeat(64)] }, { captureTimestamp: '1796000000' }, { appearance: ['light'] }]) {
+    const altered = structuredClone(candidateManifest);
+    Object.assign(altered.items.at(-1), patch);
+    await writeFile(join(candidate, 'manifest.json'), JSON.stringify(altered));
+    const result = invoke(candidate);
+    assert.match(result.stderr.toString(), /Invalid candidate capture metadata: 05-monitor/);
+    assert.doesNotMatch(result.stderr.toString(), /git failed/);
+  }
+  await writeFile(join(legacy, 'capture-build.json'), JSON.stringify(candidateBuild));
+  assert.match(invoke().stderr.toString(), /Invalid captured build provenance/);
+  assert.deepEqual(await readFile(join(root, 'assets/data/spectra-screenshots.json')), before);
+});
+
 test('historical single Monitor replacement preserves unrelated records and rejects producer/hash/order drift', async () => {
   // This importer accepts only the reviewed pre-1099 gallery. New Home captures
   // must not weaken its historical producer/hash guard or depend on live data.
