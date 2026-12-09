@@ -7,18 +7,21 @@ const text=file=>readFile(join(root,file),'utf8');
 const guide=JSON.parse(await text('assets/data/spectra-guide.json'));
 const setup=guide.articles.find(x=>x.content.id==='setup').content;
 
-test('candidate Guide describes the default Compact layout and keeps Illustrated available',async()=>{
+test('candidate Guide describes the default Illustrated layout and keeps Compact available',async()=>{
   const compact=setup.sections.find(x=>x.id==='compact-scan').body;
   for(const phrase of ['**Settings** → **Preferences** → **Scan layout**','**Compact**','**Illustrated**',
-    'Compact is the default','**General signal checks** groups Quick Check, Area Sweep and Monitor',
+    'Illustrated is the default','**General signal checks** groups Quick Check, Area Sweep and Monitor',
     '**Focused Bluetooth checks**','same checks, measurement choices and access requirements',
-    'across launches','**Reset Spectra** restores Compact','**Which check should I use?**']){
+    'across launches','**Reset Spectra** restores Illustrated','**Which check should I use?**']){
     assert.ok(compact.includes(phrase),phrase);
   }
   const support=await text('help/getting-started.html');
   assert.match(support,/<strong>Settings → Preferences → Scan layout<\/strong>/);
-  assert.match(support,/<strong>Compact<\/strong> is the default for fresh installs/);
+  assert.match(support,/<strong>Illustrated<\/strong> is the default for fresh installs/);
   assert.match(support,/existing layout choices carry over/);
+  assert.match(support,/when Wi-Fi is connected, choose <strong>Show Wi-Fi name<\/strong>/);
+  assert.match(support,/The name replaces the button once available/);
+  assert.match(support,/does not request coordinates for this action/);
   const publication=JSON.parse(await text('content/guide-publication.json'));
   assert.equal(publication.documentationVersion,guide.appVersion);
   assert.equal(publication.documentationBuild,guide.build);

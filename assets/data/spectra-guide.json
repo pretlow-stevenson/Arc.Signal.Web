@@ -60,7 +60,7 @@
             "title" : "Choose an app icon"
           },
           {
-            "body" : "In Spectra’s **Settings** → **Preferences** → **Scan layout**, choose **Compact** for a **Quick Check** card or **Illustrated** for a larger introduction. Compact is the default. In Compact, **General signal checks** groups Quick Check, Area Sweep and Monitor above **Focused Bluetooth checks**. Both layouts offer the same checks, measurement choices and access requirements. Your choice stays on this iPhone across launches. **Reset Spectra** restores Compact. **Which check should I use?** on the Scan screen opens a short comparison. Travel guidance remains in **Guide**.",
+            "body" : "In Spectra’s **Settings** → **Preferences** → **Scan layout**, choose **Compact** for a **Quick Check** card or **Illustrated** for a larger introduction. Illustrated is the default. In Compact, **General signal checks** groups Quick Check, Area Sweep and Monitor above **Focused Bluetooth checks**. Both layouts offer the same checks, measurement choices and access requirements. Your choice stays on this iPhone across launches. **Reset Spectra** restores Illustrated. **Which check should I use?** on the Scan screen opens a short comparison. Travel guidance remains in **Guide**.",
             "id" : "compact-scan",
             "title" : "Choose your Scan layout"
           },
@@ -399,7 +399,7 @@
           "Install the Watch companion and open Spectra on iPhone once. Set the Watch’s **Wake Duration** to 70 seconds.",
           "Tap to wake the Watch fully, start a sweep, and keep Spectra active for the 30-second window.",
           "Review completion or interruption status. New captures are saved and queued for your paired iPhone automatically.",
-          "Open Spectra on iPhone and review **Sessions** once processing finishes. Review findings and **Coverage** before drawing conclusions; use **Settings** → **Experimental Watch** if a transfer needs attention."
+          "Open Spectra on iPhone and review **Sessions** once processing finishes. Open **What was checked** before drawing conclusions. Use **Settings** → **Experimental Watch** if a transfer needs attention."
         ],
         "symbol" : "applewatch.radiowaves.left.and.right",
         "takeaway" : "Capture without your iPhone nearby. Save up to five Bluetooth sweeps on your Watch, then review findings on your paired iPhone. This companion is experimental—not a background scanner.",
@@ -678,7 +678,7 @@
             "title" : "Read the recorded comparison count"
           },
           {
-            "body" : "Follow **Change timeline** on the live Monitor screen. Open **View activity & help** for a fixed snapshot of timestamped retained activity. Expand **What the labels mean** for help interpreting it. Incoming observations do not move the snapshot’s rows while you read. Close and reopen for later activity. Up to 40 raw events are retained, including baseline capture when present. Repeated identity-and-kind events are combined. Older activity may no longer be available, and one identity can have several kinds of activity. **Mark changes reviewed** is a separate acknowledgement of the latest displayed change. Viewing activity or the Guide leaves review status and the baseline unchanged. Monitor continues while Spectra stays active.",
+            "body" : "The live **Latest activity** panel shows the latest recorded change. Tap **Mark latest activity reviewed** to acknowledge that change. Open **View activity & help** for a fixed snapshot of timestamped retained activity. Expand **What the labels mean** for help interpreting it. Incoming observations do not move the snapshot’s rows while you read. Close and reopen for later activity. Up to 40 raw events are retained, including baseline capture when present. Repeated identity-and-kind events are combined. Older activity may no longer be available, and one identity can have several kinds of activity. Viewing activity or the Guide leaves review status and the baseline unchanged. Monitor continues while Spectra stays active.",
             "id" : "activity",
             "title" : "Read activity without stopping Monitor"
           },
@@ -794,7 +794,7 @@
             "title" : "Read a session at a glance"
           },
           {
-            "body" : "A Watch-with-radio-waves icon and **Apple Watch · Bluetooth-only sweep** label identify a session collected by the Experimental Watch companion. This is a general Bluetooth sweep from your Watch—not the **Watches & Wearables** focused Bluetooth check on iPhone. The origin label stays visible after renaming and on rechecks. **Experimental** and any partial-capture status remain visible too. Original icons are blue; rechecks are violet and also say **Recheck**. Open **Coverage** to see collection limits before drawing conclusions.",
+            "body" : "A Watch-with-radio-waves icon and **Apple Watch · Bluetooth-only sweep** label identify a session collected by the Experimental Watch companion. This is a general Bluetooth sweep from your Watch—not the **Watches & Wearables** focused Bluetooth check on iPhone. The origin label stays visible after renaming and on rechecks. **Experimental** and any partial-capture status remain visible too. Original icons are blue; rechecks are violet and also say **Recheck**. Open **What was checked** to see collection limits before drawing conclusions.",
             "id" : "watch-origin",
             "title" : "Recognize a sweep collected on Watch"
           },
@@ -912,7 +912,7 @@
         "steps" : [
           "Open **Sessions**, browse by date or use **Search sessions**, and choose a saved check. A blue dot marks an available recheck, not an unread session.",
           "If **Recheck session** is available, tap it and wait for a separately saved result. Review the original **Captured** date, the **Rechecked** date, and any identification changes.",
-          "Review results and **Coverage**, rename or add notes, then export anything you need to keep outside bounded history.",
+          "Review the results and **What was checked**, rename or add notes, then export anything you need to keep outside bounded history.",
           "Use individual or selected deletion for the scope you intend. For **Largest Sessions** or **Erase All Sessions**, open **Storage**. Read the confirmation before erasing."
         ],
         "symbol" : "clock.arrow.circlepath",
@@ -1223,7 +1223,7 @@
             "title" : "Heat, battery, and dense environments"
           },
           {
-            "body" : "Include the scan mode, selected sources, approximate duration, permission state, whether the app was interrupted, and exact error text. Screenshots may include personal broadcast names; review them before sending. The support clipboard expires after ten minutes and is not shared through Universal Clipboard. **Support site** opens Arc Signal’s public articles at arcsignal.app/support.html; **Email support** opens your mail app addressed to support@arcsignal.dev. Google Workspace handles support email; Zoho Desk handles support tickets and replies. Nothing is attached or sent automatically. For company and product information, **Settings** → **About Spectra** → **Arc Signal website** opens arcsignal.app. For Watch help, start from Spectra **Settings** on your paired iPhone and include the Watch version and build from its **About** screen.",
+            "body" : "Include the scan mode, selected sources, and any error text. Review screenshots before sending. They can show personal broadcast names. For Watch issues, include the Watch version and build from its **About** screen. **Support site** opens arcsignal.app/support.html. **Email support** opens a new message to support@arcsignal.dev. Nothing is attached or sent automatically. Copied support information stays on this iPhone for ten minutes.",
             "id" : "support",
             "title" : "Help us reproduce it safely"
           }
@@ -1232,8 +1232,8 @@
       }
     }
   ],
-  "build" : "1107",
-  "buildIdentifier" : "1E1107",
+  "build" : "1110",
+  "buildIdentifier" : "1E1110",
   "minimumOS" : "iOS 27 or later",
   "minimumWatchOS" : "watchOS 27 or later",
   "privacyPolicyURL" : "https://arcsignal.app/spectra-privacy.html",

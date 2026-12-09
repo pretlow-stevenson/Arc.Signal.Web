@@ -4,13 +4,13 @@
   "sources": {
     "iOS": {
       "appVersion": "1.4.2",
-      "bundleBuild": "1107",
-      "buildIdentifier": "1E1107",
-      "appSourceCommit": "bafc9a3f515e47a6fb464ae5a31055631f9e3add",
-      "bundleInfoPlistSHA256": "6e16d8a2adb4e9d5151ddccf687591739f8359d91e2973040ad1903cc323a9ea",
-      "bundleExecutableSHA256": "90a8e923376d59416a36a78f5047ca8b04d8b3424bfd5d85a1a2d08506b7815f",
-      "bundleDebugRuntimeSHA256": "c668ab64408a9d8a9bb1f03849429d806b73ae7b45b4fad35c821b8613959c26",
-      "runtimeInputManifestSHA256": "98111183470ed5d232f51a0c3486b2a849606cc1d906c8fc6f71af18f98472ad"
+      "bundleBuild": "1110",
+      "buildIdentifier": "1E1110",
+      "appSourceCommit": "d4915c1dc0bc9e4134f3b39fa536871c26cae948",
+      "bundleInfoPlistSHA256": "0e63fb487577c81902dd7ef0f24f5e46836730e4bd4606e83789fc7b28d1c664",
+      "bundleExecutableSHA256": "72b9f9ee6146baf227fee5f47d6caecdedc9ae322d6873427608ce6cfc82860c",
+      "bundleDebugRuntimeSHA256": "28da71cd666f39b551f960ea82f3e5872639e9563bb6a59ded88f7e02fbdf4c5",
+      "runtimeInputManifestSHA256": "9b613b26dd5300284d12fda1f4229ddcf433a69eb2c2510b29bdcefc8677c37a"
     },
     "watchOS": {
       "appVersion": "1.0.0",
@@ -23,17 +23,17 @@
     "watchOS": {
       "watch-complete": {
         "appVersion": "1.4.2",
-        "bundleBuild": "1107",
-        "buildIdentifier": "1E1107",
-        "appSourceCommit": "bafc9a3f515e47a6fb464ae5a31055631f9e3add",
+        "bundleBuild": "1110",
+        "buildIdentifier": "1E1110",
+        "appSourceCommit": "d4915c1dc0bc9e4134f3b39fa536871c26cae948",
         "bundleIdentifier": "dev.arcsignal.Spectra.watchkitapp",
         "minimumOSVersion": "27.0",
-        "bundleInfoPlistSHA256": "949ed18895344166710d25204e5c5061ed5212a359cdb5796ba2f66c5c58de60",
+        "bundleInfoPlistSHA256": "4ac69e5cd0e804698c7e4d2a41cf41f767754667542a95b9cee844b94d4b9a5e",
         "bundleExecutableSHA256": "534c8e3df5dddea5af915a422e64308a82daa344e0df7967d18f424a80f1c66d",
-        "bundleDebugRuntimeSHA256": "913afbff13ca78508aa70d555049598dfc433370a9ef11f3e1b05ead4efbfc5c",
+        "bundleDebugRuntimeSHA256": "a79f4252b0fbfba3299c7a4fb805a8258a108de1ca532f1b01e349bf2d8f5eb3",
         "captureDevice": "Apple Watch SE 3 (44mm)",
         "captureRuntime": "watchOS 27.2 (24S118) Simulator; Xcode 27.2 (27B52); arm64",
-        "captureTimestamp": 1796023167.068608,
+        "captureTimestamp": 1796781837.3521345,
         "captureMethod": "xcrun simctl io screenshot",
         "launchArguments": [
           "--watch-example-complete",
@@ -42,18 +42,18 @@
         ],
         "statusBarTimeOverride": "Unsupported by watchOS Simulator; native system clock retained.",
         "fixtureDisclosure": "Simulator-only completion and handoff fixture. Example data remains visible. Added to Sessions on iPhone is a display example, not a connectivity test. Bluetooth identities are not confirmed device counts.",
-        "runtimeInputManifestSHA256": "98111183470ed5d232f51a0c3486b2a849606cc1d906c8fc6f71af18f98472ad"
+        "runtimeInputManifestSHA256": "9b613b26dd5300284d12fda1f4229ddcf433a69eb2c2510b29bdcefc8677c37a"
       }
     }
   },
-  "reviewedGuideBuild": "1107",
-  "reviewedGuideBuildIdentifier": "1E1107",
-  "reviewedOn": "2026-11-30",
-  "reason": "All four iPhone gallery images are fresh native 1.4.2/1107 captures. Compact Home contains no measured results. Smart Glasses, magnetic Area Sweep and Monitor use intentionally simulated measurement fixtures, with the site disclosure retained. Each frame records its actual test, timestamp and observed light appearance. The exact 407 runtime input digests match frozen source bafc9a3f515e47a6fb464ae5a31055631f9e3add. The Info.plist, executable stub, separate Debug runtime and input-manifest hashes identify the producing build. Watch completion is refreshed from that candidate embedded Watch app on Apple Watch SE 3 (44mm), watchOS27.2 Simulator, using the existing explicit completion and Added-to-Sessions display fixtures. Its Example data label remains visible. Clock override is unsupported on watchOS, so the native clock is retained. The Watch Start image and frame remain byte-identical to their actual historical 1028 producer. Start controls and capture scope remain accurate. App Store Watch Start and Header are outside this website replacement and remain preserved. Every converted image passed exact decoded-pixel equality. These screenshots establish UI appearance and fixture behavior, without claiming physical radio, WatchConnectivity or hands-on accessibility validation.",
+  "reviewedGuideBuild": "1110",
+  "reviewedGuideBuildIdentifier": "1E1110",
+  "reviewedOn": "2026-12-08",
+  "reason": "Four native iPhone 17 Pro Max screenshots were captured from frozen 1.4.2/1110 source. The Illustrated Scan Home shows the Contour Field Quick Check card. The remaining frames show explicitly disclosed example measurements. Both capture runs passed, and each screenshot keeps its appearance, test, timestamp, and pixel checksum. Watch Start retains its 1028 producer. Watch completion uses the current 1.4.2/1110 simulator handoff fixture, with Example data visible. The App Store Watch Start and Header are separate assets.",
   "sourceEquivalence": {
-    "candidateSourceCommit": "bafc9a3f515e47a6fb464ae5a31055631f9e3add",
-    "runtimeInputCount": 407,
-    "unchangedRuntimeInputCount": 407,
-    "runtimeInputManifestSHA256": "98111183470ed5d232f51a0c3486b2a849606cc1d906c8fc6f71af18f98472ad"
+    "candidateSourceCommit": "d4915c1dc0bc9e4134f3b39fa536871c26cae948",
+    "runtimeInputCount": 418,
+    "unchangedRuntimeInputCount": 418,
+    "runtimeInputManifestSHA256": "9b613b26dd5300284d12fda1f4229ddcf433a69eb2c2510b29bdcefc8677c37a"
   }
 }

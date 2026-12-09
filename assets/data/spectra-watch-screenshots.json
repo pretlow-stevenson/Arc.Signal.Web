@@ -24,27 +24,27 @@
     {
       "id": "watch-complete",
       "source": "captures/watch-complete.png",
-      "sourceSHA256": "51f9fa5bf433fabb72b5b9dd957abb7145904dadce81504f60e21e24e702a593",
+      "sourceSHA256": "1a0f4d57a178d8445e006cc73ac20ca6154956e969f9064c44a1733ff7673586",
       "output": "assets/images/spectra-watch-complete.webp",
-      "outputSHA256": "23af2fe600d92d6570a223684fa83ca4ce9828088ce992c78ee969e424865afb",
-      "pixelSHA256": "acf786eda6043e36d673c210aa84f32ed9c84c2fbca9227748839cee4805f6ba",
+      "outputSHA256": "2614082658e2172db618713726f8dbb248d0f7a235eb7812f338fefba88166ac",
+      "pixelSHA256": "0df4aef1641161475f325e46e11b895f85a0f43b272b4f2b2a65acf6cfac2079",
       "width": 368,
       "height": 448,
       "appearance": "dark",
       "sourcePackage": "watch-completion-1E1107",
       "captureProducer": {
         "appVersion": "1.4.2",
-        "bundleBuild": "1107",
-        "buildIdentifier": "1E1107",
-        "appSourceCommit": "bafc9a3f515e47a6fb464ae5a31055631f9e3add",
+        "bundleBuild": "1110",
+        "buildIdentifier": "1E1110",
+        "appSourceCommit": "d4915c1dc0bc9e4134f3b39fa536871c26cae948",
         "bundleIdentifier": "dev.arcsignal.Spectra.watchkitapp",
         "minimumOSVersion": "27.0",
-        "bundleInfoPlistSHA256": "949ed18895344166710d25204e5c5061ed5212a359cdb5796ba2f66c5c58de60",
+        "bundleInfoPlistSHA256": "4ac69e5cd0e804698c7e4d2a41cf41f767754667542a95b9cee844b94d4b9a5e",
         "bundleExecutableSHA256": "534c8e3df5dddea5af915a422e64308a82daa344e0df7967d18f424a80f1c66d",
-        "bundleDebugRuntimeSHA256": "913afbff13ca78508aa70d555049598dfc433370a9ef11f3e1b05ead4efbfc5c",
+        "bundleDebugRuntimeSHA256": "a79f4252b0fbfba3299c7a4fb805a8258a108de1ca532f1b01e349bf2d8f5eb3",
         "captureDevice": "Apple Watch SE 3 (44mm)",
         "captureRuntime": "watchOS 27.2 (24S118) Simulator; Xcode 27.2 (27B52); arm64",
-        "captureTimestamp": 1796023167.068608,
+        "captureTimestamp": 1796781837.3521345,
         "captureMethod": "xcrun simctl io screenshot",
         "launchArguments": [
           "--watch-example-complete",
@@ -53,7 +53,7 @@
         ],
         "statusBarTimeOverride": "Unsupported by watchOS Simulator; native system clock retained.",
         "fixtureDisclosure": "Simulator-only completion and handoff fixture. Example data remains visible. Added to Sessions on iPhone is a display example, not a connectivity test. Bluetooth identities are not confirmed device counts.",
-        "runtimeInputManifestSHA256": "98111183470ed5d232f51a0c3486b2a849606cc1d906c8fc6f71af18f98472ad"
+        "runtimeInputManifestSHA256": "9b613b26dd5300284d12fda1f4229ddcf433a69eb2c2510b29bdcefc8677c37a"
       }
     }
   ]

@@ -256,38 +256,29 @@ test('app screenshots have matching dimensions and explicit simulated-data discl
   const provenance = JSON.parse(await readFile(join(root, 'assets/data/spectra-screenshots.json'), 'utf8'));
   assert.equal(provenance.exampleData, true);
   assert.equal(provenance.platform, 'iOS');
-  assert.match(html, /Preview of the 1\.4\.2 candidate\. The public App Store version is 1\.4\.1/);
-  assert.match(pages.get('index.html'), /Spectra · 1\.4\.2 preview · Public: 1\.4\.1/);
-  const home = provenance.items.find(item => item.id === '01-quick-check');
-  assert.equal(provenance.appVersion, '1.4.2');
-  assert.equal(provenance.bundleBuild, '1107');
-  assert.equal(provenance.buildIdentifier, '1E1107');
-  assert.equal(provenance.bundleIdentifier, 'dev.arcsignal.Spectra');
-  assert.equal(provenance.bundleInfoPlistSHA256, '6e16d8a2adb4e9d5151ddccf687591739f8359d91e2973040ad1903cc323a9ea');
-  assert.equal(provenance.bundleExecutableSHA256, '90a8e923376d59416a36a78f5047ca8b04d8b3424bfd5d85a1a2d08506b7815f');
-  assert.equal(provenance.bundleDebugRuntimeSHA256, 'c668ab64408a9d8a9bb1f03849429d806b73ae7b45b4fad35c821b8613959c26');
-  assert.equal(provenance.runtimeInputManifestSHA256, '98111183470ed5d232f51a0c3486b2a849606cc1d906c8fc6f71af18f98472ad');
-  assert.equal(home.sourceSHA256, '0db132428a2fe602af82236fda6522235054d63ba824b7442e1e20e20d75438b');
-  assert.equal(home.captureTestIdentifier, 'Marketing142CaptureTests/testCaptureCompactHome()');
   const guide = JSON.parse(await readFile(join(root, 'assets/data/spectra-guide.json'), 'utf8'));
-  if (provenance.bundleBuild !== guide.build) {
-    // A release not changing pictured screens can retain accurate imagery without falsifying its
-    // capture provenance. The explicit review expires at the next Guide build.
-    const review = JSON.parse(await readFile(join(root, 'docs/screenshot-content-review.json'), 'utf8'));
-    assertCaptureReview(review, provenance, guide);
-  } else {
-    assert.equal(provenance.buildIdentifier, guide.buildIdentifier);
-  }
-  assertCaptureIdentity(provenance);
-  assert.equal(provenance.minimumOSVersion, '27.0');
   const publication = JSON.parse(await readFile(join(root, 'content/guide-publication.json'), 'utf8'));
+  const review = JSON.parse(await readFile(join(root, 'docs/screenshot-content-review.json'), 'utf8'));
+  const galleryVersion = `${provenance.appVersion} preview`;
+  assert.ok(html.includes(`Screens captured on ${galleryVersion} build ${provenance.buildIdentifier}. The public App Store version is ${publication.publicVersion}.`));
+  assert.ok(pages.get('index.html').includes(`Spectra · ${galleryVersion} (${provenance.buildIdentifier}) · Public: ${publication.publicVersion}`));
+  assertCaptureReview(review, provenance, guide);
+  assert.equal(provenance.minimumOSVersion, '27.0');
+  assert.equal(provenance.bundleBuild, guide.build);
+  assert.equal(provenance.buildIdentifier, guide.buildIdentifier);
   assert.equal(provenance.appSourceCommit, publication.nativeSourceCommit);
+  assert.equal(review.sourceEquivalence.candidateSourceCommit, provenance.appSourceCommit);
+  assert.equal(review.sourceEquivalence.runtimeInputCount, review.sourceEquivalence.unchangedRuntimeInputCount);
+  assert.equal(review.sourceEquivalence.runtimeInputManifestSHA256, provenance.runtimeInputManifestSHA256);
+  const home = provenance.items.find(item => item.id === '01-quick-check');
+  assert.equal(home.captureTestIdentifier, 'AppStoreCaptureTests/testCaptureStandardAndCompactHome()');
+  assert.match(html, /Spectra’s Illustrated Scan screen with the Contour Field Quick Check card/);
   assert.match(provenance.bundleInfoPlistSHA256, /^[a-f0-9]{64}$/);
   assert.match(provenance.appSourceCommit, /^[a-f0-9]{40}$/);
   assert.match(provenance.transformation, /Lossless WebP/);
   assert.deepEqual(provenance.items.map(item => item.id), ['01-quick-check', '02-smart-glasses', '03-magnetic-sweep', '05-monitor']);
+  assert.deepEqual(provenance.items.map(item => item.appearance), ['dark', 'light', 'dark', 'dark']);
   for (const item of provenance.items) {
-    assert.equal(item.appearance, 'light');
     assert.ok(Number.isFinite(item.captureTimestamp) && item.captureTimestamp > 0);
     assert.match(item.captureTestIdentifier, /^[A-Za-z0-9_]+\/[A-Za-z0-9_]+\(\)$/);
     assert.match(item.output, /^assets\/images\/spectra-[a-z-]+\.webp$/);
@@ -335,21 +326,29 @@ test('Watch screenshots preserve current native dimensions and identify experime
     'Example data, not nearby-device evidence', 'guide.html#watch']) assert.ok(section.includes(phrase), phrase);
   const provenance = JSON.parse(await readFile(join(root, 'assets/data/spectra-watch-screenshots.json'), 'utf8'));
   const guide = JSON.parse(await readFile(join(root, 'assets/data/spectra-guide.json'), 'utf8'));
+  const publication = JSON.parse(await readFile(join(root, 'content/guide-publication.json'), 'utf8'));
+  const review = JSON.parse(await readFile(join(root, 'docs/screenshot-content-review.json'), 'utf8'));
   assert.equal(provenance.platform, 'watchOS');
   assert.equal(provenance.exampleData, true);
   // Independent platform capture provenance is never relabeled to match phone.
   // An older unchanged screen requires an explicit, expiring platform review.
-  assert.match(provenance.appSourceCommit, /^[a-f0-9]{40}$/);
-  assertCaptureIdentity(provenance);
-  if (provenance.bundleBuild !== guide.build) {
-    const review = JSON.parse(await readFile(join(root, 'docs/screenshot-content-review.json'), 'utf8'));
-    assertCaptureReview(review, provenance, guide);
-  } else {
-    assert.equal(provenance.buildIdentifier, guide.buildIdentifier);
-  }
+  assertCaptureReview(review, provenance, guide);
   assert.match(provenance.captureRuntime, /watchOS 27/);
   assert.match(provenance.transformation, /every RGBA pixel preserved/);
   assert.deepEqual(provenance.items.map(item => item.id), ['watch-start', 'watch-complete']);
+  const [start, complete] = provenance.items;
+  assert.equal(provenance.buildIdentifier, '1A1028');
+  assert.equal(start.outputSHA256, 'ce3220b43125e704131aa449698728330ad80532df9a28b0a0016c1856fd6ae9');
+  const producer = complete.captureProducer;
+  assert.equal(producer.bundleBuild, guide.build);
+  assert.equal(producer.buildIdentifier, guide.buildIdentifier);
+  assert.equal(producer.appSourceCommit, publication.nativeSourceCommit);
+  assert.equal(producer.runtimeInputManifestSHA256, review.sourceEquivalence.runtimeInputManifestSHA256);
+  assert.equal(producer.bundleIdentifier, 'dev.arcsignal.Spectra.watchkitapp');
+  assert.equal(producer.minimumOSVersion, '27.0');
+  assert.equal(producer.captureMethod, 'xcrun simctl io screenshot');
+  assert.deepEqual(producer.launchArguments, ['--watch-example-complete', '--watch-capture-preview', '--watch-handoff-added']);
+  assert.ok(Number.isFinite(producer.captureTimestamp) && producer.captureTimestamp > 0);
   for (const item of provenance.items) {
     assert.match(item.output, /^assets\/images\/spectra-watch-(?:start|complete)\.webp$/);
     const image = await readFile(join(root, item.output));
@@ -1060,7 +1059,8 @@ test('Settings support and About details have explicit app and support routes', 
   const troubleshooting = articleProse(guide.articles.find(article => article.content.id === 'troubleshooting').content);
   const privacy = articleProse(guide.articles.find(article => article.content.id === 'privacy').content);
   assert.match(troubleshooting, /open Support information and choose Copy support information/);
-  assert.match(troubleshooting, /Settings → About Spectra → Arc Signal website/);
+  assert.match(troubleshooting, /Support site opens arcsignal\.app\/support\.html/);
+  assert.match(troubleshooting, /Email support opens a new message to support@arcsignal\.dev/);
   assert.match(privacy, /Settings → About Spectra → Privacy policy/);
   assert.match(privacy, /Privacy & storage guide in Settings/);
   const rendered = prose(await renderGuide());
