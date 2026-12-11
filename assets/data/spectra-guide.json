@@ -121,12 +121,12 @@
         "navigationTitle" : "Choose a check",
         "sections" : [
           {
-            "body" : "A 30-second look at nearby broadcasts. Choose Bluetooth, local network, or both. Open **Signal breakdown** for counts by type. The finished recap shows what ran and highlights a finding when there’s a supported match.",
+            "body" : "A 30-second look at nearby broadcasts. Choose Bluetooth, local network, or both. See one live radio total and which measurements are running. Review recorded findings in the completed results. Open **Signal breakdown** in results for counts by type.",
             "id" : "quick-check",
             "title" : "Quick Check"
           },
           {
-            "body" : "Explore at your own pace with selected radio and magnetic measurements. With Bluetooth selected, Area Sweep can also recognize glasses and wearables. Finish when ready.",
+            "body" : "Explore at your own pace with radio measurements, the live magnetic meter, or both. With Bluetooth selected, Area Sweep can also recognize glasses and wearables. Finish when ready to review grouped radio signals and any magnetic findings.",
             "id" : "area-sweep",
             "title" : "Area Sweep"
           },
@@ -390,7 +390,7 @@
             "title" : "Confirm a reset on both devices"
           },
           {
-            "body" : "In Spectra on iPhone, open **Settings** and review the **Apple Watch** section. **Watch reset not ready** can mean the paired Watch app has not introduced itself or needs an update. Open or update Spectra on both devices, then explicitly choose **Reset Watch** and confirm. A newly paired or reinstalled Watch is not automatically erased by an earlier request. If **Watch reset needs attention** appears, follow the recovery guidance; do not assume erasure succeeded. No paired Watch means there is no Watch reset to request.",
+            "body" : "In Spectra on iPhone, open **Settings** → **Preferences** and check the status below **Experimental Watch**. **Watch reset not ready** can mean the paired Watch app has not introduced itself or needs an update. Open or update Spectra on both devices, then explicitly choose **Reset Watch** and confirm. A newly paired or reinstalled Watch is not automatically erased by an earlier request. If **Watch reset needs attention** appears, follow the recovery guidance; do not assume erasure succeeded. No paired Watch means there is no Watch reset to request.",
             "id" : "reset-recovery",
             "title" : "If the Watch reset is not ready"
           }
@@ -1169,9 +1169,9 @@
             "title" : "Why a nearby watch or ring can remain unknown"
           },
           {
-            "body" : "iPhone scans use the same recognition rules for live counts and completed results. Counts refresh as observations are processed. Finishing organizes the retained evidence; it does not run a stronger scan. **Watches & wearables** counts supported wearable signal identities, not every nearby wearable. **Other & unclassified** may include wearables without a supported match. One physical device can broadcast several identities. Opening a saved session keeps its recorded interpretation. When available, **Recheck session** creates a separate copy using newer recognition without changing the original.",
+            "body" : "During **Quick Check** and **Area Sweep**, review one total for observed radio identities and the status of each selected source. One physical device can broadcast several identities. A magnetic-only sweep shows live magnetic readings. Finished radio results show the retained total. Open **Signal breakdown** for counts by type, including unclassified identities. **Summary** groups related signals, and **All Signals** lists each retained radio identity when available. Opening a saved session keeps its recorded interpretation. When available, **Recheck session** creates a separate copy using newer recognition without changing the original.",
             "id" : "live-counts",
-            "title" : "What do the live category counts mean?"
+            "title" : "What does the live signal count mean?"
           },
           {
             "body" : "A broadcast name is self-reported and can be renamed or copied. Company identifiers sometimes identify a chip or protocol namespace, not the retail manufacturer. **Possible** and **Probable** are evidence labels, not numeric probabilities. Conflicting product claims stay ambiguous; details explain the supporting evidence. Catalog updates ship with app updates; Spectra does not download identification data during a scan.",
@@ -1232,8 +1232,8 @@
       }
     }
   ],
-  "build" : "1110",
-  "buildIdentifier" : "1E1110",
+  "build" : "1111",
+  "buildIdentifier" : "1E1111",
   "minimumOS" : "iOS 27 or later",
   "minimumWatchOS" : "watchOS 27 or later",
   "privacyPolicyURL" : "https://arcsignal.app/spectra-privacy.html",

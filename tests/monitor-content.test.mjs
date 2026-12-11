@@ -35,7 +35,8 @@ test('public Monitor help follows the native recorded-count and fixed-snapshot c
     .find(section => section.id === 'activity').body;
   for (const phrase of ['**Latest activity**', '**Mark latest activity reviewed**', '**What the labels mean**',
     'fixed snapshot', 'review status and the baseline unchanged']) assert.ok(activity.includes(phrase), phrase);
-  assert.match(monitor, /1\.4\.2 preview build 1E1110[^.]+under Latest activity/);
+  assert.match(monitor, /1\.4\.2 preview build 1E1111[^.]+under Latest activity/);
+  assert.match(monitor, /completed results include Change timeline after the check ends/);
   assert.match(monitor, /Mark latest activity reviewed/);
   assert.match(monitor, /Earlier builds call this Mark changes reviewed/);
   assert.match(monitor, /What the labels mean/);
@@ -53,7 +54,7 @@ test('candidate Guide distinguishes the preview and public versions and names th
   assert.equal(publication.documentationBuild, guide.build);
   assert.equal(publication.status, 'release-candidate');
   assert.equal(publication.documentationVersion, '1.4.2');
-  assert.equal(publication.documentationBuild, '1110');
+  assert.equal(publication.documentationBuild, '1111');
   assert.equal(publication.publicVersion, '1.4.1');
   assert.equal(publication.publicBuild, '1106');
   assert.match(await text('guide.html'), /This Guide covers the 1\.4\.2 release candidate\. The public App Store version is 1\.4\.1/);

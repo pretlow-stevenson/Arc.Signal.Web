@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "status": "release-candidate",
   "documentationVersion": "1.4.2",
-  "documentationBuild": "1110",
+  "documentationBuild": "1111",
   "publicVersion": "1.4.1",
   "publicBuild": "1106",
-  "nativeSourceCommit": "d4915c1dc0bc9e4134f3b39fa536871c26cae948",
+  "nativeSourceCommit": "f303f3a1a957e1c4d04a0343b590e9a9652c0e75",
   "holds": {
-    "appReviewSubmission": true,
+    "appReviewSubmission": false,
     "appStoreScreenshotUploads": true
   }
 }

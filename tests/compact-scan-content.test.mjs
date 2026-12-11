@@ -32,8 +32,13 @@ test('Quick Check recap and saved pin help describe the candidate features accur
   const product=await text('spectra.html');
   const findings=await text('help/findings.html');
   const sessions=await text('help/sessions.html');
-  assert.match(product,/The recap shows which measurements ran and can highlight a finding with a supported possible match/);
-  assert.match(findings,/When a supported match is available, the recap can highlight one finding/);
+  assert.match(product,/The recap shows the retained radio total/);
+  assert.match(findings,/recap showing the retained radio total/);
+  for(const body of [product,findings]){
+    assert.match(body,/Signal breakdown/);
+    assert.match(body,/individual findings[^.]*full results/);
+    assert.doesNotMatch(body,/recap[^.]*highlight[^.]*finding/i);
+  }
   assert.match(product,/Swipe right on an individual saved finding/);
   assert.match(sessions,/Swipe right on an individual finding in a saved session to reveal <strong>Pin<\/strong> or <strong>Unpin<\/strong>/);
   assert.match(sessions,/<strong>Pinned findings<\/strong> filter to find sessions that contain a pin/);

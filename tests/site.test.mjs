@@ -264,9 +264,10 @@ test('app screenshots have matching dimensions and explicit simulated-data discl
   assert.ok(pages.get('index.html').includes(`Spectra · ${galleryVersion} (${provenance.buildIdentifier}) · Public: ${publication.publicVersion}`));
   assertCaptureReview(review, provenance, guide);
   assert.equal(provenance.minimumOSVersion, '27.0');
-  assert.equal(provenance.bundleBuild, guide.build);
-  assert.equal(provenance.buildIdentifier, guide.buildIdentifier);
-  assert.equal(provenance.appSourceCommit, publication.nativeSourceCommit);
+  assert.equal(provenance.bundleBuild, '1110');
+  assert.equal(provenance.buildIdentifier, '1E1110');
+  assert.equal(provenance.appSourceCommit, 'd4915c1dc0bc9e4134f3b39fa536871c26cae948');
+  assert.equal(review.reviewedGuideSourceCommit, publication.nativeSourceCommit);
   assert.equal(review.sourceEquivalence.candidateSourceCommit, provenance.appSourceCommit);
   assert.equal(review.sourceEquivalence.runtimeInputCount, review.sourceEquivalence.unchangedRuntimeInputCount);
   assert.equal(review.sourceEquivalence.runtimeInputManifestSHA256, provenance.runtimeInputManifestSHA256);
@@ -340,9 +341,10 @@ test('Watch screenshots preserve current native dimensions and identify experime
   assert.equal(provenance.buildIdentifier, '1A1028');
   assert.equal(start.outputSHA256, 'ce3220b43125e704131aa449698728330ad80532df9a28b0a0016c1856fd6ae9');
   const producer = complete.captureProducer;
-  assert.equal(producer.bundleBuild, guide.build);
-  assert.equal(producer.buildIdentifier, guide.buildIdentifier);
-  assert.equal(producer.appSourceCommit, publication.nativeSourceCommit);
+  assert.equal(producer.bundleBuild, '1110');
+  assert.equal(producer.buildIdentifier, '1E1110');
+  assert.equal(producer.appSourceCommit, 'd4915c1dc0bc9e4134f3b39fa536871c26cae948');
+  assert.equal(review.reviewedGuideSourceCommit, publication.nativeSourceCommit);
   assert.equal(producer.runtimeInputManifestSHA256, review.sourceEquivalence.runtimeInputManifestSHA256);
   assert.equal(producer.bundleIdentifier, 'dev.arcsignal.Spectra.watchkitapp');
   assert.equal(producer.minimumOSVersion, '27.0');
@@ -790,7 +792,7 @@ test('Watch reset guidance distinguishes a request from confirmed remote erasure
     assert.ok(text.includes(phrase), `Missing reset distinction: ${phrase}`);
   }
   const recovery = watch.sections.find(section => section.id === 'reset-recovery');
-  assert.doesNotMatch(recovery.body, /Experimental Watch/);
+  assert.match(recovery.body, /\*\*Settings\*\* → \*\*Preferences\*\* and check the status below \*\*Experimental Watch\*\*/);
   for (const page of ['spectra.html', 'spectra-privacy.html']) {
     const visible = prose(pages.get(page));
     assert.ok(visible.includes('Watch reset pending'));

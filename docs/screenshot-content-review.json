@@ -46,11 +46,13 @@
       }
     }
   },
-  "reviewedGuideBuild": "1110",
-  "reviewedGuideBuildIdentifier": "1E1110",
-  "reviewedOn": "2026-12-08",
-  "reason": "Four native iPhone 17 Pro Max screenshots were captured from frozen 1.4.2/1110 source. The Illustrated Scan Home shows the Contour Field Quick Check card. The remaining frames show explicitly disclosed example measurements. Both capture runs passed, and each screenshot keeps its appearance, test, timestamp, and pixel checksum. Watch Start retains its 1028 producer. Watch completion uses the current 1.4.2/1110 simulator handoff fixture, with Example data visible. The App Store Watch Start and Header are separate assets.",
+  "reviewedGuideBuild": "1111",
+  "reviewedGuideBuildIdentifier": "1E1111",
+  "reviewedGuideSourceCommit": "f303f3a1a957e1c4d04a0343b590e9a9652c0e75",
+  "reviewedOn": "2026-12-10",
+  "reason": "Reviewed the four retained iPhone frames against 1.4.2/1111. The changed generic live header, removed Quick Check featured finding, and reorganized iPhone Settings are not pictured. Illustrated Home and the Smart Glasses result remain applicable. The magnetic Area Sweep frame is scrolled to the unchanged meter. Monitor shows Latest activity and the fixed-snapshot controls, not a full live timeline. All example-data disclosures, capture tests, timestamps, pixels, and 1110 producer identities remain unchanged. Watch Start retains its 1028 producer; Watch completion retains its 1110 simulator handoff fixture and Example data label. This is a review of pictured content, not a claim of whole-runtime equivalence with 1111. The App Store Watch Start and Header are separate assets.",
   "sourceEquivalence": {
+    "scope": "Historical capture-checkout equivalence to frozen 1110 source only; not 1111 runtime equivalence.",
     "candidateSourceCommit": "d4915c1dc0bc9e4134f3b39fa536871c26cae948",
     "runtimeInputCount": 418,
     "unchangedRuntimeInputCount": 418,
