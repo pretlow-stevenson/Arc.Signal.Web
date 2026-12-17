@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "status": "release-candidate",
-  "documentationVersion": "1.4.2",
-  "documentationBuild": "1111",
-  "publicVersion": "1.4.1",
-  "publicBuild": "1106",
-  "nativeSourceCommit": "f303f3a1a957e1c4d04a0343b590e9a9652c0e75",
+  "documentationVersion": "1.5.0",
+  "documentationBuild": "1118",
+  "publicVersion": "1.4.2",
+  "publicBuild": "1111",
+  "nativeSourceCommit": "a09de7c5b88c3bb57515c5f2015f9a4e82d8e9bf",
   "holds": {
-    "appReviewSubmission": false,
-    "appStoreScreenshotUploads": true
+    "manualRelease": true,
+    "websitePublication": true
   }
 }

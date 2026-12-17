@@ -1,16 +1,16 @@
 {
   "schemaVersion": 2,
-  "appVersion": "1.4.2",
+  "appVersion": "1.5.0",
   "sources": {
     "iOS": {
-      "appVersion": "1.4.2",
-      "bundleBuild": "1110",
-      "buildIdentifier": "1E1110",
-      "appSourceCommit": "d4915c1dc0bc9e4134f3b39fa536871c26cae948",
-      "bundleInfoPlistSHA256": "0e63fb487577c81902dd7ef0f24f5e46836730e4bd4606e83789fc7b28d1c664",
-      "bundleExecutableSHA256": "72b9f9ee6146baf227fee5f47d6caecdedc9ae322d6873427608ce6cfc82860c",
-      "bundleDebugRuntimeSHA256": "28da71cd666f39b551f960ea82f3e5872639e9563bb6a59ded88f7e02fbdf4c5",
-      "runtimeInputManifestSHA256": "9b613b26dd5300284d12fda1f4229ddcf433a69eb2c2510b29bdcefc8677c37a"
+      "appVersion": "1.5.0",
+      "bundleBuild": "1118",
+      "buildIdentifier": "1F1118",
+      "appSourceCommit": "a09de7c5b88c3bb57515c5f2015f9a4e82d8e9bf",
+      "bundleInfoPlistSHA256": "caaba4d2a2c6bc8e9ff021a1d21e3bcde5acf02eb425936824f0ed17ecc1a846",
+      "bundleExecutableSHA256": "d00ec7137a5771cdf6b38b0db7fac844ca5f418ded63a467ca4a6d7989636292",
+      "bundleDebugRuntimeSHA256": "7b21efbd51a5ae4c648a56cb2b1a08ead0afa9dcd84c27dcf10b08f253e0dccb",
+      "runtimeInputManifestSHA256": "a789d88f27c5fe63b0c261f4a87b6a1db98cab4534fd089ed3da9976a5087f40"
     },
     "watchOS": {
       "appVersion": "1.0.0",
@@ -46,16 +46,45 @@
       }
     }
   },
-  "reviewedGuideBuild": "1111",
-  "reviewedGuideBuildIdentifier": "1E1111",
-  "reviewedGuideSourceCommit": "f303f3a1a957e1c4d04a0343b590e9a9652c0e75",
-  "reviewedOn": "2026-12-10",
-  "reason": "Reviewed the four retained iPhone frames against 1.4.2/1111. The changed generic live header, removed Quick Check featured finding, and reorganized iPhone Settings are not pictured. Illustrated Home and the Smart Glasses result remain applicable. The magnetic Area Sweep frame is scrolled to the unchanged meter. Monitor shows Latest activity and the fixed-snapshot controls, not a full live timeline. All example-data disclosures, capture tests, timestamps, pixels, and 1110 producer identities remain unchanged. Watch Start retains its 1028 producer; Watch completion retains its 1110 simulator handoff fixture and Example data label. This is a review of pictured content, not a claim of whole-runtime equivalence with 1111. The App Store Watch Start and Header are separate assets.",
-  "sourceEquivalence": {
-    "scope": "Historical capture-checkout equivalence to frozen 1110 source only; not 1111 runtime equivalence.",
+  "reviewedGuideBuild": "1118",
+  "reviewedGuideBuildIdentifier": "1F1118",
+  "reviewedGuideSourceCommit": "a09de7c5b88c3bb57515c5f2015f9a4e82d8e9bf",
+  "reviewedOn": "2026-12-17",
+  "reason": "All four native iPhone images show 1118 in dark appearance. Illustrated Scan shows the Contour Field artwork and Focused Bluetooth checks. The Smart Glasses, magnetic Area Sweep and Monitor screens use simulator examples disclosed in the gallery. The support article also labels its meter example. Watch Start retains the 1028 screenshot. Watch completion retains the 1110 example data fixture. Changes to dates in Watch saved captures, the app icon and post-limit packet handling leave the two pictured views unchanged.",
+  "watchCaptureEquivalence": {
+    "scope": "Original 1110 Watch completion fixture only. The pictured status and handoff labels remain unchanged in 1118.",
     "candidateSourceCommit": "d4915c1dc0bc9e4134f3b39fa536871c26cae948",
     "runtimeInputCount": 418,
     "unchangedRuntimeInputCount": 418,
     "runtimeInputManifestSHA256": "9b613b26dd5300284d12fda1f4229ddcf433a69eb2c2510b29bdcefc8677c37a"
+  },
+  "sourceEquivalence": {
+    "scope": "The 1118 capture checkout matched the pushed release source across the 689 reviewed application inputs. The simulator UI tests use examples and produce separate Debug artifacts.",
+    "candidateSourceCommit": "a09de7c5b88c3bb57515c5f2015f9a4e82d8e9bf",
+    "runtimeInputCount": 689,
+    "unchangedRuntimeInputCount": 689,
+    "runtimeInputManifestSHA256": "a789d88f27c5fe63b0c261f4a87b6a1db98cab4534fd089ed3da9976a5087f40"
+  },
+  "iPhoneCaptureSources": {
+    "01-quick-check": {
+      "captureRun": "large",
+      "originalCapture": "home-standard.png",
+      "sourceSHA256": "56cf42a7472443e90e13733c343addc661ad8758e8b628efebfc63e18628e919"
+    },
+    "02-smart-glasses": {
+      "captureRun": "large-publish",
+      "originalCapture": "glasses-results.png",
+      "sourceSHA256": "35d26b3aed172d3bc08760abd5943ac05e182db7eba908c519dc582b187c927a"
+    },
+    "03-magnetic-sweep": {
+      "captureRun": "large-publish",
+      "originalCapture": "03-magnetic-sweep.png",
+      "sourceSHA256": "15a164615753dfa6c8bc41e479fb1a2781a0136eb9dfbb3815b9144733fc9714"
+    },
+    "05-monitor": {
+      "captureRun": "large",
+      "originalCapture": "05-monitor.png",
+      "sourceSHA256": "80545759b5ef9293edf79aa1becf02b0c836550821c301a780b55c58826b6164"
+    }
   }
 }

@@ -4,7 +4,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { join, posix } from 'node:path';
 import { createHash } from 'node:crypto';
 import { root, documents, supportDocuments, listPublicFiles, resolvePublicReference } from '../scripts/site-files.mjs';
-import { renderGuide } from '../scripts/render-guide.mjs';
+import { renderGuide, renderVersionedPages } from '../scripts/render-guide.mjs';
 import { appStoreDestination } from '../scripts/render-downloads.mjs';
 import { guideRuns, guidePlainText, renderGuideInline } from '../scripts/guide-inline.mjs';
 
@@ -259,15 +259,28 @@ test('app screenshots have matching dimensions and explicit simulated-data discl
   const guide = JSON.parse(await readFile(join(root, 'assets/data/spectra-guide.json'), 'utf8'));
   const publication = JSON.parse(await readFile(join(root, 'content/guide-publication.json'), 'utf8'));
   const review = JSON.parse(await readFile(join(root, 'docs/screenshot-content-review.json'), 'utf8'));
-  const galleryVersion = `${provenance.appVersion} preview`;
-  assert.ok(html.includes(`Screens captured on ${galleryVersion} build ${provenance.buildIdentifier}. The public App Store version is ${publication.publicVersion}.`));
-  assert.ok(pages.get('index.html').includes(`Spectra · ${galleryVersion} (${provenance.buildIdentifier}) · Public: ${publication.publicVersion}`));
+  for (const [page, expected] of Object.entries(await renderVersionedPages())) {
+    assert.equal(pages.get(page), expected, 'Stale version in ' + page);
+  }
+  if (publication.status === 'release-candidate') {
+    const galleryVersion = `${provenance.appVersion} preview`;
+    assert.ok(html.includes(`Screens captured on ${galleryVersion} build ${provenance.buildIdentifier}. The public App Store version is ${publication.publicVersion}.`));
+    assert.ok(pages.get('index.html').includes(`Spectra · ${galleryVersion} (${provenance.buildIdentifier}) · Public: ${publication.publicVersion}`));
+  } else {
+    assert.ok(html.includes(`Screens captured on ${provenance.appVersion} build ${provenance.buildIdentifier}.`));
+    assert.ok(pages.get('index.html').includes(`Spectra · ${provenance.appVersion} (${provenance.buildIdentifier})`));
+    assert.doesNotMatch(html + pages.get('index.html'), /1\.5\.0 preview|Public: |The public App Store version is/);
+  }
   assertCaptureReview(review, provenance, guide);
   assert.equal(provenance.minimumOSVersion, '27.0');
-  assert.equal(provenance.bundleBuild, '1110');
-  assert.equal(provenance.buildIdentifier, '1E1110');
-  assert.equal(provenance.appSourceCommit, 'd4915c1dc0bc9e4134f3b39fa536871c26cae948');
+  assert.equal(provenance.bundleBuild, '1118');
+  assert.equal(provenance.buildIdentifier, '1F1118');
+  assert.equal(provenance.appSourceCommit, 'a09de7c5b88c3bb57515c5f2015f9a4e82d8e9bf');
   assert.equal(review.reviewedGuideSourceCommit, publication.nativeSourceCommit);
+  assert.equal(review.iPhoneCaptureSources['02-smart-glasses'].originalCapture, 'glasses-results.png');
+  for (const shot of provenance.items) {
+    assert.equal(review.iPhoneCaptureSources[shot.id].sourceSHA256, shot.sourceSHA256, shot.id);
+  }
   assert.equal(review.sourceEquivalence.candidateSourceCommit, provenance.appSourceCommit);
   assert.equal(review.sourceEquivalence.runtimeInputCount, review.sourceEquivalence.unchangedRuntimeInputCount);
   assert.equal(review.sourceEquivalence.runtimeInputManifestSHA256, provenance.runtimeInputManifestSHA256);
@@ -278,7 +291,7 @@ test('app screenshots have matching dimensions and explicit simulated-data discl
   assert.match(provenance.appSourceCommit, /^[a-f0-9]{40}$/);
   assert.match(provenance.transformation, /Lossless WebP/);
   assert.deepEqual(provenance.items.map(item => item.id), ['01-quick-check', '02-smart-glasses', '03-magnetic-sweep', '05-monitor']);
-  assert.deepEqual(provenance.items.map(item => item.appearance), ['dark', 'light', 'dark', 'dark']);
+  assert.deepEqual(provenance.items.map(item => item.appearance), ['dark', 'dark', 'dark', 'dark']);
   for (const item of provenance.items) {
     assert.ok(Number.isFinite(item.captureTimestamp) && item.captureTimestamp > 0);
     assert.match(item.captureTestIdentifier, /^[A-Za-z0-9_]+\/[A-Za-z0-9_]+\(\)$/);
@@ -345,7 +358,9 @@ test('Watch screenshots preserve current native dimensions and identify experime
   assert.equal(producer.buildIdentifier, '1E1110');
   assert.equal(producer.appSourceCommit, 'd4915c1dc0bc9e4134f3b39fa536871c26cae948');
   assert.equal(review.reviewedGuideSourceCommit, publication.nativeSourceCommit);
-  assert.equal(producer.runtimeInputManifestSHA256, review.sourceEquivalence.runtimeInputManifestSHA256);
+  assert.equal(producer.runtimeInputManifestSHA256, review.watchCaptureEquivalence.runtimeInputManifestSHA256);
+  assert.equal(producer.appSourceCommit, review.watchCaptureEquivalence.candidateSourceCommit);
+  assert.equal(review.watchCaptureEquivalence.runtimeInputCount, review.watchCaptureEquivalence.unchangedRuntimeInputCount);
   assert.equal(producer.bundleIdentifier, 'dev.arcsignal.Spectra.watchkitapp');
   assert.equal(producer.minimumOSVersion, '27.0');
   assert.equal(producer.captureMethod, 'xcrun simctl io screenshot');
@@ -459,7 +474,7 @@ test('Spectra product wordmark preserves approved pixels and accessible placemen
     assert.doesNotMatch(wordmark, /<(?:text|path|script|foreignObject)\b/, 'No retypesetting or tracing');
     assert.doesNotMatch(html.match(/<header[\s\S]*?<\/header>/)?.[0] ?? '', /spectra-wordmark/);
     assert.doesNotMatch(html.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? '', /spectra-wordmark/);
-    if (name === 'spectra.html') assert.match(html, /alt="Spectra’s white signal-wave icon on black"/);
+    if (name === 'spectra.html') assert.match(html, /alt="Spectra’s Satin Monochrome icon with a silver wave on black"/);
   }
   assert.match(pages.get('index.html'), /<h3><svg class="spectra-wordmark"/);
   assert.match(pages.get('spectra.html'), /class="hero-copy hero-copy--branded"/);
@@ -594,7 +609,7 @@ test('Spectra imagery and mode descriptions match current radio and magnetic wor
   const html = pages.get('spectra.html');
   const quickCheck = html.match(/<article><p class="step-label">01 \/ Quick Check[\s\S]*?<\/article>/)?.[0];
   assert.ok(quickCheck);
-  assert.match(quickCheck, /Bluetooth broadcasts, with optional local-network observations/);
+  assert.match(quickCheck, /Choose Bluetooth, local-network discovery or both for a 30-second check/);
   assert.match(quickCheck, /No magnetic measurement or calibration/);
   assert.match(html, /02 \/ Area Sweep/);
   assert.match(html, /Magnetic measurement is available in Area Sweep/);
@@ -627,7 +642,7 @@ test('magnetic guidance explains placement, practice, and inconclusive quiet rea
 
 test('website Guide is generated from all native topics with release and support context', async () => {
   const payload = JSON.parse(await readFile(join(root, 'assets/data/spectra-guide.json'), 'utf8'));
-  assert.equal(payload.appVersion, '1.4.2');
+  assert.equal(payload.appVersion, '1.5.0');
   assert.match(payload.build, /^\d{4,}$/);
   assert.match(payload.buildIdentifier, /^\d+[A-Z]+\d{4,}$/);
   assert.ok(payload.buildIdentifier.endsWith(payload.build));
@@ -837,7 +852,8 @@ test('location tagging remains per-check, optional, source-specific and separate
   const guide = JSON.parse(await readFile(join(root, 'assets/data/spectra-guide.json'), 'utf8'));
   const sections = guide.articles.flatMap(({ content }) => content.sections.concat(content.technicalSections));
   const section = id => guidePlainText(sections.find(item => item.id === id).body);
-  for (const phrase of ['off for each new check', 'permission is denied', 'single position',
+  for (const phrase of ['It starts off and only requests location access if you turn it on',
+    'Starting with Bluetooth from Welcome or repeating a Quick Check keeps it off', 'permission is denied', 'single position',
     'Watch captures do not receive the phone’s location', 'Location is not required']) {
     assert.ok(section('tag-location').includes(phrase), phrase);
   }
@@ -1042,7 +1058,10 @@ test('Guide and policy distinguish Spectra Settings from iPhone permissions', ()
   const policy = prose(pages.get('spectra-privacy.html'));
   assert.match(guide, /Settings → Preferences → App icon/);
   assert.match(guide, /Satin Monochrome/);
-  assert.match(guide, /The 27 choices are grouped into Signature, Patterns, Mesh and Seasonal/);
+  assert.match(guide, /tap one of the 55 choices/);
+  for (const section of ['Signature', 'Patterns', 'Mesh', 'Seasonal', 'Instruments', 'Materials', 'Art', 'Special Editions']) {
+    assert.ok(guide.includes(section + ' — '), section);
+  }
   assert.match(guide, /confirmed icon also appears on Spectra’s privacy cover/);
   assert.match(guide, /For Access not allowed, change Spectra’s access in iPhone Settings/);
   assert.match(guide, /fresh access check/);

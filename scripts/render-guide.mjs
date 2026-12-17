@@ -6,17 +6,33 @@ import { escapeHTML as escape, renderGuideInline as inline } from './guide-inlin
 
 // Input is generated from Spectra's native Guide, never visitor-supplied HTML.
 // Escape every value anyway: native help and public HTML have different contexts.
-export async function renderGuide() {
-  const styleRevision = async file => createHash('sha256').update(await readFile(join(root, file))).digest('hex').slice(0, 12);
+async function releaseContext() {
   const document = JSON.parse(await readFile(join(root, 'assets/data/spectra-guide.json'), 'utf8'));
   const publication = JSON.parse(await readFile(join(root, 'content/guide-publication.json'), 'utf8'));
+  const gallery = JSON.parse(await readFile(join(root, 'assets/data/spectra-screenshots.json'), 'utf8'));
+  const preview = publication.status === 'release-candidate';
   if (publication.schemaVersion !== 1 || !['release-candidate', 'released'].includes(publication.status)
+    || publication.holds?.manualRelease !== preview || publication.holds?.websitePublication !== preview
+    || !/^\d+\.\d+\.\d+$/.test(document.appVersion) || !/^[1-9]\d{3,}$/.test(document.build)
+    || !/^[1-9]\d*[A-Z]+\d{4,}$/.test(document.buildIdentifier) || document.buildIdentifier.match(/\d+$/)[0] !== document.build
+    || gallery.appVersion !== document.appVersion || gallery.bundleBuild !== document.build
+    || gallery.buildIdentifier !== document.buildIdentifier || gallery.appSourceCommit !== publication.nativeSourceCommit
     || publication.documentationVersion !== document.appVersion || publication.documentationBuild !== document.build
     || !/^\d+\.\d+\.\d+$/.test(publication.publicVersion) || !/^[1-9]\d{3,}$/.test(publication.publicBuild)
     || (publication.status === 'released' && (publication.publicVersion !== document.appVersion || publication.publicBuild !== document.build))
-    || (publication.status === 'release-candidate' && Number(publication.publicBuild) >= Number(document.build))) {
+    || (preview && (Number(publication.publicBuild) >= Number(document.build)
+      || publication.publicVersion.localeCompare(document.appVersion, 'en', { numeric: true }) >= 0))) {
     throw new Error('Guide publication review is stale or inconsistent. Confirm the public release before updating it.');
   }
+  return { document, publication, gallery, preview };
+}
+
+export async function renderGuide() {
+  return guideHTML(await releaseContext());
+}
+
+async function guideHTML({ document, publication }) {
+  const styleRevision = async file => createHash('sha256').update(await readFile(join(root, file))).digest('hex').slice(0, 12);
   const product = await readFile(join(root, 'spectra.html'), 'utf8');
   const header = product.match(/<header\b[\s\S]*?<\/header>/)?.[0];
   const footer = product.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
@@ -48,8 +64,8 @@ export async function renderGuide() {
   <main id="main" tabindex="-1" class="shell guide-page">
     <div class="guide-intro"><p class="eyebrow">Spectra / Guide</p><h1>Understand what<br>you’re <em>seeing.</em></h1>
     <p class="lead">Choose a topic for practical steps, clear explanations, and the limits that matter.</p>
-    <p class="caption">Guide for version ${escape(document.appVersion)} · Build ${escape(document.buildIdentifier)} · Also available offline in the app.</p>
-    ${publication.status === 'release-candidate' ? `<p class="caption">This Guide covers the ${escape(document.appVersion)} release candidate. The public App Store version is ${escape(publication.publicVersion)}; some screens and options described here are not yet in that version.</p>` : ''}
+    <p class="caption">Guide for version ${escape(document.appVersion)} · Build ${escape(document.buildIdentifier)} · Also available offline in the app.</p>${publication.status === 'release-candidate' ? `
+    <p class="caption">This Guide covers the ${escape(document.appVersion)} release candidate. The public App Store version is ${escape(publication.publicVersion)}. Some screens and options described here are not yet in that version.</p>` : ''}
     <p class="caption">${escape(document.supportedHardware)} · ${escape(document.minimumOS)}</p>
     <p class="caption">Optional Experimental Watch companion · ${escape(document.minimumWatchOS)} · Paired iPhone required</p></div>
     <div class="guide-layout"><nav class="guide-contents" aria-label="Guide topics">
@@ -79,8 +95,33 @@ ${article.technicalSections.length ? `        <details><summary>Technical detail
   return html;
 }
 
-if (process.argv.includes('--check')) {
-  if (await readFile(join(root, 'guide.html'), 'utf8') !== await renderGuide()) throw new Error('Guide HTML is stale. Run npm run guide.');
-} else if (process.argv[1]?.endsWith('render-guide.mjs')) {
-  await writeFile(join(root, 'guide.html'), await renderGuide());
+// Keep every visible version on the same release record. Validate every target
+// before writing so a missing marker cannot leave a partial version change.
+export async function renderVersionedPages() {
+  const context = await releaseContext();
+  const { gallery, publication, preview } = context;
+  const version = gallery.appVersion + (preview ? ' preview' : '');
+  const labels = {
+    'index.html': `Spectra · ${version} (${gallery.buildIdentifier})` + (preview ? ` · Public: ${publication.publicVersion}` : ''),
+    'spectra.html': `Screens captured on ${version} build ${gallery.buildIdentifier}.` +
+      (preview ? ` The public App Store version is ${publication.publicVersion}.` : ''),
+  };
+  const pages = { 'guide.html': await guideHTML(context) };
+  const start = '<!-- spectra-version -->', end = '<!-- /spectra-version -->';
+  for (const [file, label] of Object.entries(labels)) {
+    const page = await readFile(join(root, file), 'utf8');
+    const from = page.indexOf(start), to = page.indexOf(end);
+    if (from < 0 || to < from + start.length || page.lastIndexOf(start) !== from || page.lastIndexOf(end) !== to
+      || page.slice(from + start.length, to).includes('<')) throw new Error(`Invalid version label in ${file}`);
+    pages[file] = page.slice(0, from + start.length) + escape(label) + page.slice(to);
+  }
+  return pages;
+}
+
+if (process.argv[1]?.endsWith('render-guide.mjs')) {
+  for (const [file, html] of Object.entries(await renderVersionedPages())) {
+    if (await readFile(join(root, file), 'utf8') === html) continue;
+    if (process.argv.includes('--check')) throw new Error(`${file} is stale. Run npm run guide.`);
+    await writeFile(join(root, file), html);
+  }
 }

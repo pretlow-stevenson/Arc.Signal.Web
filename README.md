@@ -16,9 +16,39 @@ this is not access control. Keep it crawlable so search engines can read that di
 
 ## Development
 
-December 10 candidate preparation: the native-derived Guide and Start help describe 1.4.2 / 1E1111, exported from immutable source `f303f3a1a957e1c4d04a0343b590e9a9652c0e75`. The public App Store remains at 1.4.1 / 1E1106. Quick Check help describes retained totals and Signal breakdown, with individual findings in full results. Watch setup follows Settings → Preferences → Experimental Watch. Monitor distinguishes live latest activity and its fixed snapshot from Change timeline in completed results. This branch stages website content without publishing it.
+### 1.5.0 website candidate for manual release
 
-The default iPhone capture identity is version 1.4.2 / 1E1110 / 1110, captured from reviewed source `d4915c1dc0bc9e4134f3b39fa536871c26cae948`. All 418 runtime inputs in the capture checkout matched that frozen 1110 source; this historical proof does not claim whole-runtime equivalence with 1111. The gallery retains the exact Info.plist, executable stub, separate Debug runtime and runtime input manifest hashes. Illustrated Home has no measurement results. The light Smart Glasses frame and the dark magnetic Area Sweep and Monitor frames show disclosed simulated examples. The magnetic frame is scrolled to the unchanged meter; the generic live header, removed Quick Check featured finding, and reorganized iPhone Settings are not pictured. Monitor shows the retained Latest activity and snapshot controls. Each image retains its capture test and timestamp. The Watch completion screenshot uses 1110 with a visible example label and its independent native capture record. Watch Start retains the original 1028 capture. See `docs/screenshot-content-review.json` for the scoped 1111 applicability review and producer evidence.
+This offline candidate builds on the 1.4.2 website revision `a0c0e17`. The
+Guide comes from Spectra 1.5.0 (1F1118), source
+`a09de7c5b88c3bb57515c5f2015f9a4e82d8e9bf`. At preparation on December 17,
+the public app remained 1.4.2 (1E1111). Submission and approval leave this
+website on hold pending a separate manual release decision.
+
+The default iPhone capture identity is version 1.5.0 / 1F1118 / 1118,
+captured from reviewed source `a09de7c5b88c3bb57515c5f2015f9a4e82d8e9bf`.
+All four iPhone gallery images are native 1118 simulator captures in dark
+appearance. Illustrated Scan has no signal data. The other three use disclosed
+example readings. Converting each capture to lossless WebP preserved the
+1320 × 2868 pixels. Watch Start remains the original 1028 image. The completion
+example remains the 1110 Watch image. The updated timestamps in saved Watch
+captures and the new Watch icon do not appear in these views. The validation
+record is in `docs/screenshot-content-review.json`.
+
+The product hero now shows the default Satin Monochrome icon. The website
+logo mask and favicon retain the flat signal mark. The hero uses an optimized
+WebP export at native resolution from the 1118
+`App/Spectra/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png`
+(SHA-256 `5016043208f7b1fbe844769b034aa7ac2e61152b0a5f469692c221f5da88e1ee`).
+The conversion used `cwebp -m 6 -q 92 -metadata icc`. The hero file is covered
+by the existing public content budget.
+
+After the owner authorizes publication and the manually released app is
+verified live, set `status` to `released`, `publicVersion` to `1.5.0` and
+`publicBuild` to `1118` in `content/guide-publication.json`. Set both
+`holds.manualRelease` and `holds.websitePublication` to `false`. Run
+`npm run guide && npm run support && npm run build` to regenerate and
+check the home, product, Guide and support pages together. Pushing the
+website main branch can publish immediately.
 
 To import a new four-screen native iPhone gallery without overwriting the app repository’s historical package, run `node scripts/import-spectra-captures.mjs /path/to/SigInt.Scanner /path/to/candidate-gallery`. The explicit package must contain `manifest.json`, `capture-build.json` and the four native PNGs under `captures/`. It requires the organization bundle `dev.arcsignal.Spectra`. Omitting the package argument retains the historical package path and its `com.arcsignal.Spectra` identity requirement. Both paths enforce source, build, PNG dimensions, image hashes and lossless pixel checks before accepting the converted images.
 

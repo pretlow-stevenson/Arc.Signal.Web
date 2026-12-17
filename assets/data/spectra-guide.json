@@ -1,5 +1,5 @@
 {
-  "appVersion" : "1.4.2",
+  "appVersion" : "1.5.0",
   "articles" : [
     {
       "category" : "gettingStarted",
@@ -15,12 +15,12 @@
             "title" : "Supported iPhones"
           },
           {
-            "body" : "Welcome explains the app. **Get Started** opens measurement setup. Tap a measurement to request its access; a readiness checkmark reflects the system response. You can continue without every permission. A prompt explains what remains unconfigured, and a later check requests only missing access.",
+            "body" : "On **Welcome**, tap **Start with Bluetooth** for a 30-second Quick Check. Spectra checks Bluetooth access first and leaves location off. To review permissions first, tap **Choose measurements**. You can continue without granting every permission and set up the others later.",
             "id" : "welcome",
             "title" : "Start with access"
           },
           {
-            "body" : "**Quick Check** uses Bluetooth and optional **Local network** for 30 seconds. **Area Sweep** can use Bluetooth, **Local network**, and **Motion and magnetic**, together or independently, with an extendable 30-minute limit. **Monitor** is stationary and radio-only. **Smart Glasses** and **Watches & Wearables** keep Bluetooth fixed; their short preparation screen offers the same optional **Tag location** choice as other iPhone checks. Focused checks offer name search and a separate **View observed activity** route for Bluetooth identities that did not match. Device types are estimates, not selectable filters.",
+            "body" : "For a 30-second **Quick Check**, choose Bluetooth, **Local network** or both. **Area Sweep** also offers **Motion and magnetic**, alone or with radio measurements, and has an extendable 30-minute limit. With Bluetooth selected, both checks can recognize broadcasts from supported glasses and wearables. **Monitor** is stationary and radio-only. **Smart Glasses** and **Watches & Wearables** use only Bluetooth. Their setup screen includes the same optional **Tag location** choice as other iPhone checks.",
             "id" : "sources",
             "title" : "Choose measurements for each check"
           },
@@ -35,12 +35,12 @@
             "title" : "Read Coverage"
           },
           {
-            "body" : "Before any iPhone check, optionally turn on **Tag location**. It is off for each new check and asks for Location access only when chosen. Approximate access is supported; scanning still works if permission is denied or a usable fix is unavailable. Spectra requests a single position near collection start and stops requesting it after a short window. **Scan start location** shows coordinates and estimated accuracy, not an address, route, room, or detected-device position. You can separately enable automatic map previews of saved areas through Apple Maps; this does not request your current location. Watch captures do not receive the phone’s location when imported. Location is not required for Bluetooth, local-network, or magnetic measurements.",
+            "body" : "When choosing measurements for an iPhone check, you can turn on **Tag location**. It starts off and only requests location access if you turn it on. Starting with Bluetooth from Welcome or repeating a Quick Check keeps it off. Approximate access is supported; scanning still works if permission is denied or a usable fix is unavailable. Spectra requests a single position near collection start and stops requesting it after a short window. **Scan start location** shows coordinates and estimated accuracy, not an address, route, room, or detected-device position. You can separately enable automatic map previews of saved areas through Apple Maps; this does not request your current location. Watch captures do not receive the phone’s location when imported. Location is not required for Bluetooth, local-network, or magnetic measurements.",
             "id" : "tag-location",
             "title" : "Remember where a check began"
           },
           {
-            "body" : "Only on-device analysis requires an Apple Intelligence-capable iPhone with Apple Intelligence enabled and ready in a supported language and region. If your iPhone does not support it, or the model is disabled or still downloading, you can still scan, review all measured evidence, and export JSON. No analysis runs automatically. Availability is checked separately when you use analysis.",
+            "body" : "Only on-device analysis requires an Apple Intelligence-capable iPhone with Apple Intelligence enabled and ready in a supported language and region. If your iPhone does not support it, or the model is disabled or still preparing, you can still scan, review all measured evidence, and export JSON. No analysis runs automatically. Availability is checked separately when you use analysis.",
             "id" : "analysis-availability",
             "title" : "Apple Intelligence is optional"
           },
@@ -50,12 +50,12 @@
             "title" : "Take your time, with a clear stopping point"
           },
           {
-            "body" : "Touch and hold Spectra’s app icon, then choose **Quick Check**, **Smart Glasses**, or **Watches & Wearables**. **Quick Check** opens measurement selection; the glasses and wearable shortcuts open their Bluetooth-only preparation screen. Location tagging stays optional and off until you choose it. On first use, finish **Welcome** and measurement setup, then explicitly start your requested check. Canceling clears that request. If a check is still open, including its completed results, or another task is presented over the app, Spectra preserves it instead of starting another scan; close it and choose the shortcut again. Shortcuts do not enable background scanning or completion sounds.",
+            "body" : "Touch and hold Spectra’s app icon, then choose **Quick Check**, **Smart Glasses**, or **Watches & Wearables**. **Quick Check** opens measurement selection; the glasses and wearable shortcuts open their Bluetooth-only preparation screen. Location tagging stays optional and off until you choose it. On first use, finish **Welcome**, then explicitly start your requested check. The shortcut takes priority over starting a separate Bluetooth check. Canceling clears that request. If a check is still open, including its completed results, or another task is presented over the app, Spectra preserves it instead of starting another scan; close it and choose the shortcut again. Shortcuts do not enable background scanning or completion sounds.",
             "id" : "shortcuts",
             "title" : "Start from the Home Screen"
           },
           {
-            "body" : "Choose **Satin Monochrome** (the default), **Classic** (the original flat icon), **Midnight Signal**, **Dimensional Cobalt**, **Spectra Blue**, **Light**, **Blue on White**, **Ferrofluid**, **Field Notes**, **Ink on Black**, **Canopy**, **Ocean**, **Terrazzo**, **Contour**, **Night Sky**, **Cobalt Mesh**, **Graphite Mesh**, **Pumpkin Patch**, **Candy Cane**, **Christmas Tree**, **Snowfall**, **Gingerbread**, **Winter Knit**, **Celebration Gold**, **Harvest Leaves**, **Holiday Lights**, or **Velvet Ribbon** in **Settings** → **Preferences** → **App icon**. The 27 choices are grouped into Signature, Patterns, Mesh and Seasonal. A checkmark identifies the icon confirmed by iOS; a spinner shows a change in progress. The confirmed icon also appears on Spectra’s privacy cover. This changes the app icon, not the colors inside Spectra. Your iPhone’s icon appearance settings may adjust the colors. **Reset Spectra** erases local data and returns to **Welcome** first, then asks iOS to restore **Satin Monochrome**, the default app icon. If iOS takes longer than expected, Spectra reports the unconfirmed change; iOS may still finish an earlier request. Review the icon in **Settings** after setup.",
+            "body" : "In **Settings** → **Preferences** → **App icon**, tap one of the 55 choices. A checkmark identifies the icon confirmed by iOS. A spinner shows a change in progress. The confirmed icon also appears on Spectra’s privacy cover. Your selection changes the app icon, not the colors inside Spectra. Your iPhone’s icon appearance settings may adjust the colors.\n\n**Satin Monochrome** is the default. **Reset Spectra** erases local data and returns to **Welcome** first, then asks iOS to restore **Satin Monochrome**. If iOS takes longer than expected, Spectra reports the unconfirmed change. Check the selected icon again after setup.\n\n**Signature** — **Satin Monochrome**, **Classic**, **Midnight Signal**, **Dimensional Cobalt**, **Spectra Blue**, **Light**, **Blue on White**, **Ferrofluid**, **Field Notes**, **Ink on Black**.\n\n**Patterns** — **Canopy**, **Ocean**, **Terrazzo**, **Contour**, **Night Sky**.\n\n**Mesh** — **Cobalt Mesh**, **Graphite Mesh**.\n\n**Seasonal** — **Pumpkin Patch**, **Candy Cane**, **Christmas Tree**, **Snowfall**, **Gingerbread**, **Winter Knit**, **Celebration Gold**, **Harvest Leaves**, **Holiday Lights**, **Velvet Ribbon**, **Cherry Blossom**, **Spring Rain**, **New Growth**, **Poolside**, **Solstice**, **Palm Shade**.\n\n**Instruments** — **Phosphor**, **Spectrum**, **Frequency**, **Infrared**, **Blueprint**, **Aerospace**.\n\n**Materials** — **Titanium**, **Obsidian**, **Kintsugi**, **Porcelain**, **Carbon**, **Rose Gold**.\n\n**Art** — **Vermilion**, **Ukiyo-e**, **Aurora**, **Desert**, **Bauhaus**, **Retrograde**.\n\n**Special Editions** — **Arc Signal**, **Tokyo**, **First Light**, **Founder’s Edition**.",
             "id" : "app-icon",
             "title" : "Choose an app icon"
           },
@@ -99,7 +99,7 @@
             "title" : "Why is a saved signal not available?"
           },
           {
-            "body" : "Spectra uses a fixed standard text size. Changing iOS Dynamic Type or Larger Text does not resize the app’s own interface. VoiceOver labels remain available, and contrast and reduced-motion preferences still apply. System-owned permission dialogs and sharing interfaces are controlled by iOS.",
+            "body" : "Spectra follows your iPhone’s text size, including **Larger Text**. You may need to scroll to see all the controls. VoiceOver can read labels and measurements. You can also adjust contrast and Reduce Motion in iPhone accessibility settings.",
             "id" : "text-size",
             "title" : "Text size and accessibility"
           },
@@ -136,7 +136,7 @@
             "title" : "Monitor This Area"
           },
           {
-            "body" : "**Smart Glasses** and **Watches & Wearables** are 30-second Bluetooth checks with results focused on that device type. **Quick Check** and **Area Sweep** can also recognize these broadcasts when Bluetooth is selected. No pairing required.",
+            "body" : "**Smart Glasses** and **Watches & Wearables** are 30-second Bluetooth checks with results focused on that device type. No pairing required. On iPhone, **Quick Check** and **Area Sweep** can also recognize these broadcasts when Bluetooth is selected. Open **Review Bluetooth matches** in their results to see possible matches without another scan.",
             "id" : "focused-checks",
             "title" : "Focused Bluetooth checks"
           }
@@ -192,9 +192,19 @@
             "title" : "A useful clue without an exact model"
           },
           {
-            "body" : "Choose **Smart Glasses** or **Watches & Wearables** from **Focused Bluetooth checks** for a 30-second Bluetooth observation with results focused on that device type. **Quick Check** and **Area Sweep** can also recognize these broadcasts when Bluetooth is selected. **Watches & Wearables** includes supported smartwatches, fitness bands and trackers, smart rings, and other wearables; glasses stay in their own check. Results include catalog matches, reviewed possible category evidence, and explicitly **Possible** indications from names such as Smart Watch, Smart Ring, Fitness Tracker, or Smart Frames. Names do not establish a manufacturer or model. Names without a supported type, accessories, generic services, and company codes alone do not qualify. Spectra cannot tell whether a microphone, camera, or conversation-summary feature is active.",
+            "body" : "If you selected Bluetooth for an iPhone **Quick Check** or **Area Sweep**, open the completed or saved results. Tap **Review Bluetooth matches** to look for glasses and wearables without starting another scan. One signal can fit both groups. Open **Why this matched** to see the clues. When the check retained Bluetooth signals, **All Bluetooth activity** lists them all, including unclassified signals. Return to the original results to use tools for the full check.",
+            "id" : "bluetooth-matches",
+            "title" : "Review Bluetooth matches"
+          },
+          {
+            "body" : "Under **Focused Bluetooth checks**, choose **Smart Glasses** or **Watches & Wearables** for a 30-second check that shows possible matches first. Wearables include supported smartwatches, fitness bands and trackers, and smart rings. Spectra uses catalog entries, broadcast clues and names such as Smart Ring or Smart Frames. A name alone cannot confirm a manufacturer or model. Generic services, accessories and company codes alone do not qualify. Spectra cannot tell whether a microphone, camera or conversation-summary feature is active.",
             "id" : "specialists",
             "title" : "Check for glasses or wearables"
+          },
+          {
+            "body" : "Open **Why this matched** to see what supports a possible match. If **Other observed Bluetooth activity** appears, choose **View observed activity** to inspect signals that didn’t match. These signals stay outside the focused check’s export, analysis and **Bluetooth Proximity** choices. Save any results you want to keep. **Check again** reopens setup for the same type of check. Starting it takes a fresh snapshot and leaves earlier saved results unchanged.",
+            "id" : "focused-results",
+            "title" : "Review or repeat a focused check"
           },
           {
             "body" : "Reviewed names and some manufacturer-documented Bluetooth services can suggest a smart-glasses family. The check also includes supported head-worn smart displays; not every result is ordinary eyewear. Shared pairing names or services may not distinguish its models or generations. Generic audio, battery, and input services do not identify glasses by themselves. Wired display glasses, devices already connected elsewhere, and powered-off or quiet devices may not expose a recognizable Bluetooth advertisement. No match does not rule out glasses nearby.",
@@ -202,12 +212,12 @@
             "title" : "A glasses family, not necessarily a model"
           },
           {
-            "body" : "During a wearable check, the overview counts findings by type. Repeated broadcasts from the same retained Bluetooth identity count once; rotating identities can still represent one physical device. After completion, **Search names** finds a particular supported match without changing the type counts. Device types are estimates, not selectable filters. **View observed activity** opens every other retained Bluetooth identity, including names whose type could not be determined. This separate context is not a specialist match and is excluded from specialist export, analysis, and proximity choices. Export, on-device analysis choices, and **Bluetooth Proximity** still include every eligible finding in the check, regardless of the display filters. Older sessions without a recorded wearable subtype appear under **Other wearables** without changing their saved product interpretation.",
+            "body" : "In **Bluetooth matches** or a completed **Watches & Wearables** check, tap a wearable type to jump to its results without applying a filter. **Search names** narrows the list without changing recorded counts. Each Bluetooth identity counts once per type, even if it broadcasts repeatedly. One device can use several identities. Types are estimates. Older findings with no recorded subtype appear under **Other wearables** and keep their saved interpretation.",
             "id" : "wearable-filters",
             "title" : "Understand the wearable overview"
           },
           {
-            "body" : "**Monitor** compares Bluetooth and local-network observations with a baseline while your iPhone stays in one place. **New identities recorded** counts identities first seen after that baseline, excluding identities seen earlier in this Monitor session. Open **View activity & help** for a fixed activity snapshot while Monitor continues; close and reopen for later activity. **Stop Monitor** opens the full retained inventory. Rotating or intermittent broadcasts can cause changes without a device arriving or leaving. Magnetic exploration belongs in **Area Sweep**.",
+            "body" : "**Monitor** compares Bluetooth and local-network observations with a baseline while your iPhone stays in one place. **New identities recorded** counts identities first seen after that baseline, excluding identities seen earlier in this Monitor session. Open **View activity & help** for a fixed activity snapshot while Monitor continues. Choose **Refresh activity** to see later changes without resetting the baseline. **Stop Monitor** opens the full retained inventory. Rotating or intermittent broadcasts can cause changes without a device arriving or leaving. Magnetic exploration belongs in **Area Sweep**.",
             "id" : "monitor",
             "title" : "Watch for radio changes"
           }
@@ -283,7 +293,7 @@
             "title" : "Check what was actually measured"
           },
           {
-            "body" : "A product name can be changed or spoofed. Strong Bluetooth readings are not distance, and magnetic spikes can come from ordinary magnets or wiring. Neither identifies recording activity. Clear measurement filters and name search to include every retained result. In focused Bluetooth checks, also open **View observed activity**; an unidentified device may not appear among supported matches.",
+            "body" : "A product name can be changed or spoofed. Strong Bluetooth readings cannot establish distance, and magnetic spikes can come from ordinary magnets or wiring. Neither identifies recording activity. Clear measurement filters and name search to include every retained result. An unidentified device may not appear among possible matches. For other signals, open **All Bluetooth activity** in **Bluetooth matches** or **View observed activity** in a focused check when available.",
             "id" : "interpret",
             "title" : "Separate clues from conclusions"
           },
@@ -545,9 +555,9 @@
             "title" : "A fluctuation is not always an event"
           },
           {
-            "body" : "Saved magnetic graph retains a downsampled, bounded view of display readings, independently of detector events. Expand **Magnetic graph** in completed or saved results, switch **Actual field** or **Δ Reference**, and move the slider to inspect a reading. Reference changes and missing readings break the line. Older checks without graph data cannot recreate it.",
+            "body" : "During a sweep, choose **Inspect retained readings** to explore a snapshot with the slider or VoiceOver while measurement continues. Gaps and missing reference values stay unknown. The saved graph keeps a limited sample of display readings, separately from detector events. Expand **Magnetic graph** in completed or saved results, switch **Actual field** or **Δ Reference**, and move the slider to inspect a reading. Reference changes and missing readings break the line. Older checks without graph data cannot recreate it.",
             "id" : "replay",
-            "title" : "Review the graph after finishing"
+            "title" : "Inspect live and saved readings"
           }
         ],
         "steps" : [
@@ -678,7 +688,7 @@
             "title" : "Read the recorded comparison count"
           },
           {
-            "body" : "The live **Latest activity** panel shows the latest recorded change. Tap **Mark latest activity reviewed** to acknowledge that change. Open **View activity & help** for a fixed snapshot of timestamped retained activity. Expand **What the labels mean** for help interpreting it. Incoming observations do not move the snapshot’s rows while you read. Close and reopen for later activity. Up to 40 raw events are retained, including baseline capture when present. Repeated identity-and-kind events are combined. Older activity may no longer be available, and one identity can have several kinds of activity. Viewing activity or the Guide leaves review status and the baseline unchanged. Monitor continues while Spectra stays active.",
+            "body" : "The live **Latest activity** panel shows the latest recorded change. Tap **Mark latest activity reviewed** to acknowledge that change. Open **View activity & help** for a fixed snapshot of timestamped retained activity. Expand **What the labels mean** for help interpreting it. Incoming observations do not move the snapshot’s rows while you read. Choose **Refresh activity** to update this same comparison deliberately. Refresh keeps your review status and baseline unchanged; if the comparison changes, close and reopen activity instead. Up to 40 raw events are retained, including baseline capture when present. Repeated identity-and-kind events are combined. Older activity may no longer be available, and one identity can have several kinds of activity. Viewing activity or the Guide leaves review status and the baseline unchanged. Monitor continues while Spectra stays active.",
             "id" : "activity",
             "title" : "Read activity without stopping Monitor"
           },
@@ -779,7 +789,7 @@
             "title" : "Confirm a check was saved"
           },
           {
-            "body" : "**Sessions** groups checks by their original capture day, newest first, with the newest capture times first inside each day. The most recent day starts open; tap any date heading to show or hide its sessions. Each heading counts all saved versions for that day, including rechecks. You can keep several days open, and your choices stay in place while moving between tabs or opening and returning from a session. These choices are not saved across app launches. A new most-recent day starts open; deleting all history or changing time zone can reset the day groups. Each row keeps its check-type or Watch-origin icon even after you rename it.",
+            "body" : "**Sessions** groups checks by their original capture day, newest first, with the newest capture times first inside each day. The most recent day starts open. You can tap any date heading to show or hide its sessions. A closed day with one session can show its check type when space allows. Totals include rechecks. You can keep several days open, and your choices stay in place while moving between tabs or opening and returning from a session. These choices are not saved across app launches. A new most-recent day starts open; deleting all history or changing time zone can reset the day groups. Each row keeps its check-type or Watch-origin icon even after you rename it.",
             "id" : "browsing",
             "title" : "Find a check by day"
           },
@@ -817,6 +827,11 @@
             "body" : "In a saved session, swipe right on an individual finding to reveal **Pin** or **Unpin**. A full swipe performs that action. A blue border and filled pin identify pinned findings. For grouped radio results, expand the group or open **Show all signals** to pin one exact identity. You can also open a finding’s details and use **Your finding review**: choose **Pin finding** or **Add personal note** to record up to 512 characters of your own context. Tap **Save** to keep a personal note. With unsaved changes, **Cancel** asks before discarding. Dismiss the prompt to keep editing, or choose **Discard changes**. **Unpin finding** removes only the shortcut; clear a personal note and tap **Save** to remove that note. For grouped radio results, choose one exact identity before editing. **Pinned findings** and **Findings with personal notes** open your reviewed records regardless of visible results filters. If rechecking removes a specialist match, its retained personal review stays accessible here as **Not a specialist match**, with no analysis or signal comparison. The separate **Other observed Bluetooth activity** view remains evidence-only. Pins and personal notes do not change recognition, counts, or safety. They are separate from the **Expected** label recorded during a check. A new recheck copies the source session’s current pins and personal notes for identities it retains; each saved copy can then be edited independently. Fresh checks do not inherit them. These local annotations are excluded from JSON, Technical archives, session ZIP collections, and AI explanations; exporting and importing a session does not back them up or restore them.",
             "id" : "finding-review",
             "title" : "Keep track of individual findings"
+          },
+          {
+            "body" : "Open an original Bluetooth-only iPhone Quick Check in **Sessions**. If available, choose **Repeat this check** to take a new 30-second reading. Keep the phone in the same spot. Location stays off. Spectra compares counts only when both checks ran for 30 seconds on the same iPhone model with comparable coverage and the same recognition rules. Broadcasts can rotate, so a difference in counts cannot establish which devices came or went. The comparison appears when the new check finishes and is not saved with the session. **Recheck** instead applies newer recognition to existing evidence.",
+            "id" : "repeat-check",
+            "title" : "Compare two Bluetooth checks"
           },
           {
             "body" : "A blue dot beside a session means newer recognition is available. Open it and choose **Recheck session**. A dot beside a collapsed recheck count means an eligible copy is inside; expand it to find that session. Spectra reinterprets compatible saved radio evidence using the engine and catalog bundled with your app update. It does not start Bluetooth or network discovery, collect new measurements, or upload your capture. Opening a session alone does not clear the dot.",
@@ -894,7 +909,7 @@
             "title" : "Compare saved sizes"
           },
           {
-            "body" : "**Sessions** shows the saved count and primary history-file usage. Tap the upper **Storage** section for details; **Import Sessions** below is a separate action. You can also choose **Session storage** under **Privacy & storage** in Spectra **Settings**. History keeps up to **500 sessions** within **256 MiB**, with originals, rechecks, and imported copies counted separately. These limits are independent: free bytes do not provide another session slot, and an available slot does not guarantee a report will fit. Saving or importing never removes another session to make room. Export important copies, then delete those you no longer need before retrying. Exporting alone does not free history space. **On this iPhone** separately measures local capture files, including protected recovery, pending history files, and received Watch captures; it is not total app storage or free device space. Local history is marked for exclusion from backups; iOS controls backup and restore behavior. Export destinations have their own storage and backup policies.",
+            "body" : "In **Sessions**, tap **Storage** to see the saved count, file usage and remaining slots. **Import Sessions** below is a separate action. You can also choose **Session storage** under **Privacy & storage** in Spectra **Settings**. History keeps up to **500 sessions** within **256 MiB**, with originals, rechecks, and imported copies counted separately. These limits are independent: free bytes do not provide another session slot, and an available slot does not guarantee a report will fit. Saving or importing never removes another session to make room. Export important copies, then delete those you no longer need before retrying. Exporting alone does not free history space. **On this iPhone** separately measures local capture files, including protected recovery, pending history files, and received Watch captures; it is not total app storage or free device space. Local history is marked for exclusion from backups; iOS controls backup and restore behavior. Export destinations have their own storage and backup policies.",
             "id" : "capacity",
             "title" : "Make room without losing another session"
           },
@@ -961,6 +976,11 @@
             "title" : "Analysis JSON"
           },
           {
+            "body" : "Technical archives and collections can retain the original session name, even after a rename. Choose **Reduced** for a single session to leave names out. Pins and personal finding notes stay on this iPhone.",
+            "id" : "recheck-name",
+            "title" : "Sharing a renamed recheck"
+          },
+          {
             "body" : "Includes all retained results within the scan type, confidence, advertised names and payloads, coverage, catalog metadata, session name and notes, retained Monitor events and comparisons, and a saved magnetic graph when applicable. It ignores the visible results filter. Use this for detailed technical review or a supported **Import Sessions** restore. **Export All Sessions** packages these Technical archives in one Spectra ZIP collection; **Export Selected** includes only the saved copies you deliberately select, not their unselected rechecks. Both support collection import. New archives include a checksum; it does not authenticate the author or observations. The file may include personal information. Finding pins and personal finding notes are excluded, even from Technical archives and ZIP collections. They cannot be restored by importing an export. Generated AI explanations are excluded, including any analysis retained by an earlier app version.",
             "id" : "full",
             "title" : "Technical archive"
@@ -1001,7 +1021,7 @@
             "title" : "Keep external research in perspective"
           },
           {
-            "body" : "In **Analyze a finding** on completed or saved results, choose **Analyze on Device**, then select one recorded device or magnetic-event summary. Similar Bluetooth profiles may be different devices: expand the group and choose one identity. Apple Intelligence explains only that selected summary, suggests a practical next step, and states a key limitation. Open **Summary used for analysis** to compare the input with the explanation. Nothing is uploaded. Explanations are temporary: closing this view or choosing another finding clears them. They are not saved with sessions or included in any JSON export.",
+            "body" : "In **Analyze a finding** on completed or saved results, choose **Analyze on Device**, then select one recorded device or magnetic-event summary. Similar Bluetooth profiles may be different devices: expand the group and choose one identity. Apple Intelligence helps choose what to highlight. Spectra uses the selected summary and built-in wording to explain the reading, suggest a next step, and describe a limitation. Open **Summary used for analysis** to compare the input with the explanation. Nothing is uploaded. Explanations are temporary: closing this view or choosing another finding clears them. They are not saved with sessions or included in any JSON export.",
             "id" : "analysis",
             "title" : "Analyze on Device"
           },
@@ -1159,12 +1179,12 @@
         "navigationTitle" : "Troubleshooting",
         "sections" : [
           {
-            "body" : "The device may be silent, sleeping, already connected without recognizable advertisements, on another network, or outside current recognition coverage. Some watches expose more information only in discovery or workout modes. Use general **Quick Check** or **Area Sweep** to include unclassified activity; focused Bluetooth checks show only supported matches. Longer listening may help an intermittent signal but cannot reveal fields the device or iOS does not supply. Do not connect to unknown equipment to force a result.",
+            "body" : "The device may be silent, asleep, already connected, on another network or outside current recognition coverage. If an iPhone **Quick Check** or **Area Sweep** recorded Bluetooth signals, open **Review Bluetooth matches** and then **All Bluetooth activity** to look for unclassified signals. In a focused check, use **View observed activity** when available. Listening longer may help with intermittent signals. Do not connect to unknown equipment to force a result.",
             "id" : "missing",
             "title" : "My known device does not appear"
           },
           {
-            "body" : "An Apple, Garmin, Samsung, or other company code alone does not identify a wearable. Generic heart-rate services can also come from chest straps. Distinctive names can support a possible product match; selected historical protocol patterns remain explicitly uncertain and may not appear on current firmware. **Watches & Wearables** includes supported watches, fitness bands, smart rings, and other wearables. A silent device or a generic service can remain unclassified; use a general check to inspect that activity. A wearable match cannot tell whether a microphone is active.",
+            "body" : "An Apple, Garmin, Samsung or other company code alone cannot identify a wearable. Chest straps can broadcast the same heart-rate service as watches. Some watches share more information only in discovery or workout modes. Names can suggest a product, and older broadcast patterns may change with firmware updates. For a possible match, open **Why this matched** to review the clues. A wearable match cannot tell whether a microphone is active.",
             "id" : "wearables",
             "title" : "Why a nearby watch or ring can remain unknown"
           },
@@ -1232,8 +1252,8 @@
       }
     }
   ],
-  "build" : "1111",
-  "buildIdentifier" : "1E1111",
+  "build" : "1118",
+  "buildIdentifier" : "1F1118",
   "minimumOS" : "iOS 27 or later",
   "minimumWatchOS" : "watchOS 27 or later",
   "privacyPolicyURL" : "https://arcsignal.app/spectra-privacy.html",

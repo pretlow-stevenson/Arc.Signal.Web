@@ -57,8 +57,8 @@ test('the short mode comparison remains complete without empty reference blocks'
 
 test('icon guidance and reset copy preserve confirmed-selection and default semantics',async()=>{
   const icons=setup.sections.find(x=>x.id==='app-icon').body;
-  for(const phrase of ['**Satin Monochrome** (the default)','**Classic** (the original flat icon)',
-    '27 choices','checkmark identifies the icon confirmed by iOS',
+  for(const phrase of ['**Satin Monochrome** is the default','**Classic**',
+    '55 choices','checkmark identifies the icon confirmed by iOS',
     'confirmed icon also appears on Spectra’s privacy cover'])assert.ok(icons.includes(phrase),phrase);
   const policy=await text('spectra-privacy.html');
   assert.match(policy,/restore the default app icon/);
