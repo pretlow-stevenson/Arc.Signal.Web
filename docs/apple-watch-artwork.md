@@ -3,7 +3,7 @@
 The Spectra page uses Apple's front-facing Apple Watch Series 11, 46mm,
 Aluminum Jet Black with Black Sport Band bezel. Both previews share one local
 asset. The genuine app screenshots remain separate, unchanged files with their
-original SE 3 capture identity in `assets/data/spectra-watch-screenshots.json`.
+original Series 10 simulator capture identity in `assets/data/spectra-watch-screenshots.json`.
 
 - Source: [Apple Design Resources](https://developer.apple.com/design/resources/#product-bezels)
 - Package: [Apple Watch Series 11 (2025)](https://devimages-cdn.apple.com/design/resources/download/Bezel-Apple-Watch-Series-11-2025.dmg)
@@ -16,8 +16,8 @@ original SE 3 capture identity in `assets/data/spectra-watch-screenshots.json`.
 Converted with `cwebp -lossless -exact -m 6`; no resizing, recoloring, cropping,
 or added effects. Decoded RGBA pixels were compared with the supplied PNG.
 The screen opening is 416 × 496 pixels, positioned at (72, 192). CSS uses the
-corresponding percentages and `object-fit: contain` to preserve the original
-368 × 448 screenshot proportions, with black filling the narrow side margins.
+corresponding percentages and `object-fit: contain` to fit the native
+416 × 496 screenshots without cropping, stretching or side margins.
 The bezel sits above the screenshot so its own rounded opening defines the
 screen edge. The original image is available from a separate text link.
 

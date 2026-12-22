@@ -17,6 +17,12 @@
   same physical device. Bluetooth and local-network identities are not merged merely
   because their names or manufacturers match.
 </p>
+<p>After an iPhone Quick Check or Area Sweep with Bluetooth, open <strong>Review Bluetooth matches</strong> in the finished or saved results. Check <strong>Why this matched</strong> for the evidence behind a possible match. One signal can appear in both groups. When signals were retained, <strong>All Bluetooth activity</strong> includes unclassified broadcasts too.</p>
+<p>In a focused check, <strong>Check again</strong> returns to setup for a new reading. Save any results you want to keep first. Tap a wearable type to jump to that section. <strong>Search names</strong> narrows the list without changing the recorded counts.</p>
+<h2 id="repeated-sightings">Make sense of a busy space</h2>
+<p>In a completed <strong>Quick Check</strong> or <strong>Area Sweep</strong>, expand <strong>Nearby broadcasts</strong> to inspect unnamed signals individually. The signals in that group can come from different devices.</p>
+<p><strong>Seen</strong> counts sightings while Spectra kept that identity in the check. If the list fills up and the identity drops out, the count starts over if it returns. <strong>Recent readings</strong> shows how many signal-strength samples are still available for comparison. Several sightings do not prove the device stayed nearby.</p>
+<p>For Bluetooth signals seen at least three times, open <strong>Filters</strong>, choose <strong>Repeatedly observed</strong> and tap <strong>Apply</strong>. This option appears only when it can narrow the results. It replaces the measurement selections. In Results, <strong>Clear filters</strong> brings back brief sightings and clears the name search. The saved report and export scope stay the same.</p>
 <h2 id="h_01M3JTA5MKSWR87VRM60B9STF9">Filters do not change your saved evidence</h2>
 <p>
   The <strong>Filters</strong> control narrows completed results by recorded measurement:
@@ -29,12 +35,12 @@
 <h2 id="h_01M3JTA5MKAA6FGG68SJJESEQR">Read the confidence label</h2>
 <ul>
   <li>
-    <strong>Signature match</strong> means the broadcast fits a pattern Spectra recognizes.
-    Those details can be copied, so the device’s identity remains unverified.
+    <strong>Possible</strong> and <strong>Probable</strong> describe supporting
+    evidence, not numeric probabilities.
   </li>
   <li>
-    <strong>Possible match</strong> and <strong>Probable match</strong> describe
-    how closely the evidence fits a known device. Neither is a numeric probability.
+    <strong>Signature match</strong> means fields in a Bluetooth broadcast fit a known pattern.
+    The device’s identity remains unverified. The match cannot establish ownership.
   </li>
   <li>
     <strong>System name</strong> may be cached by the collecting device’s Bluetooth framework rather than transmitted in that observation.
@@ -52,6 +58,11 @@
   Names and broadcasts can be changed or spoofed. Technical details preserve supporting
   fields and recognition sources.
 </p>
+<h2 id="finding-insights">Read Finding insights</h2>
+<p>Under <strong>Analyze a finding</strong>, choose <strong>Analyze on Device</strong> and select one finding. If several signals share a profile, expand the group and choose one. Apple Intelligence helps explain the strongest clue and what remains uncertain. The saved rating stays the same.</p>
+<p>Look for <strong>Recorded clues</strong> when readings are available. For Bluetooth, faint, moderate and strong describe reception. They can’t tell you the distance or direction. <strong>What this can mean</strong> gives an everyday example. A watch might broadcast so a phone can discover it, but the broadcast alone can’t tell you what the wearer is doing.</p>
+<p>Under <strong>What to check next</strong>, start with a check you can try without access to the device. A separate paragraph offers an optional comparison when useful. If the measurements were incomplete, open <strong>Coverage</strong> first.</p>
+<p>Open <strong>Recorded summary</strong> for details. For magnetic changes, compare the peak with the baseline. Up to three of the strongest retained changes can appear here. A repeatable change can guide a closer look, but it can’t identify the object. <a href="https://arcsignal.app/guide.html#exporting">Compare the analysis and sharing options</a>.</p>
 <h2 id="hardware-icons">Hardware icons, separate confidence</h2>
 <p>
   Device icons describe a possible hardware category, not activity.
@@ -95,6 +106,7 @@
   identity or measure metres or direction. A local-network-only finding has no
   measurable physical proximity in Spectra.
 </p>
+<p>Choose <strong>Mark This Spot</strong> when reception settles. If the signal pauses, your reference stays visible. A new dBm reading can appear before a comparison is ready. Hold still while Spectra gathers at least four readings in the last 10 seconds with stable reception. With a stable reading and a reference, Spectra tells you whether reception is stronger, weaker or about the same.</p>
 <h2 id="combined-recognition-clues">Put clues together</h2>
 <p>A supported name can be more useful when other advertised clues agree. Spectra can combine a transmitted Bluetooth name with company data or offered services from the same broadcast, or read model fields in a supported local-network service. These offline checks can suggest a <strong>Possible</strong> family or model while keeping the evidence and uncertainty visible.</p>
 <p>Selected family names allow limited spacing changes, one-letter spelling differences, or a slightly shortened ending while an identifying word stays unchanged. This applies only to reviewed families, not arbitrary names or exact models. Names shortened by Spectra’s storage limit or stripped of control characters are withheld from name matching. Model numbers and edition qualifiers stay distinct. Conflicting product claims remain unresolved.</p>
@@ -134,7 +146,7 @@
 </p>
 <p>
   Open <strong>View activity &amp; help</strong> to review a fixed activity snapshot
-  while measurement continues; close and reopen it for later activity.
+  while measurement continues. Tap <strong>Refresh activity</strong> to see later changes. If the comparison changes, close and reopen the snapshot.
   <strong>Not recently observed</strong> means an identity stopped being observed,
   not proof that a device left. Rotating or intermittent broadcasts can create
   changes without anyone arriving or leaving. Choose <strong>Stop Monitor</strong>

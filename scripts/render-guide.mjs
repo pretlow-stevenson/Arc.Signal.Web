@@ -1,22 +1,83 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import { join } from 'node:path';
 import { root } from './site-files.mjs';
 import { escapeHTML as escape, renderGuideInline as inline } from './guide-inline.mjs';
 
 // Input is generated from Spectra's native Guide, never visitor-supplied HTML.
 // Escape every value anyway: native help and public HTML have different contexts.
-export async function renderGuide() {
-  const styleRevision = async file => createHash('sha256').update(await readFile(join(root, file))).digest('hex').slice(0, 12);
-  const document = JSON.parse(await readFile(join(root, 'assets/data/spectra-guide.json'), 'utf8'));
+// Keep each platform's actual producer. Reusing earlier captures requires
+// a review tied to the exact native Guide and both original manifests.
+export function reviewedGallery(gallery, document, publication, review) {
+  const producer = review.sources?.[gallery.platform];
+  const accepted = review.schemaVersion === 2 && review.appVersion === document.appVersion
+    && review.reviewedGuideBuild === document.build && review.reviewedGuideBuildIdentifier === document.buildIdentifier
+    && review.reviewedGuideSourceCommit === publication.nativeSourceCommit
+    && /^[a-f0-9]{40}$/.test(publication.nativeSourceCommit)
+    && typeof review.reason === 'string' && review.reason.length > 100
+    && gallery.appVersion === document.appVersion && /^[1-9]\d{3}$/.test(gallery.bundleBuild)
+    && Number(gallery.bundleBuild) <= Number(document.build)
+    && gallery.buildIdentifier === document.buildIdentifier.replace(/\d+$/, gallery.bundleBuild)
+    && /^[a-f0-9]{40}$/.test(gallery.appSourceCommit)
+    && (gallery.bundleBuild !== document.build || gallery.appSourceCommit === publication.nativeSourceCommit)
+    && ['appVersion', 'bundleBuild', 'buildIdentifier', 'appSourceCommit']
+      .every(key => typeof gallery[key] === 'string' && producer?.[key] === gallery[key])
+    && Array.isArray(gallery.items) && new Set(gallery.items.map(shot => shot.id)).size === gallery.items.length;
+  if (!accepted) return false;
+  if (gallery.platform === 'watchOS') {
+    return gallery.items.length === 2 && gallery.items.every(shot => {
+      const capture = shot.captureProducer;
+      return ['watch-start', 'watch-complete'].includes(shot.id)
+        && capture?.bundleIdentifier === 'dev.arcsignal.Spectra.watchkitapp'
+        && isDeepStrictEqual(capture, review.itemSources?.watchOS?.[shot.id])
+        && Object.entries(producer).every(([key, value]) => capture[key] === value);
+    });
+  }
+  return gallery.platform === 'iOS' && gallery.bundleIdentifier === 'dev.arcsignal.Spectra'
+    && ['runtimeInputManifestSHA256', 'bundleInfoPlistSHA256', 'bundleExecutableSHA256', 'bundleDebugRuntimeSHA256']
+      .every(key => /^[a-f0-9]{64}$/.test(gallery[key]) && producer[key] === gallery[key])
+    && gallery.items.length === 4
+    && gallery.items.every(shot => ['sourceSHA256', 'pixelSHA256', 'outputSHA256'].every(key =>
+      /^[a-f0-9]{64}$/.test(shot[key]) && review.iPhoneCaptureSources?.[shot.id]?.[key] === shot[key]));
+}
+
+async function releaseContext() {
   const publication = JSON.parse(await readFile(join(root, 'content/guide-publication.json'), 'utf8'));
+  const review = JSON.parse(await readFile(join(root, 'docs/screenshot-content-review.json'), 'utf8'));
+  const reviewedJSON = async file => {
+    const bytes = await readFile(join(root, 'assets/data', file));
+    if (createHash('sha256').update(bytes).digest('hex') !== review.reviewedSHA256?.[file]) {
+      throw new Error(`Review the changed Guide or screenshot manifest before rendering: ${file}`);
+    }
+    return JSON.parse(bytes.toString('utf8'));
+  };
+  const document = await reviewedJSON('spectra-guide.json');
+  const gallery = await reviewedJSON('spectra-screenshots.json');
+  const watch = await reviewedJSON('spectra-watch-screenshots.json');
+  const preview = publication.status === 'release-candidate';
   if (publication.schemaVersion !== 1 || !['release-candidate', 'released'].includes(publication.status)
+    || publication.holds?.manualRelease !== preview || publication.holds?.websitePublication !== preview
+    || !/^\d+\.\d+\.\d+$/.test(document.appVersion) || !/^[1-9]\d{3,}$/.test(document.build)
+    || !/^[1-9]\d*[A-Z]+\d{4,}$/.test(document.buildIdentifier) || document.buildIdentifier.match(/\d+$/)[0] !== document.build
+    || gallery.platform !== 'iOS' || !reviewedGallery(gallery, document, publication, review)
+    || watch.platform !== 'watchOS' || !reviewedGallery(watch, document, publication, review)
     || publication.documentationVersion !== document.appVersion || publication.documentationBuild !== document.build
     || !/^\d+\.\d+\.\d+$/.test(publication.publicVersion) || !/^[1-9]\d{3,}$/.test(publication.publicBuild)
     || (publication.status === 'released' && (publication.publicVersion !== document.appVersion || publication.publicBuild !== document.build))
-    || (publication.status === 'release-candidate' && Number(publication.publicBuild) >= Number(document.build))) {
+    || (preview && (Number(publication.publicBuild) >= Number(document.build)
+      || publication.publicVersion.localeCompare(document.appVersion, 'en', { numeric: true }) >= 0))) {
     throw new Error('Guide publication review is stale or inconsistent. Confirm the public release before updating it.');
   }
+  return { document, publication, gallery, preview };
+}
+
+export async function renderGuide() {
+  return guideHTML(await releaseContext());
+}
+
+async function guideHTML({ document, publication }) {
+  const styleRevision = async file => createHash('sha256').update(await readFile(join(root, file))).digest('hex').slice(0, 12);
   const product = await readFile(join(root, 'spectra.html'), 'utf8');
   const header = product.match(/<header\b[\s\S]*?<\/header>/)?.[0];
   const footer = product.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
@@ -49,7 +110,7 @@ export async function renderGuide() {
     <div class="guide-intro"><p class="eyebrow">Spectra / Guide</p><h1>Understand what<br>you’re <em>seeing.</em></h1>
     <p class="lead">Choose a topic for practical steps, clear explanations, and the limits that matter.</p>
     <p class="caption">Guide for version ${escape(document.appVersion)} · Build ${escape(document.buildIdentifier)} · Also available offline in the app.</p>${publication.status === 'release-candidate' ? `
-    <p class="caption">This Guide covers the ${escape(document.appVersion)} release candidate. The public App Store version is ${escape(publication.publicVersion)}; some screens and options described here are not yet in that version.</p>` : ''}
+    <p class="caption">This Guide covers the ${escape(document.appVersion)} release candidate. The public App Store version is ${escape(publication.publicVersion)}. Some screens and options described here are not yet in that version.</p>` : ''}
     <p class="caption">${escape(document.supportedHardware)} · ${escape(document.minimumOS)}</p>
     <p class="caption">Optional Experimental Watch companion · ${escape(document.minimumWatchOS)} · Paired iPhone required</p></div>
     <div class="guide-layout"><nav class="guide-contents" aria-label="Guide topics">
@@ -79,8 +140,49 @@ ${article.technicalSections.length ? `        <details><summary>Technical detail
   return html;
 }
 
-if (process.argv.includes('--check')) {
-  if (await readFile(join(root, 'guide.html'), 'utf8') !== await renderGuide()) throw new Error('Guide HTML is stale. Run npm run guide.');
-} else if (process.argv[1]?.endsWith('render-guide.mjs')) {
-  await writeFile(join(root, 'guide.html'), await renderGuide());
+// Keep every visible version on the same release record. Validate every target
+// before writing so a missing marker cannot leave a partial version change.
+export function previewNotice(publication) {
+  if (publication.status === 'released') return '';
+  return `Spectra ${publication.documentationVersion} preview. The App Store version is ${publication.publicVersion}. Some features differ.`;
+}
+
+function replaceLabel(page, file, marker, label) {
+  const start = `<!-- ${marker} -->`, end = `<!-- /${marker} -->`;
+  const from = page.indexOf(start), to = page.indexOf(end);
+  if (from < 0 || to < from + start.length || page.lastIndexOf(start) !== from || page.lastIndexOf(end) !== to
+    || page.slice(from + start.length, to).includes('<')) throw new Error(`Invalid ${marker} label in ${file}`);
+  return page.slice(0, from + start.length) + escape(label) + page.slice(to);
+}
+
+export async function renderVersionedPages() {
+  const context = await releaseContext();
+  const { gallery, publication, preview } = context;
+  const version = gallery.appVersion + (preview ? ' preview' : '');
+  const labels = {
+    'index.html': preview
+      ? `iPhone screen · ${version} (${gallery.buildIdentifier}) · Public: ${publication.publicVersion}`
+      : `Spectra ${publication.publicVersion} · Illustrated Scan`,
+    'spectra.html': preview
+      ? ` iPhone screens captured on ${version} build ${gallery.buildIdentifier}. The public App Store version is ${publication.publicVersion}.`
+      : '',
+  };
+  const pages = { 'guide.html': await guideHTML(context) };
+  for (const [file, label] of Object.entries(labels)) {
+    const page = await readFile(join(root, file), 'utf8');
+    pages[file] = replaceLabel(page, file, 'spectra-version', label);
+  }
+  for (const file of ['spectra.html', 'spectra-privacy.html']) {
+    const page = pages[file] ?? await readFile(join(root, file), 'utf8');
+    pages[file] = replaceLabel(page, file, 'spectra-preview', preview ? ' · ' + previewNotice(publication) : '');
+  }
+  return pages;
+}
+
+if (process.argv[1]?.endsWith('render-guide.mjs')) {
+  for (const [file, html] of Object.entries(await renderVersionedPages())) {
+    if (await readFile(join(root, file), 'utf8') === html) continue;
+    if (process.argv.includes('--check')) throw new Error(`${file} is stale. Run npm run guide.`);
+    await writeFile(join(root, file), html);
+  }
 }

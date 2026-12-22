@@ -13,7 +13,7 @@ test('public Monitor help follows the native recorded-count and fixed-snapshot c
   const detection = guide.articles.find(article => article.content.id === 'detection').content;
   const overview = guidePlainText(detection.sections.find(section => section.id === 'monitor').body);
   for (const phrase of ['New identities recorded', 'excluding identities seen earlier in this Monitor session',
-    'fixed activity snapshot while Monitor continues', 'close and reopen for later activity',
+    'fixed activity snapshot while Monitor continues', 'Refresh activity to see later changes without resetting the baseline',
     'Stop Monitor opens the full retained inventory']) assert.ok(overview.includes(phrase), phrase);
   for (const file of ['content/support/findings.html', 'content/support/monitoring.html']) {
     const body = plain(await text(file));
@@ -27,7 +27,7 @@ test('public Monitor help follows the native recorded-count and fixed-snapshot c
   }
   const monitor = plain(await text('content/support/monitoring.html'));
   for (const phrase of ['independent of the latest 40 retained events', 'fresh baseline, a quiet period, or inventory eviction',
-    'fixed snapshot', 'Add 30 seconds to baseline', 'Unavailable, not zero', '45 seconds', 'Bonjour',
+    'fixed snapshot', 'Refresh activity', 'without changing your review status or baseline', 'Add 30 seconds to baseline', 'Unavailable, not zero', '45 seconds', 'Bonjour',
     'not required to read the activity snapshot']) {
     assert.ok(monitor.includes(phrase), phrase);
   }
@@ -47,19 +47,26 @@ test('public Monitor help follows the native recorded-count and fixed-snapshot c
   ]);
 });
 
-test('published Guide matches the public build and names the current Monitor controls', async () => {
+test('Guide distinguishes the preview and public versions and names the current Monitor controls', async () => {
   const publication = JSON.parse(await text('content/guide-publication.json'));
   const guide = JSON.parse(await text('assets/data/spectra-guide.json'));
   assert.equal(publication.documentationVersion, guide.appVersion);
   assert.equal(publication.documentationBuild, guide.build);
-  assert.equal(publication.status, 'released');
-  assert.equal(publication.documentationVersion, '1.4.2');
-  assert.equal(publication.documentationBuild, '1111');
-  assert.equal(publication.publicVersion, guide.appVersion);
-  assert.equal(publication.publicBuild, guide.build);
-  const rendered = await text('guide.html');
-  assert.match(rendered, /Guide for version 1\.4\.2 · Build 1E1111/);
-  assert.doesNotMatch(rendered, /release candidate|public App Store version is 1\.4\.1/);
+  assert.ok(['released', 'release-candidate'].includes(publication.status));
+  const preview = publication.status === 'release-candidate';
+  assert.deepEqual(publication.holds, { manualRelease: preview, websitePublication: preview });
+  assert.equal(publication.documentationVersion, '1.5.0');
+  assert.equal(publication.documentationBuild, '1125');
+  assert.equal(publication.nativeSourceCommit, '87144f818a8ed75532eb66cd004ac98c2ac3ca9f');
+  if (preview) {
+    assert.equal(publication.publicVersion, '1.4.2');
+    assert.equal(publication.publicBuild, '1111');
+    assert.match(await text('guide.html'), /This Guide covers the 1\.5\.0 release candidate\. The public App Store version is 1\.4\.2/);
+  } else {
+    assert.equal(publication.publicVersion, guide.appVersion);
+    assert.equal(publication.publicBuild, guide.build);
+    assert.doesNotMatch(await text('guide.html'), /release candidate|The public App Store version is/);
+  }
   const product = plain(await text('spectra.html'));
   for (const phrase of ['New identities recorded', 'excludes identities seen earlier in this Monitor session',
     'fixed snapshot while measurement continues', 'full retained inventory']) {

@@ -4,6 +4,7 @@ import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {root, supportDocuments} from './site-files.mjs';
 import {escapeHTML as escape} from './guide-inline.mjs';
+import {previewNotice} from './render-guide.mjs';
 
 export const supportEmail = 'support@arcsignal.dev';
 const origin = 'https://arcsignal.app';
@@ -81,6 +82,7 @@ const plain=value=>value.replace(/<[^>]+>/g,'').replaceAll('&amp;','&');
 
 export async function renderSupport() {
   const articles=await supportSources();
+  const notice=previewNotice(JSON.parse(await readFile(join(root,'content/guide-publication.json'),'utf8')));
   const styleRevision = async file => createHash('sha256').update(await readFile(join(root,file))).digest('hex').slice(0,12);
   const siteStyle=await styleRevision('assets/css/site.css'), guideStyle=await styleRevision('assets/css/guide.css');
   const product=await readFile(join(root,'spectra.html'),'utf8');
@@ -98,7 +100,7 @@ export async function renderSupport() {
 <link rel="stylesheet" href="/assets/css/site.css?v=${siteStyle}"><link rel="stylesheet" href="/assets/css/guide.css?v=${guideStyle}">
 <link rel="icon" href="/assets/images/spectra-icon.png" type="image/png">
 </head><body><a class="skip-link" href="#main">Skip to content</a>${shell(header)}
-<main id="main" tabindex="-1" class="shell guide-page support-page">${body}</main>${shell(footer)}</body></html>\n`;
+<main id="main" tabindex="-1" class="shell guide-page support-page">${notice ? `<p class="caption">${escape(notice)}</p>` : ''}${body}</main>${shell(footer)}</body></html>\n`;
   const contact=`<section id="contact" class="guide-topic support-contact"><p class="eyebrow">Email support</p><h2>Need a hand?</h2>
 <p>Tell us what you tried, what you expected, and what happened. Start with a description—not private scan data.</p>
 <a class="button primary" href="mailto:${supportEmail}">Email support</a><p class="support-address">${supportEmail}</p>

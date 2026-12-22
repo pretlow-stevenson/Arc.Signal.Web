@@ -158,6 +158,7 @@ async function rendererFixture(t) {
   t.after(() => rm(directory, { recursive: true, force: true }));
   const manifest = JSON.parse(await text('content/support/articles.json'));
   for (const file of ['scripts/render-support.mjs', 'scripts/site-files.mjs', 'scripts/guide-inline.mjs',
+    'scripts/render-guide.mjs', 'content/guide-publication.json',
     'assets/css/site.css', 'assets/css/guide.css',
     'spectra.html', 'content/support/articles.json', 'content/support/supplemental.json',
     ...manifest.map(item => item.file), ...supportDocuments]) {

@@ -4,7 +4,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { join, posix } from 'node:path';
 import { createHash } from 'node:crypto';
 import { root, documents, supportDocuments, listPublicFiles, resolvePublicReference } from '../scripts/site-files.mjs';
-import { renderGuide } from '../scripts/render-guide.mjs';
+import { previewNotice, renderGuide, renderVersionedPages, reviewedGallery } from '../scripts/render-guide.mjs';
 import { appStoreDestination } from '../scripts/render-downloads.mjs';
 import { guideRuns, guidePlainText, renderGuideInline } from '../scripts/guide-inline.mjs';
 
@@ -57,7 +57,7 @@ function assertCaptureReview(review, provenance, guide) {
     }
   }
   const overrides = provenance.items?.filter(item => item.captureProducer) ?? [];
-  assert.deepEqual(overrides.map(item => item.id), provenance.platform === 'watchOS' ? ['watch-complete'] : []);
+  assert.deepEqual(overrides.map(item => item.id), provenance.platform === 'watchOS' ? ['watch-start', 'watch-complete'] : []);
   for (const item of overrides) {
     const accepted = review.itemSources?.[provenance.platform]?.[item.id];
     assert.ok(accepted, `${item.id}: explicit replacement review`);
@@ -259,20 +259,28 @@ test('app screenshots have matching dimensions and explicit simulated-data discl
   const guide = JSON.parse(await readFile(join(root, 'assets/data/spectra-guide.json'), 'utf8'));
   const publication = JSON.parse(await readFile(join(root, 'content/guide-publication.json'), 'utf8'));
   const review = JSON.parse(await readFile(join(root, 'docs/screenshot-content-review.json'), 'utf8'));
-  assert.equal(publication.status, 'released');
-  assert.equal(publication.publicVersion, guide.appVersion);
-  assert.equal(publication.publicBuild, guide.build);
-  assert.equal(provenance.appVersion, guide.appVersion);
-  assert.ok(pages.get('index.html').includes(`Spectra ${guide.appVersion} · Illustrated Scan`));
-  for (const page of ['index.html', 'spectra.html', 'guide.html', 'support.html']) {
-    assert.doesNotMatch(pages.get(page), /release candidate|preview build|1\.4\.1|Public: /i, page);
+  for (const [page, expected] of Object.entries(await renderVersionedPages())) {
+    assert.equal(pages.get(page), expected, 'Stale version in ' + page);
+  }
+  if (publication.status === 'release-candidate') {
+    const galleryVersion = `${provenance.appVersion} preview`;
+    assert.ok(html.includes(`iPhone screens captured on ${galleryVersion} build ${provenance.buildIdentifier}. The public App Store version is ${publication.publicVersion}.`));
+    assert.ok(pages.get('index.html').includes(`iPhone screen · ${galleryVersion} (${provenance.buildIdentifier}) · Public: ${publication.publicVersion}`));
+  } else {
+    assert.ok(pages.get('index.html').includes(`Spectra ${publication.publicVersion} · Illustrated Scan`));
+    assert.ok(!(html + pages.get('index.html')).includes(provenance.buildIdentifier));
+    assert.doesNotMatch(html + pages.get('index.html'), /1\.5\.0 preview|Public: |The public App Store version is/);
   }
   assertCaptureReview(review, provenance, guide);
   assert.equal(provenance.minimumOSVersion, '27.0');
-  assert.equal(provenance.bundleBuild, '1110');
-  assert.equal(provenance.buildIdentifier, '1E1110');
-  assert.equal(provenance.appSourceCommit, 'd4915c1dc0bc9e4134f3b39fa536871c26cae948');
+  assert.equal(provenance.bundleBuild, '1122');
+  assert.equal(provenance.buildIdentifier, '1F1122');
+  assert.equal(provenance.appSourceCommit, '0fc39da01b7c801dad942fbd56ee5675cc2361f7');
   assert.equal(review.reviewedGuideSourceCommit, publication.nativeSourceCommit);
+  assert.equal(review.iPhoneCaptureSources['02-smart-glasses'].originalCapture, 'glasses-results.png');
+  for (const shot of provenance.items) {
+    assert.equal(review.iPhoneCaptureSources[shot.id].sourceSHA256, shot.sourceSHA256, shot.id);
+  }
   assert.equal(review.sourceEquivalence.candidateSourceCommit, provenance.appSourceCommit);
   assert.equal(review.sourceEquivalence.runtimeInputCount, review.sourceEquivalence.unchangedRuntimeInputCount);
   assert.equal(review.sourceEquivalence.runtimeInputManifestSHA256, provenance.runtimeInputManifestSHA256);
@@ -283,7 +291,7 @@ test('app screenshots have matching dimensions and explicit simulated-data discl
   assert.match(provenance.appSourceCommit, /^[a-f0-9]{40}$/);
   assert.match(provenance.transformation, /Lossless WebP/);
   assert.deepEqual(provenance.items.map(item => item.id), ['01-quick-check', '02-smart-glasses', '03-magnetic-sweep', '05-monitor']);
-  assert.deepEqual(provenance.items.map(item => item.appearance), ['dark', 'light', 'dark', 'dark']);
+  assert.deepEqual(provenance.items.map(item => item.appearance), ['dark', 'dark', 'dark', 'dark']);
   for (const item of provenance.items) {
     assert.ok(Number.isFinite(item.captureTimestamp) && item.captureTimestamp > 0);
     assert.match(item.captureTestIdentifier, /^[A-Za-z0-9_]+\/[A-Za-z0-9_]+\(\)$/);
@@ -328,8 +336,8 @@ test('Watch screenshots preserve current native dimensions and identify experime
   const section = html.match(/<section[^>]*id="watch-preview"[\s\S]*?<\/section>/)?.[0];
   assert.ok(section);
   for (const phrase of ['Experimental Watch', 'Included with Spectra', '30-second Bluetooth',
-    'not background scanning', 'watchOS 27 or later', 'iOS 27 or later', 'The Experimental companion is included with Spectra',
-    'Example data, not nearby-device evidence', 'guide.html#watch']) assert.ok(section.includes(phrase), phrase);
+    'does not support background scanning', 'watchOS 27 or later', 'iOS 27 or later', 'The Experimental companion is included with Spectra',
+    'The completed sweep shows simulated readings', 'guide.html#watch']) assert.ok(section.includes(phrase), phrase);
   const provenance = JSON.parse(await readFile(join(root, 'assets/data/spectra-watch-screenshots.json'), 'utf8'));
   const guide = JSON.parse(await readFile(join(root, 'assets/data/spectra-guide.json'), 'utf8'));
   const publication = JSON.parse(await readFile(join(root, 'content/guide-publication.json'), 'utf8'));
@@ -343,19 +351,41 @@ test('Watch screenshots preserve current native dimensions and identify experime
   assert.match(provenance.transformation, /every RGBA pixel preserved/);
   assert.deepEqual(provenance.items.map(item => item.id), ['watch-start', 'watch-complete']);
   const [start, complete] = provenance.items;
-  assert.equal(provenance.buildIdentifier, '1A1028');
-  assert.equal(start.outputSHA256, 'ce3220b43125e704131aa449698728330ad80532df9a28b0a0016c1856fd6ae9');
-  const producer = complete.captureProducer;
-  assert.equal(producer.bundleBuild, '1110');
-  assert.equal(producer.buildIdentifier, '1E1110');
-  assert.equal(producer.appSourceCommit, 'd4915c1dc0bc9e4134f3b39fa536871c26cae948');
+  assert.equal(provenance.buildIdentifier, '1F1122');
+  assert.ok(!section.includes(provenance.buildIdentifier));
+  assert.equal(provenance.bundleBuild, '1122');
+  assert.equal(provenance.appSourceCommit, '0fc39da01b7c801dad942fbd56ee5675cc2361f7');
+  assert.equal(reviewedGallery(provenance, guide, publication, review), true);
   assert.equal(review.reviewedGuideSourceCommit, publication.nativeSourceCommit);
-  assert.equal(producer.runtimeInputManifestSHA256, review.sourceEquivalence.runtimeInputManifestSHA256);
-  assert.equal(producer.bundleIdentifier, 'dev.arcsignal.Spectra.watchkitapp');
-  assert.equal(producer.minimumOSVersion, '27.0');
-  assert.equal(producer.captureMethod, 'xcrun simctl io screenshot');
-  assert.deepEqual(producer.launchArguments, ['--watch-example-complete', '--watch-capture-preview', '--watch-handoff-added']);
-  assert.ok(Number.isFinite(producer.captureTimestamp) && producer.captureTimestamp > 0);
+  assert.equal(review.watchCaptureEquivalence.runtimeInputManifestSHA256, review.sources.watchOS.runtimeInputManifestSHA256);
+  assert.equal(review.watchCaptureEquivalence.candidateSourceCommit, provenance.appSourceCommit);
+  assert.ok(review.watchCaptureEquivalence.runtimeInputCount > 600);
+  assert.equal(review.watchCaptureEquivalence.runtimeInputCount, review.watchCaptureEquivalence.unchangedRuntimeInputCount);
+  assert.deepEqual(start.captureProducer.launchArguments, []);
+  assert.deepEqual(complete.captureProducer.launchArguments,
+    ['--watch-capture-preview', '--watch-example-complete', '--watch-handoff-added']);
+  for (const shot of [start, complete]) {
+    const producer = shot.captureProducer;
+    assert.equal(producer.bundleBuild, provenance.bundleBuild);
+    assert.equal(producer.buildIdentifier, provenance.buildIdentifier);
+    assert.equal(producer.appSourceCommit, provenance.appSourceCommit);
+    assert.equal(producer.bundleIdentifier, 'dev.arcsignal.Spectra.watchkitapp');
+    assert.equal(producer.minimumOSVersion, '27.0');
+    assert.equal(producer.captureMethod, 'xcrun simctl io screenshot');
+    assert.equal(producer.captureDevice, 'Apple Watch Series 10 (46mm)');
+    assert.deepEqual([shot.width, shot.height], [416, 496]);
+    assert.ok(Number.isFinite(producer.captureTimestamp) && producer.captureTimestamp > 0);
+    for (const key of ['bundleInfoPlistSHA256', 'bundleExecutableSHA256', 'bundleAssetsSHA256', 'bundleDebugRuntimeSHA256', 'runtimeInputManifestSHA256']) {
+      assert.match(producer[key], /^[a-f0-9]{64}$/);
+      assert.equal(producer[key], review.sources.watchOS[key]);
+    }
+    assert.equal(producer.captureDevice, provenance.captureDevice);
+    assert.equal(producer.captureRuntime, provenance.captureRuntime);
+    assert.equal(shot.source, review.watchCaptureSources[shot.id].originalCapture);
+    assert.equal(shot.sourceSHA256, review.watchCaptureSources[shot.id].sourceSHA256);
+    assert.equal(shot.outputSHA256, review.watchCaptureSources[shot.id].outputSHA256);
+    assert.equal(shot.pixelSHA256, review.watchCaptureSources[shot.id].pixelSHA256);
+  }
   for (const item of provenance.items) {
     assert.match(item.output, /^assets\/images\/spectra-watch-(?:start|complete)\.webp$/);
     const image = await readFile(join(root, item.output));
@@ -384,6 +414,62 @@ test('Watch screenshots preserve current native dimensions and identify experime
   }
   assert.match(css, /\.watch-device \.watch-device-screen \{[^}]*object-fit: contain;/);
   assert.match(css, /@media \(max-width: 560px\) \{ \.watch-screen-grid \{ grid-template-columns: minmax\(0, 1fr\); \} \}/);
+});
+
+test('the native Guide and both retained galleries match the exact files reviewed for this build', async () => {
+  const review = JSON.parse(await readFile(join(root, 'docs/screenshot-content-review.json'), 'utf8'));
+  for (const file of ['spectra-guide.json', 'spectra-screenshots.json', 'spectra-watch-screenshots.json']) {
+    const bytes = await readFile(join(root, 'assets/data', file));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), review.reviewedSHA256[file], file);
+  }
+  assert.equal(review.reviewedGuideBuildIdentifier, '1F1125');
+  assert.equal(review.reviewedSHA256['spectra-guide.json'], 'c50f2d563063931ac44b1f60375337503d93ecc365e206a76b9e28adfa48d2c0');
+});
+
+test('Watch reuse rejects stale reviews, relabeled producers and altered capture details', async () => {
+  const json = async file => JSON.parse(await readFile(join(root, file), 'utf8'));
+  const gallery = await json('assets/data/spectra-watch-screenshots.json');
+  const guide = await json('assets/data/spectra-guide.json');
+  const publication = await json('content/guide-publication.json');
+  const review = await json('docs/screenshot-content-review.json');
+  assert.equal(reviewedGallery(gallery, guide, publication, review), true);
+  const stale = { ...review, reviewedGuideBuild: gallery.bundleBuild };
+  assert.equal(reviewedGallery(gallery, guide, publication, stale), false);
+  for (const mutate of [
+    value => { value.bundleBuild = guide.build; value.buildIdentifier = guide.buildIdentifier; },
+    value => { value.appSourceCommit = publication.nativeSourceCommit; },
+    value => { value.items[0].captureProducer.bundleBuild = guide.build; },
+    value => { value.items[1].captureProducer.launchArguments = []; },
+    value => { value.items[0] = value.items[1]; },
+    value => { delete value.items[1].captureProducer; },
+  ]) {
+    const altered = structuredClone(gallery);
+    mutate(altered);
+    assert.equal(reviewedGallery(altered, guide, publication, review), false);
+  }
+});
+
+test('retained phone screens require review against this exact Guide and gallery', async () => {
+  const json = async file => JSON.parse(await readFile(join(root, file), 'utf8'));
+  const gallery = await json('assets/data/spectra-screenshots.json');
+  const guide = await json('assets/data/spectra-guide.json');
+  const publication = await json('content/guide-publication.json');
+  const review = await json('docs/screenshot-content-review.json');
+  assert.equal(reviewedGallery(gallery, guide, publication, review), true);
+  for (const key of ['reviewedGuideBuild', 'reviewedGuideBuildIdentifier', 'reviewedGuideSourceCommit', 'reason']) {
+    assert.equal(reviewedGallery(gallery, guide, publication, { ...review, [key]: '' }), false, key);
+  }
+  for (const key of ['appSourceCommit', 'bundleBuild', 'buildIdentifier', 'runtimeInputManifestSHA256']) {
+    assert.equal(reviewedGallery({ ...gallery, [key]: 'changed' }, guide, publication, review), false, key);
+  }
+  for (const key of ['sourceSHA256', 'pixelSHA256', 'outputSHA256']) {
+    const changed = structuredClone(gallery);
+    changed.items[0][key] = 'a'.repeat(64);
+    assert.equal(reviewedGallery(changed, guide, publication, review), false, key);
+  }
+  const repeated = structuredClone(gallery);
+  repeated.items[1] = repeated.items[0];
+  assert.equal(reviewedGallery(repeated, guide, publication, review), false);
 });
 
 test('platform capture reviews reject stale releases and altered provenance', async () => {
@@ -464,7 +550,7 @@ test('Spectra product wordmark preserves approved pixels and accessible placemen
     assert.doesNotMatch(wordmark, /<(?:text|path|script|foreignObject)\b/, 'No retypesetting or tracing');
     assert.doesNotMatch(html.match(/<header[\s\S]*?<\/header>/)?.[0] ?? '', /spectra-wordmark/);
     assert.doesNotMatch(html.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? '', /spectra-wordmark/);
-    if (name === 'spectra.html') assert.match(html, /alt="Spectra’s white signal-wave icon on black"/);
+    if (name === 'spectra.html') assert.match(html, /alt="Spectra’s Classic icon with a white signal on black"/);
   }
   assert.match(pages.get('index.html'), /<h3><svg class="spectra-wordmark"/);
   assert.match(pages.get('spectra.html'), /class="hero-copy hero-copy--branded"/);
@@ -599,7 +685,7 @@ test('Spectra imagery and mode descriptions match current radio and magnetic wor
   const html = pages.get('spectra.html');
   const quickCheck = html.match(/<article><p class="step-label">01 \/ Quick Check[\s\S]*?<\/article>/)?.[0];
   assert.ok(quickCheck);
-  assert.match(quickCheck, /Bluetooth broadcasts, with optional local-network observations/);
+  assert.match(quickCheck, /Choose Bluetooth, local-network discovery or both for a 30-second check/);
   assert.match(quickCheck, /No magnetic measurement or calibration/);
   assert.match(html, /02 \/ Area Sweep/);
   assert.match(html, /Magnetic measurement is available in Area Sweep/);
@@ -630,9 +716,20 @@ test('magnetic guidance explains placement, practice, and inconclusive quiet rea
   assert.ok(pages.get('spectra.html').includes('iphone-17-pro-max.pdf#page=5'));
 });
 
+test('the product, policy and every help page distinguish the preview from the App Store version', async () => {
+  const publication = JSON.parse(await readFile(join(root, 'content/guide-publication.json'), 'utf8'));
+  const notice = 'Spectra 1.5.0 preview. The App Store version is 1.4.2. Some features differ.';
+  const preview = publication.status === 'release-candidate';
+  assert.equal(previewNotice(publication), preview ? notice : '');
+  assert.equal(previewNotice({ ...publication, status: 'released' }), '');
+  for (const file of ['spectra.html', 'spectra-privacy.html', ...supportDocuments]) {
+    assert.equal(pages.get(file).includes(notice), preview, file);
+  }
+});
+
 test('website Guide is generated from all native topics with release and support context', async () => {
   const payload = JSON.parse(await readFile(join(root, 'assets/data/spectra-guide.json'), 'utf8'));
-  assert.equal(payload.appVersion, '1.4.2');
+  assert.equal(payload.appVersion, '1.5.0');
   assert.match(payload.build, /^\d{4,}$/);
   assert.match(payload.buildIdentifier, /^\d+[A-Z]+\d{4,}$/);
   assert.ok(payload.buildIdentifier.endsWith(payload.build));
@@ -802,6 +899,7 @@ test('Watch reset guidance distinguishes a request from confirmed remote erasure
     const visible = prose(pages.get(page));
     assert.ok(visible.includes('Watch reset pending'));
     assert.ok(visible.includes('Watch reset confirmed'));
+    assert.ok(visible.includes('Settings → Preferences and check the status below Experimental Watch'));
     assert.doesNotMatch(visible, /It does not erase the Watch/);
   }
   const policy = prose(pages.get('spectra-privacy.html'));
@@ -842,7 +940,8 @@ test('location tagging remains per-check, optional, source-specific and separate
   const guide = JSON.parse(await readFile(join(root, 'assets/data/spectra-guide.json'), 'utf8'));
   const sections = guide.articles.flatMap(({ content }) => content.sections.concat(content.technicalSections));
   const section = id => guidePlainText(sections.find(item => item.id === id).body);
-  for (const phrase of ['off for each new check', 'permission is denied', 'single position',
+  for (const phrase of ['It starts off and only requests location access if you turn it on',
+    'Starting with Bluetooth from Welcome or repeating a Quick Check keeps it off', 'permission is denied', 'single position',
     'Watch captures do not receive the phone’s location', 'Location is not required']) {
     assert.ok(section('tag-location').includes(phrase), phrase);
   }
@@ -893,10 +992,13 @@ test('external finding prompts explain four useful questions without implying mo
   const guide = JSON.parse(await readFile(join(root, 'assets/data/spectra-guide.json'), 'utf8'));
   const sections = guide.articles.flatMap(({ content }) => content.sections.concat(content.technicalSections));
   const copy = guidePlainText(sections.find(section => section.id === 'copy-limits').body);
-  for (const phrase of ['what the finding may be', 'what that means', 'how confident', 'practical next checks',
-    'Bluetooth, network, or magnetic evidence', 'Unknown remains a valid conclusion', 'not independent proof']) {
+  for (const phrase of ['strongest clue', 'explain the readings in plain language', 'comparison anyone can try',
+    'strengthen or weaken', 'second paragraph only if', 'hold your phone still', 'cannot prove identity']) {
     assert.ok(copy.includes(phrase), phrase);
   }
+  const evidence = guidePlainText(sections.find(section => section.id === 'finding-summary').body);
+  for (const phrase of ['hearing it repeatedly adds no independent proof', 'A network service',
+    'A magnetic change alone cannot identify an object']) assert.ok(evidence.includes(phrase), phrase);
   const research = guidePlainText(sections.find(section => section.id === 'copy-research').body);
   assert.match(research, /prepared finding text does not include original Bonjour service types/);
   assert.doesNotMatch(research, /Bonjour service types are not separately retained/);
@@ -1024,7 +1126,7 @@ test('practical guidance keeps observation, HTTPS, VPNs, and physical safety dis
 
 test('policy distinguishes local preparation, explicit sharing, clipboard consent, and recipient copies', () => {
   const policy = prose(pages.get('spectra-privacy.html'));
-  for (const phrase of ['Spectra prepares the text on your iPhone', 'analysis prompt followed by evidence from one selected finding', 'Use Another App', 'review the text before you choose Share or Copy', 'Only tapping Copy', 'default text can still identify a device', 'on-device-only clipboard', 'ten-minute expiration', 'not shared text or copies made by recipients', 'cannot recall', 'under that recipient’s policies', 'cannot verify its processing or retention']) {
+  for (const phrase of ['Spectra prepares the text on your iPhone', 'analysis prompt followed by evidence from one selected finding', 'Use Another App', 'review the text before you choose Share or Copy', 'Only tapping Copy', 'It is not anonymous.', 'on-device-only clipboard', 'ten-minute expiration', 'not shared text or copies made by recipients', 'cannot recall', 'under that recipient’s policies', 'cannot verify its processing or retention']) {
     assert.ok(policy.includes(phrase), phrase);
   }
   assert.doesNotMatch(policy, /Save to Files and Share JSON/);
@@ -1047,7 +1149,10 @@ test('Guide and policy distinguish Spectra Settings from iPhone permissions', ()
   const policy = prose(pages.get('spectra-privacy.html'));
   assert.match(guide, /Settings → Preferences → App icon/);
   assert.match(guide, /Satin Monochrome/);
-  assert.match(guide, /The 27 choices are grouped into Signature, Patterns, Mesh and Seasonal/);
+  assert.match(guide, /tap one of the 55 choices/);
+  for (const section of ['Signature', 'Patterns', 'Mesh', 'Seasonal', 'Instruments', 'Materials', 'Art', 'Special Editions']) {
+    assert.ok(guide.includes(section + ' — '), section);
+  }
   assert.match(guide, /confirmed icon also appears on Spectra’s privacy cover/);
   assert.match(guide, /For Access not allowed, change Spectra’s access in iPhone Settings/);
   assert.match(guide, /fresh access check/);
@@ -1082,6 +1187,10 @@ test('Settings support and About details have explicit app and support routes', 
   assert.match(contactText, /Settings → Support information → Copy support information/);
   assert.match(contactText, /Settings → About Spectra → Arc Signal website/);
   assert.match(contactText, /Experimental Watch companion, include its Settings → About/);
+  for (const body of [contactText, mirrorText]) {
+    assert.match(body, /Help &amp; about/);
+    assert.match(body, /within ten minutes/);
+  }
 });
 
 test('Guide and support preserve qualified signals and deliberate non-erasing recovery', async () => {
@@ -1095,7 +1204,7 @@ test('Guide and support preserve qualified signals and deliberate non-erasing re
   const troubleshooting = await readFile(join(root, 'content/support/troubleshooting.html'), 'utf8');
   assert.match(troubleshooting, /marks a foreground interruption/);
   assert.match(troubleshooting, /never starts analysis automatically/);
-  assert.match(troubleshooting, /Unsupported iPhones do not offer a futile availability retry/);
+  assert.match(troubleshooting, /This button won’t appear on an unsupported iPhone/);
   const watch = await readFile(join(root, 'content/support/apple-watch.html'), 'utf8');
   assert.match(watch, /does not erase copies or resend a capture/);
   assert.match(watch, /different stages when offered/);
@@ -1112,10 +1221,10 @@ test('Guide explains specialist export scope and bounded optional analysis', asy
   assert.ok(page.includes('Scan type sets the scope—not screen filters'));
   assert.ok(page.includes('Unrelated activity is excluded'));
   assert.ok(page.includes('45-second limit'));
-  assert.ok(page.includes('select one recorded device or magnetic-event summary'));
-  assert.ok(page.includes('up to three strongest retained incident summaries'));
+  assert.ok(page.includes('select one recorded device finding or a summary of magnetic changes'));
+  assert.ok(page.includes('up to three of the strongest retained events'));
   assert.ok(page.includes('no relevant findings'));
-  assert.ok(page.includes('not saved with sessions or included in any JSON export'));
+  assert.ok(page.includes('not saved with sessions or included in exports'));
   assert.ok(page.includes('Information to include, choose one format'));
   assert.ok(page.includes('share sheet opens when the file is ready'));
   assert.ok(page.includes('No findings') || page.includes('no matches is not an all-clear'));

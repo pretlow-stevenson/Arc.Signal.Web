@@ -19,7 +19,7 @@
     "slug": "findings",
     "title": "Understand findings, names, and signal strength",
     "section": "Product Guide",
-    "description": "Read possible identities, supporting evidence, signal strength, and the limits behind each finding.",
+    "description": "Read match labels and signal strength. Use Finding insights to decide what to check next.",
     "file": "content/support/findings.html",
     "legacyArticleID": "56434331296923"
   },
@@ -51,7 +51,7 @@
     "slug": "sessions",
     "title": "Manage sessions, export results, and erase your data",
     "section": "Privacy & sessions",
-    "description": "Save, search, recheck, import, export, and manage your observations deliberately.",
+    "description": "Find a saved check, review one finding, share selected evidence or manage session archives.",
     "file": "content/support/sessions.html",
     "legacyArticleID": "56434367436187"
   },

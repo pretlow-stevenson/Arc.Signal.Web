@@ -16,9 +16,60 @@ this is not access control. Keep it crawlable so search engines can read that di
 
 ## Development
 
-The published site covers **Spectra 1.4.2 / 1E1111**. The Guide matches the native export from `f303f3a1a957e1c4d04a0343b590e9a9652c0e75`. App Store Connect confirmed build 1111 is public on December 22, 2026. Keep candidate help and screenshots on a separate branch until the corresponding version is available. Before publishing, check the live version and build, set `content/guide-publication.json` to released, regenerate the Guide and support pages, and run `npm run build`. After the deployment finishes, run `node scripts/verify-published.mjs` from the released checkout. It compares the homepage and every public file with the local build over HTTPS. A mismatch means publication is still unconfirmed.
+### Spectra 1.5.0 · Build 1125 · Private website preview
 
-The default iPhone capture identity is version 1.4.2 / 1E1110 / 1110, captured from reviewed source `d4915c1dc0bc9e4134f3b39fa536871c26cae948`. All 418 runtime inputs in the capture checkout matched that frozen 1110 source; this historical proof does not claim whole-runtime equivalence with 1111. The gallery retains the exact Info.plist, executable stub, separate Debug runtime and runtime input manifest hashes. Illustrated Home has no measurement results. The light Smart Glasses frame and the dark magnetic Area Sweep and Monitor frames show disclosed simulated examples. The magnetic frame is scrolled to the unchanged meter; the generic live header, removed Quick Check featured finding, and reorganized iPhone Settings are not pictured. Monitor shows the retained Latest activity and snapshot controls. Each image retains its capture test and timestamp. The Watch completion screenshot uses 1110 with a visible example label and its independent native capture record. Watch Start retains the original 1028 capture. See `docs/screenshot-content-review.json` for the scoped 1111 applicability review and producer evidence.
+The [publication record](content/guide-publication.json) keeps the public version
+at 1.4.2 (1E1111). The December 22 delivery record covers internal TestFlight
+only. The 1122 review was withdrawn. Keep both holds active and this preview
+off the publishing branch until the owner authorizes publication and the matching
+build is confirmed live.
+
+The 14 Guide topics come from the native export at
+`87144f818a8ed75532eb66cd004ac98c2ac3ca9f`. Only the analysis and export topic
+changed since 1122. Finding insights explains the strongest clue and suggests a
+first check without needing the device. A separate comparison appears when useful.
+Recorded summary can show three magnetic events. Apple Intelligence receives
+details of at most one retained peak. The external prompt can include up to three.
+
+The [screenshot review](docs/screenshot-content-review.json) binds this Guide
+to the two original capture manifests. None of the six screens shows the changed
+analysis or Guide views. The capture harness comparison and its 695 application
+inputs refer to 1122. Check the Guide and each gallery again when any of the
+three files changes.
+
+The default iPhone capture identity is version 1.5.0 / 1F1122 / 1122,
+captured from reviewed source `0fc39da01b7c801dad942fbd56ee5675cc2361f7`.
+The four 1320 × 2868 dark screens show Illustrated Scan, Smart Glasses, the
+magnetic Area Sweep and Monitor. The last three use disclosed examples. Magnetic
+meter help uses the same example as the product page.
+
+Both 416 × 496 Watch screens come from the 46 mm Series 10 simulator running
+1F1122. Start Sweep is the normal launch screen. The completion example shows
+**Processed on iPhone**. Check **Added to Sessions** on the phone to confirm
+that the result is available. All six WebP files preserve native screenshot
+pixels. Examples do not establish radio coverage or paired-device delivery.
+
+The product page title and share metadata follow the App Store name
+**Spectra: Device Scanner** and subtitle **Privacy & Nearby Signals**.
+The product hero uses Spectra’s Classic icon. iPhone and Watch share the
+same source artwork. The iPhone picker still includes Satin Monochrome.
+The company logo mask and browser icons keep their original flat mark.
+The [hero](assets/images/spectra-classic.webp) preserves every decoded
+pixel of `App/Spectra/Assets.xcassets/AppIconClassic.appiconset/AppIcon-1024.png`
+(SHA-256 `a8aef8d6985423f0daa9920f49f7e24a8e37533b3833e8160017f89be4b99156`).
+Use `cwebp -lossless -exact -q 100 -m 6 -metadata icc` for this asset.
+
+For the approved release only, verify the exact public app and build first.
+If this exact build ships, set `status` to `released`, `publicVersion` to `1.5.0`, `publicBuild` to `1125`,
+and both `holds.manualRelease` and `holds.websitePublication` to `false` in
+`content/guide-publication.json`. Run `npm run guide && npm run support && npm run build`.
+Inspect the labels on the home, product, privacy, Guide and support pages.
+Confirm the privacy policy effective date with the owner. If a different
+build ships, refresh and validate its content first. The holds control content
+validation only. Pushing to the website main branch can publish immediately.
+After deployment, run `node scripts/verify-published.mjs` from the released checkout.
+It compares the homepage and all public files served over HTTPS against the checked
+files. Record the verified commit and live result before closing the release.
 
 To import a new four-screen native iPhone gallery without overwriting the app repository’s historical package, run `node scripts/import-spectra-captures.mjs /path/to/SigInt.Scanner /path/to/candidate-gallery`. The explicit package must contain `manifest.json`, `capture-build.json` and the four native PNGs under `captures/`. It requires the organization bundle `dev.arcsignal.Spectra`. Omitting the package argument retains the historical package path and its `com.arcsignal.Spectra` identity requirement. Both paths enforce source, build, PNG dimensions, image hashes and lossless pixel checks before accepting the converted images.
 
@@ -766,8 +817,7 @@ The Guide and published Findings and Troubleshooting articles distinguish
 combined readings, observation omissions, result limits and unknown historical
 handling totals. Those totals are not missed-device counts or proof of CPU
 pressure, and do not mean session storage is full.
-The pictured Watch idle and Added-to-Sessions completion states retain separately
-captured 1A1028 imagery. Unpictured loading recovery and queued-transfer copy have
+The earlier Watch idle and Added-to-Sessions examples used 1A1028 imagery. Unpictured loading recovery and queued-transfer copy have
 changed since those captures; this is not a claim that every Watch screen is unchanged.
 Its manifest records the actual Watch binary and native pixels independently.
 The companion App Store set also shows the updated Sessions date disclosure,
@@ -834,7 +884,8 @@ disclosed beside the images. Small screens stack the images vertically.
 `assets/data/spectra-watch-screenshots.json` records separate Watch source and
 pixel provenance, including its actual build identity. A Watch-only copy correction
 can make the platform commits differ; neither manifest is relabeled to conceal it.
-The native originals remain in `docs/release/watch-assets/en-US` in the app repo.
+For 1F1120, retain the native PNGs with the private release evidence.
+The website manifest records the simulator capture filenames and hashes.
 The release-specific content review records each platform's actual source commit
 and build independently. Older unchanged Watch imagery is permitted only by an
 explicit review that expires with the next Guide build; its identity is never
@@ -853,17 +904,19 @@ observability limits. None of the retained website or App Store screenshot views
 depicts an affected glyph or the new Guide section; their actual 1070 iPhone and
 1028 Watch producer identities remain unchanged. Revalidate applicability for
 the next Guide build rather than relabeling unchanged pixels.
-Import using:
-
-```sh
-node scripts/import-spectra-watch-captures.mjs /path/to/Spectra/repository
-```
+The original `scripts/import-spectra-watch-captures.mjs` command targets the
+historical Watch package. To reproduce the 1120 images, use the PNG filenames
+and SHA-256 values in `docs/screenshot-content-review.json`. Encode each with
+`cwebp -lossless -exact -q 100 -m 6 -metadata icc` and verify every decoded RGBA
+pixel against its source. Check both the inline image and full-size link against
+the first twelve characters of the WebP SHA-256. Preserve the separate capture
+arguments and source identity for each screen.
 
 This narrow placement follows [Apple's actual-screen marketing guidance](https://developer.apple.com/app-store/marketing/guidelines/)
 and [NN/g's relevant-imagery guidance](https://www.nngroup.com/articles/7-tips-memorable-imagery/):
 show a small number of useful screens next to the explanation they support, not a
 second decorative hero or an implied background-scanning feature. The native
-368 × 448 Watch originals also match an [Apple-supported screenshot size](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/).
+416 × 496 Watch originals also match an [Apple-supported screenshot size](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/).
 Preparing them does not submit App Store metadata or declare physical-device acceptance.
 
 Quick Check supports Bluetooth and optional local-network observations. Magnetic
@@ -895,4 +948,4 @@ visitors. Preserve the accompanying license files when redistributing these
 assets.
 
 
-November 30 Watch completion refresh: the website replaces only the completion frame with the existing explicit DEBUG example from 1.4.2 / 1E1107 on Apple Watch SE 3 (44mm), watchOS27.2 Simulator. The subdued Saved on Watch line and primary Added to Sessions on iPhone status match the current compact hierarchy. Example data remains visible. The native clock remains because Watch Simulator rejects status-bar overrides. The Start image retains its actual 1028 producer and every original byte. App Store Watch Start and Header remain outside this website change. Native PNG and WebP decode to identical RGBA pixels, and the per-item producer retains source, separate Debug runtime, capture arguments, runtime and timestamp. No Watch radio or connectivity is exercised.
+Historical November 30 Watch completion refresh: the website replaced only the completion frame with the existing explicit DEBUG example from 1.4.2 / 1E1107 on Apple Watch SE 3 (44mm), watchOS27.2 Simulator. The subdued Saved on Watch line and primary Added to Sessions on iPhone status match the current compact hierarchy. Example data remains visible. The native clock remains because Watch Simulator rejects status-bar overrides. The Start image retains its actual 1028 producer and every original byte. App Store Watch Start and Header remain outside this website change. Native PNG and WebP decode to identical RGBA pixels, and the per-item producer retains source, separate Debug runtime, capture arguments, runtime and timestamp. No Watch radio or connectivity is exercised.

@@ -84,7 +84,7 @@ test('checksum matches is byte integrity, while legacy absence differs from fail
 
 test('Sessions separates storage navigation from import and retains the Settings route', async () => {
   for (const value of [section('sessions', 'capacity'), await text('content/support/sessions.html')]) {
-    assert.match(value, /Tap the upper Storage section for details/);
+    assert.match(value, /tap Storage to see the saved count, file usage and remaining slots/i);
     assert.match(value, /Import Sessions below is a separate action/);
     assert.match(value, /You can also choose (?:<strong>)?Session storage(?:<\/strong>)? under (?:<strong>)?Privacy &(?:amp;)? storage(?:<\/strong>)? in Spectra (?:<strong>)?Settings/);
   }

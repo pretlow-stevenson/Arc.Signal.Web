@@ -1,9 +1,13 @@
 {
   "schemaVersion": 1,
-  "status": "released",
-  "documentationVersion": "1.4.2",
-  "documentationBuild": "1111",
+  "status": "release-candidate",
+  "documentationVersion": "1.5.0",
+  "documentationBuild": "1125",
   "publicVersion": "1.4.2",
   "publicBuild": "1111",
-  "nativeSourceCommit": "f303f3a1a957e1c4d04a0343b590e9a9652c0e75"
+  "nativeSourceCommit": "87144f818a8ed75532eb66cd004ac98c2ac3ca9f",
+  "holds": {
+    "manualRelease": true,
+    "websitePublication": true
+  }
 }

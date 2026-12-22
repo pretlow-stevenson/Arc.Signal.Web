@@ -9,28 +9,32 @@
 <li>Open Spectra on your paired iPhone once to prepare transfer.</li>
 <li>On Apple Watch, open <strong>Settings → Display &amp; Brightness → Wake Duration</strong> and choose <strong>Wake for 70 Seconds</strong>.</li>
 <li>Tap to wake the display fully, open Spectra, and choose <strong>Start Sweep</strong>.</li>
-<li>Keep your wrist raised with Spectra active until the 30-second sweep finishes.</li>
+<li>Keep your wrist raised with Spectra active until the 30-second sweep finishes. The countdown shows time remaining. The signal total counts distinct Bluetooth identities, not physical devices.</li>
 </ol>
 <p>
-<strong>Always On</strong> can leave the app visible while inactive; that does not keep Bluetooth collection running. The first-start reminder cannot verify or change your Watch setting. If the app becomes inactive, the sweep ends and keeps a partial capture rather than resuming later.</p>
+<strong>Always On</strong> can leave the app visible while inactive; that does not keep Bluetooth collection running. The first-start reminder cannot verify or change your Watch setting. If Spectra becomes inactive, the sweep ends early. It does not resume when you return.</p>
 <h2 id="h_01M3JTJ7P9X7RAZJGNNVB5HMC4">What happens after completion?</h2>
-<p>Spectra saves the capture first, then automatically queues it for the paired iPhone. You do not need to press Send after each sweep.</p>
+<p><strong>Sweep complete</strong> marks the end of the 30-second window. If you tap <strong>Finish Early</strong> or collection stops early, <strong>Partial capture</strong> shows why.</p>
+<p>Check for <strong>Saved on Watch</strong> before leaving the result. If saving fails, follow the prompt and tap <strong>Retry Save</strong>. A sweep queues for your paired iPhone automatically after it saves on Watch.</p>
 <ul>
-<li>
-<strong>Queued:</strong> delivery is pending.</li>
-<li>
-<strong>Received on iPhone:</strong> the phone has stored the capture, but recognition may not be complete.</li>
-<li>Open Spectra on iPhone to process received signals and add them to <strong>Sessions</strong>.</li>
+<li><strong>Waiting for iPhone</strong> means you need to open Spectra on your paired iPhone to prepare transfers.</li>
+<li><strong>Queued for iPhone</strong> means delivery is pending. <strong>Awaiting receipt</strong> or <strong>Waiting for confirmation</strong> means your Watch is waiting for a response.</li>
+<li><strong>Received on iPhone</strong> confirms local storage. Open Spectra on iPhone to identify the signals.</li>
+<li><strong>Processed on iPhone</strong> on the Watch means the phone handled the sweep. A session you deleted stays deleted.</li>
+<li>On iPhone, find the sweep under <strong>Recent Watch captures</strong> in <strong>Settings → Preferences → Experimental Watch</strong>. <strong>Added to Sessions</strong> confirms the result is available. If you see <strong>Processed · Session unavailable</strong>, check the Sessions library and any storage warnings.</li>
 </ul>
-<p>Transfers may wait for connectivity or Apple’s scheduling. Use the tray button for <strong>Saved sweeps</strong> and transfer status. On iPhone, <strong>Settings → Preferences → Experimental Watch</strong> provides processing and recovery help. Older manually sent captures may still offer <strong>Add to Sessions</strong>.</p>
+<p>Transfers may wait for connectivity or Apple’s scheduling. Tap <strong>New Sweep</strong> to collect again or open <strong>Saved sweeps</strong> from the tray to check transfer status. On that iPhone settings screen, expand <strong>Set up a Watch sweep</strong> for display tips. Older manually sent captures may still offer <strong>Add to Sessions</strong>.</p>
 <p>After a newly received result is saved, <strong>Sessions</strong> offers a quiet <strong>Watch sweep added</strong> cue with <strong>View</strong>. It does not open results automatically or send a notification. The session keeps its original capture date, even when it arrives later.</p>
-<p>If local capture storage cannot load, choose <strong>Retry Loading</strong> on the affected device before considering erasure. Retrying loading does not erase copies or resend a capture. <strong>Retry Transfer</strong> and <strong>Retry Processing</strong> address different stages when offered. <strong>Queued</strong> or <strong>Received on iPhone</strong> does not require another send.</p>
+<p>If local capture storage cannot load, choose <strong>Retry Loading</strong> on the affected device before considering erasure. Retrying loading does not erase copies or resend a capture. <strong>Retry Transfer</strong> and <strong>Retry Processing</strong> address different stages when offered. You do not need to resend a queued or received sweep. After an iPhone storage reset, choose <strong>Send to iPhone</strong> only if you want to restore that capture.</p>
 <h2 id="h_01M3JTJ7P95NE80VMB2E4NN6H6">Recognize a Watch session</h2>
 <p>The Watch-with-radio-waves icon and <strong>Apple Watch · Bluetooth-only sweep</strong> label identify the collector, including after renaming or rechecking. Review <strong>Experimental</strong> and any partial status. Open <strong>What was checked</strong> for collection limits. Earlier builds label it <strong>Coverage</strong>.</p>
 <p>Historical signal strength was measured by the Watch. A later Bluetooth Proximity check measures at the iPhone and may require confirming a possible matching broadcast. Matching names do not verify that it is the same device.</p>
 <h2 id="h_01M3JTJ7P9BCGF8KXD9N9GNT46">Settings, storage, and reset</h2>
+<p>Apple Watch always uses the <strong>Classic</strong> icon. The icon picker on iPhone changes the iPhone Home Screen and privacy cover.</p>
 <p>Watch <strong>Settings</strong> contains <strong>Sweep guidance</strong>, <strong>Storage &amp; transfer</strong>, <strong>Diagnostic reports</strong>, and <strong>About</strong>. <strong>Completion haptic</strong> is on by default and can be turned off. It follows Watch system settings and does not guarantee silence or confirm transfer. The iPhone’s optional completion haptic is off by default and has a separate setting.</p>
 <p>Each device keeps up to five capture copies. Only safely received Watch copies or processed iPhone inbox copies can make room automatically. If the store is full of unsent or unprocessed evidence, resolve transfer or processing before starting again. Saved <strong>Sessions</strong> are not automatically removed. If the phone’s independent session-count or history-byte limit blocks processing, remove saved copies you no longer need and retry; the unprocessed inbox capture remains.</p>
+<p>To free space, open <strong>Saved sweeps</strong> on Watch, choose a sweep and select <strong>Remove Watch Copy</strong>. Wait for any active transfer to finish first. Removing an unsent sweep can erase your only copy. Other sweeps, iPhone copies and diagnostics stay intact.</p>
+<p>If saving failed, use <strong>Retry Save</strong> to keep the sweep. Choose <strong>Discard Pending Sweep</strong> only if you are willing to lose the unsaved samples.</p>
 <p>On iPhone, open <strong>Storage → Session Storage</strong> for <strong>Erase All Sessions</strong>. It clears saved iPhone history and received inbox copies, but does not erase Watch copies or request a Watch reset. <strong>Erase Inbox Copies</strong> in iPhone <strong>Settings → Preferences → Experimental Watch</strong> clears only that inbox, leaving imported sessions intact.</p>
 <p>
 <strong>Reset Spectra</strong> on iPhone requests erasure from the known paired Watch. A pending request is not confirmed erasure: an offline Watch can still hold data. Keep the devices paired, open Spectra on Watch, and check the separate reset status. Exported copies and system permissions remain.</p>
