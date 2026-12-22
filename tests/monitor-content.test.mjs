@@ -35,7 +35,7 @@ test('public Monitor help follows the native recorded-count and fixed-snapshot c
     .find(section => section.id === 'activity').body;
   for (const phrase of ['**Latest activity**', '**Mark latest activity reviewed**', '**What the labels mean**',
     'fixed snapshot', 'review status and the baseline unchanged']) assert.ok(activity.includes(phrase), phrase);
-  assert.match(monitor, /1\.4\.2 preview build 1E1111[^.]+under Latest activity/);
+  assert.match(monitor, /The live Monitor screen shows the most recent change under Latest activity/);
   assert.match(monitor, /completed results include Change timeline after the check ends/);
   assert.match(monitor, /Mark latest activity reviewed/);
   assert.match(monitor, /Earlier builds call this Mark changes reviewed/);
@@ -47,17 +47,19 @@ test('public Monitor help follows the native recorded-count and fixed-snapshot c
   ]);
 });
 
-test('candidate Guide distinguishes the preview and public versions and names the current Monitor controls', async () => {
+test('published Guide matches the public build and names the current Monitor controls', async () => {
   const publication = JSON.parse(await text('content/guide-publication.json'));
   const guide = JSON.parse(await text('assets/data/spectra-guide.json'));
   assert.equal(publication.documentationVersion, guide.appVersion);
   assert.equal(publication.documentationBuild, guide.build);
-  assert.equal(publication.status, 'release-candidate');
+  assert.equal(publication.status, 'released');
   assert.equal(publication.documentationVersion, '1.4.2');
   assert.equal(publication.documentationBuild, '1111');
-  assert.equal(publication.publicVersion, '1.4.1');
-  assert.equal(publication.publicBuild, '1106');
-  assert.match(await text('guide.html'), /This Guide covers the 1\.4\.2 release candidate\. The public App Store version is 1\.4\.1/);
+  assert.equal(publication.publicVersion, guide.appVersion);
+  assert.equal(publication.publicBuild, guide.build);
+  const rendered = await text('guide.html');
+  assert.match(rendered, /Guide for version 1\.4\.2 · Build 1E1111/);
+  assert.doesNotMatch(rendered, /release candidate|public App Store version is 1\.4\.1/);
   const product = plain(await text('spectra.html'));
   for (const phrase of ['New identities recorded', 'excludes identities seen earlier in this Monitor session',
     'fixed snapshot while measurement continues', 'full retained inventory']) {

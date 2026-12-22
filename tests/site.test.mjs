@@ -259,9 +259,14 @@ test('app screenshots have matching dimensions and explicit simulated-data discl
   const guide = JSON.parse(await readFile(join(root, 'assets/data/spectra-guide.json'), 'utf8'));
   const publication = JSON.parse(await readFile(join(root, 'content/guide-publication.json'), 'utf8'));
   const review = JSON.parse(await readFile(join(root, 'docs/screenshot-content-review.json'), 'utf8'));
-  const galleryVersion = `${provenance.appVersion} preview`;
-  assert.ok(html.includes(`Screens captured on ${galleryVersion} build ${provenance.buildIdentifier}. The public App Store version is ${publication.publicVersion}.`));
-  assert.ok(pages.get('index.html').includes(`Spectra · ${galleryVersion} (${provenance.buildIdentifier}) · Public: ${publication.publicVersion}`));
+  assert.equal(publication.status, 'released');
+  assert.equal(publication.publicVersion, guide.appVersion);
+  assert.equal(publication.publicBuild, guide.build);
+  assert.equal(provenance.appVersion, guide.appVersion);
+  assert.ok(pages.get('index.html').includes(`Spectra ${guide.appVersion} · Illustrated Scan`));
+  for (const page of ['index.html', 'spectra.html', 'guide.html', 'support.html']) {
+    assert.doesNotMatch(pages.get(page), /release candidate|preview build|1\.4\.1|Public: /i, page);
+  }
   assertCaptureReview(review, provenance, guide);
   assert.equal(provenance.minimumOSVersion, '27.0');
   assert.equal(provenance.bundleBuild, '1110');
@@ -1019,7 +1024,7 @@ test('practical guidance keeps observation, HTTPS, VPNs, and physical safety dis
 
 test('policy distinguishes local preparation, explicit sharing, clipboard consent, and recipient copies', () => {
   const policy = prose(pages.get('spectra-privacy.html'));
-  for (const phrase of ['Selecting one finding prepares', 'analysis prompt followed by bounded finding evidence locally', 'Use Another App', 'one optional review before you choose Share or Copy', 'Only tapping Copy', 'not anonymous either', 'on-device-only clipboard', 'ten-minute expiration', 'not shared text or copies made by recipients', 'cannot recall', 'under that recipient’s policies', 'cannot verify its processing or retention']) {
+  for (const phrase of ['Spectra prepares the text on your iPhone', 'analysis prompt followed by evidence from one selected finding', 'Use Another App', 'review the text before you choose Share or Copy', 'Only tapping Copy', 'default text can still identify a device', 'on-device-only clipboard', 'ten-minute expiration', 'not shared text or copies made by recipients', 'cannot recall', 'under that recipient’s policies', 'cannot verify its processing or retention']) {
     assert.ok(policy.includes(phrase), phrase);
   }
   assert.doesNotMatch(policy, /Save to Files and Share JSON/);

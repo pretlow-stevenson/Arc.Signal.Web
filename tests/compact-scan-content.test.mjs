@@ -7,7 +7,7 @@ const text=file=>readFile(join(root,file),'utf8');
 const guide=JSON.parse(await text('assets/data/spectra-guide.json'));
 const setup=guide.articles.find(x=>x.content.id==='setup').content;
 
-test('candidate Guide describes the default Illustrated layout and keeps Compact available',async()=>{
+test('published Guide describes the default Illustrated layout and keeps Compact available',async()=>{
   const compact=setup.sections.find(x=>x.id==='compact-scan').body;
   for(const phrase of ['**Settings** → **Preferences** → **Scan layout**','**Compact**','**Illustrated**',
     'Illustrated is the default','**General signal checks** groups Quick Check, Area Sweep and Monitor',
@@ -19,7 +19,7 @@ test('candidate Guide describes the default Illustrated layout and keeps Compact
   assert.match(support,/<strong>Settings → Preferences → Scan layout<\/strong>/);
   assert.match(support,/<strong>Illustrated<\/strong> is the default for fresh installs/);
   assert.match(support,/existing layout choices carry over/);
-  assert.match(support,/when Wi-Fi is connected, choose <strong>Show Wi-Fi name<\/strong>/);
+  assert.match(support,/When Wi-Fi is connected, choose <strong>Show Wi-Fi name<\/strong>/);
   assert.match(support,/The name replaces the button once available/);
   assert.match(support,/does not request coordinates for this action/);
   const publication=JSON.parse(await text('content/guide-publication.json'));
@@ -28,7 +28,7 @@ test('candidate Guide describes the default Illustrated layout and keeps Compact
   assert.match(publication.nativeSourceCommit,/^[a-f0-9]{40}$/);
 });
 
-test('Quick Check recap and saved pin help describe the candidate features accurately',async()=>{
+test('Quick Check recap and saved pin help describe the published features accurately',async()=>{
   const product=await text('spectra.html');
   const findings=await text('help/findings.html');
   const sessions=await text('help/sessions.html');

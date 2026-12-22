@@ -23,10 +23,12 @@ test('one external finding entry consistently identifies prepared instructions a
   assert.match(section('exporting', 'copy-finding'), /analysis prompt before the selected finding’s evidence/);
   assert.match(support, /analysis prompt followed by one selected finding’s evidence/);
   assert.match(product, /ready-to-use prompt before the selected finding’s evidence/);
-  assert.match(policy, /analysis prompt followed by bounded finding evidence locally/);
+  assert.match(policy, /Spectra prepares the text on your iPhone/);
+  assert.match(policy, /analysis prompt followed by evidence from one selected finding/);
+  assert.match(policy, /default text can still identify a device/);
   assert.match(section('exporting', 'copy-finding'), /choose \*\*Share\*\* or \*\*Copy\*\* on the same screen/);
   assert.match(support, /On that same review screen, choose/);
-  assert.match(policy, /offers one optional review before you choose/);
+  assert.match(policy, /review the text before you choose/);
   assert.match(support, /<h2 id="h_01M479WCTMPHQSZM5A2BEE4DPC">Understand one finding<\/h2>/);
 });
 
