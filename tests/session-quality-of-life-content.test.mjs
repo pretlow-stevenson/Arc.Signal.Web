@@ -21,6 +21,22 @@ test('local search explains metadata scope and original context is not another s
   assert.match(page('spectra-privacy.html'), /locally, not every device name or payload/);
 });
 
+test('session filters and analysis pickers have separate scopes', () => {
+  for (const text of [section('sessions', 'search'), page('help/sessions.html'), page('spectra.html'), page('spectra-privacy.html')]) {
+    assert.ok(text.includes('With notes'));
+    assert.match(text, /personal finding notes/i);
+    assert.match(text, /stay(?:s)? out of (?:text )?search/i);
+  }
+  for (const text of [section('exporting', 'result-tools'), page('help/sessions.html'), page('spectra.html')]) {
+    assert.ok(text.includes('Findings with pins'));
+    assert.ok(text.includes('name, type or source'));
+  }
+  for (const text of [section('exporting', 'copy-privacy'), page('help/sessions.html')]) {
+    assert.ok(text.includes('up to eight services'));
+    assert.match(text, /To include a specific.*Use Another App/);
+  }
+});
+
 test('one-time saving preserves the preference and completion feedback does not certify results', () => {
   for (const text of [section('sessions', 'saving'), page('content/support/sessions.html'),
     page('content/support/getting-started.html'), page('spectra-privacy.html'), page('spectra.html')]) {

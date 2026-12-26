@@ -16,38 +16,48 @@ this is not access control. Keep it crawlable so search engines can read that di
 
 ## Development
 
-### Spectra 1.5.0 · Build 1125 · Private website preview
+### Spectra 1.6.0 · Build 1126 · Private website preview
 
-The [publication record](content/guide-publication.json) keeps the public version
-at 1.4.2 (1E1111). The December 22 delivery record covers internal TestFlight
-only. The 1122 review was withdrawn. Keep both holds active and this preview
-off the publishing branch until the owner authorizes publication and the matching
-build is confirmed live.
+The [publication record](content/guide-publication.json) identifies the public
+App Store version as 1.5.0 (1F1125). The deployed website may still be older.
+Keep this preview off the publishing branch until the owner authorizes
+publication and the matching release is verified in the App Store.
 
-The 14 Guide topics come from the native export at
-`87144f818a8ed75532eb66cd004ac98c2ac3ca9f`. Only the analysis and export topic
-changed since 1122. Finding insights explains the strongest clue and suggests a
-first check without needing the device. A separate comparison appears when useful.
-Recorded summary can show three magnetic events. Apple Intelligence receives
-details of at most one retained peak. The external prompt can include up to three.
+The 14 native Guide topics and website help now cover the five scan animations,
+Reduce Motion, the With notes filter, finding selection for analysis, and which
+network services appear in a shared prompt. Personal finding notes stay out of
+text search. A pin can narrow a list without including the pin in a prompt.
 
-The [screenshot review](docs/screenshot-content-review.json) binds this Guide
-to the two original capture manifests. None of the six screens shows the changed
-analysis or Guide views. The capture harness comparison and its 695 application
-inputs refer to 1122. Check the Guide and each gallery again when any of the
-three files changes.
-
-The default iPhone capture identity is version 1.5.0 / 1F1122 / 1122,
-captured from reviewed source `0fc39da01b7c801dad942fbd56ee5675cc2361f7`.
-The four 1320 × 2868 dark screens show Illustrated Scan, Smart Glasses, the
-magnetic Area Sweep and Monitor. The last three use disclosed examples. Magnetic
-meter help uses the same example as the product page.
+The [screenshot review](docs/screenshot-content-review.json) binds the Guide to
+the phone and Watch capture manifests. The default iPhone capture identity is version 1.6.0 / 1G1126 / 1126,
+captured from reviewed source `38af47597f9f439440c174a961b584f1d5f06a01`.
+The four 1320 × 2868 dark screens show Illustrated Scan, Smart Glasses, magnetic
+Area Sweep and Monitor. The last three use disclosed examples. Magnetic meter
+help uses the same example as the product page.
 
 Both 416 × 496 Watch screens come from the 46 mm Series 10 simulator running
-1F1122. Start Sweep is the normal launch screen. The completion example shows
+1G1126. Start Sweep is the normal launch screen. The completion example shows
 **Processed on iPhone**. Check **Added to Sessions** on the phone to confirm
 that the result is available. All six WebP files preserve native screenshot
 pixels. Examples do not establish radio coverage or paired-device delivery.
+
+To prepare a new preview, update the publication record, release expectations
+and documentation for the tested app commit. Inspect the Guide and all six
+private captures, including example labels and the Watch launch arguments.
+The gallery folder requires the exported `spectra-guide.json`, `web-review.json`
+with source comparisons and original filenames, `web-phone/` and `web-watch/`
+packages with their own manifests and native captures. The phone package needs
+`capture-build.json`. Watch manifests retain the producer of each screen.
+From the separate preview branch run
+
+```sh
+node scripts/import-spectra-preview.mjs /path/to/SigInt.Scanner /path/to/gallery YYYY-MM-DD
+npm run guide && npm run support && npm run build
+```
+
+Use the date of actual review. Check all imported files and hashes before
+committing. The importer leaves release pins and test expectations unchanged.
+The build checks the website but cannot verify App Store or deployment status.
 
 The product page title and share metadata follow the App Store name
 **Spectra: Device Scanner** and subtitle **Privacy & Nearby Signals**.
@@ -60,7 +70,7 @@ pixel of `App/Spectra/Assets.xcassets/AppIconClassic.appiconset/AppIcon-1024.png
 Use `cwebp -lossless -exact -q 100 -m 6 -metadata icc` for this asset.
 
 For the approved release only, verify the exact public app and build first.
-If this exact build ships, set `status` to `released`, `publicVersion` to `1.5.0`, `publicBuild` to `1125`,
+If this exact build ships, set `status` to `released`, `publicVersion` to `1.6.0`, `publicBuild` to `1126`,
 and both `holds.manualRelease` and `holds.websitePublication` to `false` in
 `content/guide-publication.json`. Run `npm run guide && npm run support && npm run build`.
 Inspect the labels on the home, product, privacy, Guide and support pages.

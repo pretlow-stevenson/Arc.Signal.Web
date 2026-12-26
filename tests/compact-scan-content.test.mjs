@@ -7,6 +7,20 @@ const text=file=>readFile(join(root,file),'utf8');
 const guide=JSON.parse(await text('assets/data/spectra-guide.json'));
 const setup=guide.articles.find(x=>x.content.id==='setup').content;
 
+test('the Scan animation picker follows the native styles and respects Reduce Motion', async () => {
+  const picker=setup.sections.find(x=>x.id==='scan-animation').body;
+  const help=await text('help/getting-started.html');
+  const product=await text('spectra.html');
+  for (const body of [picker,help,product]) {
+    for (const phrase of ['Scan animation','Scan Frame','default','Reduce Motion','signal strength']) {
+      assert.ok(body.includes(phrase),phrase);
+    }
+  }
+  for (const phrase of ['Double Helix','Contour Field','Pixel Tide','Lissajous','number of findings']) {
+    assert.ok(picker.includes(phrase) && help.includes(phrase),phrase);
+  }
+});
+
 test('candidate Guide describes the default Illustrated layout and keeps Compact available',async()=>{
   const compact=setup.sections.find(x=>x.id==='compact-scan').body;
   for(const phrase of ['**Settings** → **Preferences** → **Scan layout**','**Compact**','**Illustrated**',

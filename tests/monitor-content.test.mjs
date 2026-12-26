@@ -55,13 +55,13 @@ test('Guide distinguishes the preview and public versions and names the current 
   assert.ok(['released', 'release-candidate'].includes(publication.status));
   const preview = publication.status === 'release-candidate';
   assert.deepEqual(publication.holds, { manualRelease: preview, websitePublication: preview });
-  assert.equal(publication.documentationVersion, '1.5.0');
-  assert.equal(publication.documentationBuild, '1125');
-  assert.equal(publication.nativeSourceCommit, '87144f818a8ed75532eb66cd004ac98c2ac3ca9f');
+  assert.equal(publication.documentationVersion, '1.6.0');
+  assert.equal(publication.documentationBuild, '1126');
+  assert.equal(publication.nativeSourceCommit, '38af47597f9f439440c174a961b584f1d5f06a01');
   if (preview) {
-    assert.equal(publication.publicVersion, '1.4.2');
-    assert.equal(publication.publicBuild, '1111');
-    assert.match(await text('guide.html'), /This Guide covers the 1\.5\.0 release candidate\. The public App Store version is 1\.4\.2/);
+    assert.equal(publication.publicVersion, '1.5.0');
+    assert.equal(publication.publicBuild, '1125');
+    assert.match(await text('guide.html'), /This Guide covers the 1\.6\.0 release candidate\. The public App Store version is 1\.5\.0/);
   } else {
     assert.equal(publication.publicVersion, guide.appVersion);
     assert.equal(publication.publicBuild, guide.build);

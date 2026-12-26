@@ -1,5 +1,5 @@
 {
-  "appVersion" : "1.5.0",
+  "appVersion" : "1.6.0",
   "articles" : [
     {
       "category" : "gettingStarted",
@@ -53,6 +53,11 @@
             "body" : "Touch and hold Spectra’s app icon, then choose **Quick Check**, **Smart Glasses**, or **Watches & Wearables**. **Quick Check** opens measurement selection; the glasses and wearable shortcuts open their Bluetooth-only preparation screen. Location tagging stays optional and off until you choose it. On first use, finish **Welcome**, then explicitly start your requested check. The shortcut takes priority over starting a separate Bluetooth check. Canceling clears that request. If a check is still open, including its completed results, or another task is presented over the app, Spectra preserves it instead of starting another scan; close it and choose the shortcut again. Shortcuts do not enable background scanning or completion sounds.",
             "id" : "shortcuts",
             "title" : "Start from the Home Screen"
+          },
+          {
+            "body" : "In **Settings** → **Preferences** → **Scan animation**, tap a style to preview and select it. Choose **Scan Frame** (the default), **Double Helix**, **Contour Field**, **Pixel Tide**, or **Lissajous**. The animation shows when your iPhone is scanning. Its movement is independent of signal strength and the number of findings. With **Reduce Motion** on, the design stays still.",
+            "id" : "scan-animation",
+            "title" : "Choose a scan animation"
           },
           {
             "body" : "In **Settings** → **Preferences** → **App icon**, tap one of the 55 choices. A checkmark identifies the icon confirmed by iOS. A spinner shows a change in progress. The confirmed icon also appears on Spectra’s privacy cover. Your selection changes the app icon, not the colors inside Spectra. Your iPhone’s icon appearance settings may adjust the colors.\n\n**Classic** is the default on iPhone. Apple Watch always uses **Classic**. **Reset Spectra** erases local data and returns to **Welcome** first, then asks iOS to restore **Classic**. If iOS takes longer than expected, Spectra reports the unconfirmed change. Check the selected icon again after setup.\n\n**Signature** — **Satin Monochrome**, **Classic**, **Midnight Signal**, **Dimensional Cobalt**, **Spectra Blue**, **Light**, **Blue on White**, **Ferrofluid**, **Field Notes**, **Ink on Black**.\n\n**Patterns** — **Canopy**, **Ocean**, **Terrazzo**, **Contour**, **Night Sky**.\n\n**Mesh** — **Cobalt Mesh**, **Graphite Mesh**.\n\n**Seasonal** — **Pumpkin Patch**, **Candy Cane**, **Christmas Tree**, **Snowfall**, **Gingerbread**, **Winter Knit**, **Celebration Gold**, **Harvest Leaves**, **Holiday Lights**, **Velvet Ribbon**, **Cherry Blossom**, **Spring Rain**, **New Growth**, **Poolside**, **Solstice**, **Palm Shade**.\n\n**Instruments** — **Phosphor**, **Spectrum**, **Frequency**, **Infrared**, **Blueprint**, **Aerospace**.\n\n**Materials** — **Titanium**, **Obsidian**, **Kintsugi**, **Porcelain**, **Carbon**, **Rose Gold**.\n\n**Art** — **Vermilion**, **Ukiyo-e**, **Aurora**, **Desert**, **Bauhaus**, **Retrograde**.\n\n**Special Editions** — **Arc Signal**, **Tokyo**, **First Light**, **Founder’s Edition**.",
@@ -794,7 +799,7 @@
             "title" : "Find a check by day"
           },
           {
-            "body" : "Use **Search sessions** at the bottom of the screen to match saved session names, notes, scan types, and recorded source information. The filter menu narrows by type, collector, or **Imported** status. Turn on **Pinned findings** to find sessions that contain a finding you pinned. A small pin appears beside each of those session names. The search field matches the session list, not device names or raw evidence inside every capture. A matching recheck can show its original as **Original capture · Context** so the relationship stays clear; that context is not another match and cannot be selected. Clearing search and filters returns to the full library. **Search Guide** in the Guide tab searches help instead.",
+            "body" : "Use **Search sessions** at the bottom of the screen to match saved session names, notes, scan types, and recorded source information. The filter menu narrows by type, collector, or **Imported** status. Use **Pinned findings** to find sessions with pins. **With notes** includes session notes and personal finding notes. Personal finding notes stay out of text search. The search field matches the session list, not device names or raw evidence inside every capture. A matching recheck can show its original as **Original capture · Context** so the relationship stays clear; that context is not another match and cannot be selected. Clearing search and filters returns to the full library. **Search Guide** in the Guide tab searches help instead.",
             "id" : "search",
             "title" : "Find a saved session"
           },
@@ -961,7 +966,7 @@
         "navigationTitle" : "Analysis & export",
         "sections" : [
           {
-            "body" : "Completed checks and saved sessions put findings and measurements first. Below them, **Bluetooth proximity** lets you investigate an eligible recorded Bluetooth identity while nearby. **Analyze a finding** offers **Analyze on Device** and **Use Another App**. The latter prepares one finding for review before you choose **Share** or **Copy**. **Export results** saves or shares the scan. These are independent options, not required steps. A device’s details can open proximity or analysis with that finding already selected.",
+            "body" : "Completed checks and saved sessions put findings and measurements first. Below them, **Bluetooth proximity** lets you investigate an eligible recorded Bluetooth identity while nearby. **Analyze a finding** offers **Analyze on Device** and **Use Another App**. The latter prepares one finding for review before you choose **Share** or **Copy**. **Export results** saves or shares the scan. These are independent options, not required steps. A device’s details can open proximity or analysis with that finding already selected. In either analysis picker, search by name, type or source. If a saved session has eligible pins, use **Findings with pins** to narrow the list. A group appears if any signal in it is pinned. Pins and personal notes stay out of the prompt.",
             "id" : "result-tools",
             "title" : "Explore first, then choose a tool"
           },
@@ -996,7 +1001,7 @@
             "title" : "Share or copy one finding for external AI"
           },
           {
-            "body" : "By default, the text includes protocol identifiers, signal statistics and available clues behind a match. For example, it can say that a name and a supporting company code appeared in the same Bluetooth broadcast without including the recorded name. **Include names and technical payloads** adds available names, network details and raw data that could identify a person or device. It starts off for each new review and appears only when it would add information. Location tags, session names, notes, pins, other findings and AI explanations stay out of the prepared text. Related network services keep separate records. Magnetic findings include up to three of the strongest retained events.",
+            "body" : "By default, the text includes protocol identifiers, signal statistics and available clues behind a match. For example, it can say that a name and a supporting company code appeared in the same Bluetooth broadcast without including the recorded name. **Include names and technical payloads** adds available names, network details and raw data that could identify a person or device. It starts off for each new review and appears only when it would add information. Location tags, session names, notes, pins, other findings and AI explanations stay out of the prepared text. Related network services keep separate records. The prompt includes up to eight services. To include a specific one, open that signal’s details and choose **Use Another App**. Magnetic findings include up to three of the strongest retained events.",
             "id" : "copy-privacy",
             "title" : "Choose whether to include technical data"
           },
@@ -1257,8 +1262,8 @@
       }
     }
   ],
-  "build" : "1125",
-  "buildIdentifier" : "1F1125",
+  "build" : "1126",
+  "buildIdentifier" : "1G1126",
   "minimumOS" : "iOS 27 or later",
   "minimumWatchOS" : "watchOS 27 or later",
   "privacyPolicyURL" : "https://arcsignal.app/spectra-privacy.html",

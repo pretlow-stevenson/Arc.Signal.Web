@@ -25,6 +25,11 @@ export function reviewedGallery(gallery, document, publication, review) {
       .every(key => typeof gallery[key] === 'string' && producer?.[key] === gallery[key])
     && Array.isArray(gallery.items) && new Set(gallery.items.map(shot => shot.id)).size === gallery.items.length;
   if (!accepted) return false;
+  const reviewedItems = gallery.platform === 'watchOS' ? review.watchCaptureSources : review.iPhoneCaptureSources;
+  if (!gallery.items.every(shot => ['sourceSHA256', 'pixelSHA256', 'outputSHA256'].every(key =>
+    typeof shot[key] === 'string' && /^[a-f0-9]{64}$/.test(shot[key]) && reviewedItems?.[shot.id]?.[key] === shot[key]))) {
+    return false;
+  }
   if (gallery.platform === 'watchOS') {
     return gallery.items.length === 2 && gallery.items.every(shot => {
       const capture = shot.captureProducer;
@@ -37,9 +42,7 @@ export function reviewedGallery(gallery, document, publication, review) {
   return gallery.platform === 'iOS' && gallery.bundleIdentifier === 'dev.arcsignal.Spectra'
     && ['runtimeInputManifestSHA256', 'bundleInfoPlistSHA256', 'bundleExecutableSHA256', 'bundleDebugRuntimeSHA256']
       .every(key => /^[a-f0-9]{64}$/.test(gallery[key]) && producer[key] === gallery[key])
-    && gallery.items.length === 4
-    && gallery.items.every(shot => ['sourceSHA256', 'pixelSHA256', 'outputSHA256'].every(key =>
-      /^[a-f0-9]{64}$/.test(shot[key]) && review.iPhoneCaptureSources?.[shot.id]?.[key] === shot[key]));
+    && gallery.items.length === 4;
 }
 
 async function releaseContext() {

@@ -269,13 +269,13 @@ test('app screenshots have matching dimensions and explicit simulated-data discl
   } else {
     assert.ok(pages.get('index.html').includes(`Spectra ${publication.publicVersion} · Illustrated Scan`));
     assert.ok(!(html + pages.get('index.html')).includes(provenance.buildIdentifier));
-    assert.doesNotMatch(html + pages.get('index.html'), /1\.5\.0 preview|Public: |The public App Store version is/);
+    assert.doesNotMatch(html + pages.get('index.html'), /1\.6\.0 preview|Public: |The public App Store version is/);
   }
   assertCaptureReview(review, provenance, guide);
   assert.equal(provenance.minimumOSVersion, '27.0');
-  assert.equal(provenance.bundleBuild, '1122');
-  assert.equal(provenance.buildIdentifier, '1F1122');
-  assert.equal(provenance.appSourceCommit, '0fc39da01b7c801dad942fbd56ee5675cc2361f7');
+  assert.equal(provenance.bundleBuild, '1126');
+  assert.equal(provenance.buildIdentifier, '1G1126');
+  assert.equal(provenance.appSourceCommit, '38af47597f9f439440c174a961b584f1d5f06a01');
   assert.equal(review.reviewedGuideSourceCommit, publication.nativeSourceCommit);
   assert.equal(review.iPhoneCaptureSources['02-smart-glasses'].originalCapture, 'glasses-results.png');
   for (const shot of provenance.items) {
@@ -351,10 +351,10 @@ test('Watch screenshots preserve current native dimensions and identify experime
   assert.match(provenance.transformation, /every RGBA pixel preserved/);
   assert.deepEqual(provenance.items.map(item => item.id), ['watch-start', 'watch-complete']);
   const [start, complete] = provenance.items;
-  assert.equal(provenance.buildIdentifier, '1F1122');
+  assert.equal(provenance.buildIdentifier, '1G1126');
   assert.ok(!section.includes(provenance.buildIdentifier));
-  assert.equal(provenance.bundleBuild, '1122');
-  assert.equal(provenance.appSourceCommit, '0fc39da01b7c801dad942fbd56ee5675cc2361f7');
+  assert.equal(provenance.bundleBuild, '1126');
+  assert.equal(provenance.appSourceCommit, '38af47597f9f439440c174a961b584f1d5f06a01');
   assert.equal(reviewedGallery(provenance, guide, publication, review), true);
   assert.equal(review.reviewedGuideSourceCommit, publication.nativeSourceCommit);
   assert.equal(review.watchCaptureEquivalence.runtimeInputManifestSHA256, review.sources.watchOS.runtimeInputManifestSHA256);
@@ -422,8 +422,8 @@ test('the native Guide and both retained galleries match the exact files reviewe
     const bytes = await readFile(join(root, 'assets/data', file));
     assert.equal(createHash('sha256').update(bytes).digest('hex'), review.reviewedSHA256[file], file);
   }
-  assert.equal(review.reviewedGuideBuildIdentifier, '1F1125');
-  assert.equal(review.reviewedSHA256['spectra-guide.json'], 'c50f2d563063931ac44b1f60375337503d93ecc365e206a76b9e28adfa48d2c0');
+  assert.equal(review.reviewedGuideBuildIdentifier, '1G1126');
+  assert.equal(review.reviewedSHA256['spectra-guide.json'], 'df7699086eed53caf6f47db443f31500601a4de480351b707944c7ab3a0b7080');
 });
 
 test('Watch reuse rejects stale reviews, relabeled producers and altered capture details', async () => {
@@ -433,12 +433,15 @@ test('Watch reuse rejects stale reviews, relabeled producers and altered capture
   const publication = await json('content/guide-publication.json');
   const review = await json('docs/screenshot-content-review.json');
   assert.equal(reviewedGallery(gallery, guide, publication, review), true);
-  const stale = { ...review, reviewedGuideBuild: gallery.bundleBuild };
+  const stale = { ...review, reviewedGuideBuild: String(Number(guide.build) - 1) };
   assert.equal(reviewedGallery(gallery, guide, publication, stale), false);
   for (const mutate of [
-    value => { value.bundleBuild = guide.build; value.buildIdentifier = guide.buildIdentifier; },
-    value => { value.appSourceCommit = publication.nativeSourceCommit; },
-    value => { value.items[0].captureProducer.bundleBuild = guide.build; },
+    value => { value.bundleBuild = '1125'; value.buildIdentifier = '1G1125'; },
+    value => { value.appSourceCommit = 'a'.repeat(40); },
+    value => { value.items[0].captureProducer.bundleBuild = '1125'; },
+    value => { value.items[0].sourceSHA256 = '1'.repeat(64); },
+    value => { value.items[0].pixelSHA256 = '1'.repeat(64); },
+    value => { value.items[1].outputSHA256 = '1'.repeat(64); },
     value => { value.items[1].captureProducer.launchArguments = []; },
     value => { value.items[0] = value.items[1]; },
     value => { delete value.items[1].captureProducer; },
@@ -718,7 +721,7 @@ test('magnetic guidance explains placement, practice, and inconclusive quiet rea
 
 test('the product, policy and every help page distinguish the preview from the App Store version', async () => {
   const publication = JSON.parse(await readFile(join(root, 'content/guide-publication.json'), 'utf8'));
-  const notice = 'Spectra 1.5.0 preview. The App Store version is 1.4.2. Some features differ.';
+  const notice = 'Spectra 1.6.0 preview. The App Store version is 1.5.0. Some features differ.';
   const preview = publication.status === 'release-candidate';
   assert.equal(previewNotice(publication), preview ? notice : '');
   assert.equal(previewNotice({ ...publication, status: 'released' }), '');
@@ -729,7 +732,7 @@ test('the product, policy and every help page distinguish the preview from the A
 
 test('website Guide is generated from all native topics with release and support context', async () => {
   const payload = JSON.parse(await readFile(join(root, 'assets/data/spectra-guide.json'), 'utf8'));
-  assert.equal(payload.appVersion, '1.5.0');
+  assert.equal(payload.appVersion, '1.6.0');
   assert.match(payload.build, /^\d{4,}$/);
   assert.match(payload.buildIdentifier, /^\d+[A-Z]+\d{4,}$/);
   assert.ok(payload.buildIdentifier.endsWith(payload.build));

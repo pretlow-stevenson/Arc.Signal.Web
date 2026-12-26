@@ -41,6 +41,33 @@ test('capture importers reject missing or contradictory identity before publicat
   assert.deepEqual(await readFile(join(root, 'spectra.html')), before);
 });
 
+test('explicit Watch packages require complete per-screen producers before processing native pixels', async t => {
+  const directory = await mkdtemp(join(tmpdir(), 'arc-signal-watch-input-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const path = join(root, 'assets/data/spectra-watch-screenshots.json');
+  const before = await readFile(path);
+  const gallery = JSON.parse(before);
+  const manifest = { ...gallery, schemaVersion: 1, items: gallery.items.map(shot => ({
+    id: shot.id, capture: `captures/${shot.id}.png`, captureSHA256: shot.sourceSHA256,
+    width: shot.width, height: shot.height, appearance: shot.appearance, captureProducer: shot.captureProducer,
+  })) };
+  const stage = async data => {
+    await writeFile(join(directory, 'manifest.json'), JSON.stringify(data));
+    const result = spawnSync(process.execPath, [join(root, 'scripts/import-spectra-watch-captures.mjs'), directory, directory],
+      { env: { ...process.env, GIT_CEILING_DIRECTORIES: tmpdir() } });
+    assert.notEqual(result.status, 0);
+    return result.stderr.toString();
+  };
+  assert.match(await stage(manifest), /git failed/);
+  for (const patch of [{ launchArguments: [] }, { captureTimestamp: 0 }, { bundleBuild: '1' },
+    { runtimeInputManifestSHA256: '0'.repeat(64) }, { extraMetadata: 'private' }, { fixtureDisclosure: 'other' }]) {
+    const altered = structuredClone(manifest);
+    Object.assign(altered.items.at(-1).captureProducer, patch);
+    assert.match(await stage(altered), /Invalid Watch capture producer/);
+  }
+  assert.deepEqual(await readFile(path), before);
+});
+
 test('explicit candidate capture packages keep the organization identity separate from the historical default', async t => {
   const directory = await mkdtemp(join(tmpdir(), 'arc-signal-candidate-input-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
