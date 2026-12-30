@@ -80,7 +80,7 @@
             "title" : "Choose an app icon"
           },
           {
-            "body" : "In Spectra’s **Settings** → **Preferences** → **Scan layout**, choose **Compact** for a **Quick Check** card or **Illustrated** for a larger introduction. Illustrated is the default. In Compact, **General signal checks** groups Quick Check, Area Sweep and Monitor above **Focused Bluetooth checks**. Both layouts offer the same checks, measurement choices and access requirements. Your choice stays on this iPhone across launches. **Reset Spectra** restores Illustrated. **Which check should I use?** on the Scan screen opens a short comparison. Travel guidance remains in **Guide**.",
+            "body" : "Open **Settings** → **Preferences** → **Scan layout**. Choose **Compact** for a smaller **Quick Check** card or **Illustrated** for a larger card with artwork. Illustrated is the default. Your choice stays on this iPhone across launches. **Reset Spectra** restores Illustrated.\n\nIn both layouts, **Guided Walkthrough** follows **Quick Check**. The next card groups **Area Sweep**, **Monitor This Area**, **Smart Glasses** and **Watches & Wearables**. The two columns can switch to a single column with larger text or less space.\n\nBoth layouts offer the same checks, measurement choices and access requirements. Tap **Which check should I use?** below the card for a short comparison. Travel guidance remains in **Guide**.",
             "id" : "compact-scan",
             "title" : "Choose your Scan layout"
           },
@@ -146,6 +146,11 @@
             "title" : "Quick Check"
           },
           {
+            "body" : "Compare two to six stops. Start a 30-second Bluetooth Quick Check at each, then review the recap. Your saving preference applies to each check. The plan stays in memory only.",
+            "id" : "walkthrough",
+            "title" : "Guided Walkthrough"
+          },
+          {
             "body" : "Explore at your own pace with radio measurements, the live magnetic meter, or both. With Bluetooth selected, Area Sweep can also recognize glasses and wearables. Finish when ready to review grouped radio signals and any magnetic findings.",
             "id" : "area-sweep",
             "title" : "Area Sweep"
@@ -154,11 +159,6 @@
             "body" : "Watch for radio changes against a baseline while you stay in one spot. Locking the iPhone or switching apps ends the check; there are no background alerts.",
             "id" : "monitor",
             "title" : "Monitor This Area"
-          },
-          {
-            "body" : "Compare two to six stops. Start a 30-second Bluetooth Quick Check at each, then review the recap. Your saving preference applies to each check. The plan stays in memory only.",
-            "id" : "walkthrough",
-            "title" : "Guided Walkthrough"
           },
           {
             "body" : "**Smart Glasses** and **Watches & Wearables** are 30-second Bluetooth checks with results focused on that device type. No pairing required. On iPhone, **Quick Check** and **Area Sweep** can also recognize these broadcasts when Bluetooth is selected. Open **Review Bluetooth matches** in their results to see possible matches without another scan.",
@@ -222,7 +222,7 @@
             "title" : "Review Bluetooth matches"
           },
           {
-            "body" : "Under **Focused Bluetooth checks**, choose **Smart Glasses** or **Watches & Wearables** for a 30-second check that shows possible matches first. Wearables include supported smartwatches, fitness bands and trackers, and smart rings. Spectra uses catalog entries, broadcast clues and names such as Smart Ring or Smart Frames. A name alone cannot confirm a manufacturer or model. Generic services, accessories and company codes alone do not qualify. Spectra cannot tell whether a microphone, camera or conversation-summary feature is active.",
+            "body" : "On **Scan**, choose **Smart Glasses** or **Watches & Wearables** for a 30-second Bluetooth check that shows possible matches first. Wearables include supported smartwatches, fitness bands and trackers, and smart rings. Spectra uses catalog entries, broadcast clues and names such as Smart Ring or Smart Frames. A name alone cannot confirm a manufacturer or model. Generic services, accessories and company codes alone do not qualify. Spectra cannot tell whether a microphone, camera or conversation-summary feature is active.",
             "id" : "specialists",
             "title" : "Check for glasses or wearables"
           },
@@ -1327,8 +1327,8 @@
       }
     }
   ],
-  "build" : "1130",
-  "buildIdentifier" : "1G1130",
+  "build" : "1131",
+  "buildIdentifier" : "1G1131",
   "minimumOS" : "iOS 27 or later",
   "minimumWatchOS" : "watchOS 27 or later",
   "privacyPolicyURL" : "https://arcsignal.app/spectra-privacy.html",

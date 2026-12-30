@@ -48,15 +48,25 @@ test('magnetic comparisons, bookmarks and icon colors follow the current Guide',
   assert.match(await text('spectra-privacy.html'),/Marked moments save elapsed times/);
 });
 
-test('candidate Guide describes the default Illustrated layout and keeps Compact available',async()=>{
+test('Illustrated and Compact share the walkthrough and four checks below Quick Check',async()=>{
   const compact=setup.sections.find(x=>x.id==='compact-scan').body;
   for(const phrase of ['**Settings** → **Preferences** → **Scan layout**','**Compact**','**Illustrated**',
-    'Illustrated is the default','**General signal checks** groups Quick Check, Area Sweep and Monitor',
-    '**Focused Bluetooth checks**','same checks, measurement choices and access requirements',
+    'Illustrated is the default','**Guided Walkthrough** follows **Quick Check**',
+    'same checks, measurement choices and access requirements',
     'across launches','**Reset Spectra** restores Illustrated','**Which check should I use?**']){
     assert.ok(compact.includes(phrase),phrase);
   }
   const support=await text('help/getting-started.html');
+  for (const body of [compact,support.replaceAll('&amp;','&')]) {
+    for (const label of ['Area Sweep','Monitor This Area','Smart Glasses','Watches & Wearables',
+      'two columns','single column','larger text']) assert.ok(body.includes(label),label);
+    assert.doesNotMatch(body,/General signal checks|Focused Bluetooth checks/);
+  }
+  assert.match(support,/<strong>Guided Walkthrough<\/strong> just below <strong>Quick Check<\/strong>/);
+  assert.match(support,/Bluetooth for 30 seconds and shows possible matches first/);
+  for (const page of ['index.html','spectra.html']) {
+    assert.match(await text(page),/alt="[^"]*Quick Check[^"]*Guided Walkthrough[^"]*grid/);
+  }
   assert.match(support,/<strong>Settings → Preferences → Scan layout<\/strong>/);
   assert.match(support,/<strong>Illustrated<\/strong> is the default for fresh installs/);
   assert.match(support,/existing layout choices carry over/);
@@ -111,7 +121,7 @@ test('Quick Check recap and saved pin help describe the candidate features accur
 
 test('the short mode comparison remains complete without empty reference blocks',async()=>{
   const comparison=guide.articles.find(x=>x.content.id==='choosingCheck').content;
-  assert.deepEqual(comparison.sections.map(x=>x.id),['quick-check','area-sweep','monitor','walkthrough','focused-checks']);
+  assert.deepEqual(comparison.sections.map(x=>x.id),['quick-check','walkthrough','area-sweep','monitor','focused-checks']);
   assert.equal(comparison.steps.length,0);assert.equal(comparison.technicalSections.length,0);
   const article=(await text('guide.html')).split('<article id="choosingCheck" class="guide-topic">')[1].split('</article>')[0];
   assert.match(article,/when Bluetooth is selected/);assert.match(article,/no background alerts/);
