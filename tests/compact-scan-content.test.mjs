@@ -111,11 +111,46 @@ test('Quick Check recap and saved pin help describe the candidate features accur
 
 test('the short mode comparison remains complete without empty reference blocks',async()=>{
   const comparison=guide.articles.find(x=>x.content.id==='choosingCheck').content;
-  assert.deepEqual(comparison.sections.map(x=>x.id),['quick-check','area-sweep','monitor','focused-checks']);
+  assert.deepEqual(comparison.sections.map(x=>x.id),['quick-check','area-sweep','monitor','walkthrough','focused-checks']);
   assert.equal(comparison.steps.length,0);assert.equal(comparison.technicalSections.length,0);
   const article=(await text('guide.html')).split('<article id="choosingCheck" class="guide-topic">')[1].split('</article>')[0];
   assert.match(article,/when Bluetooth is selected/);assert.match(article,/no background alerts/);
   assert.doesNotMatch(article,/What to try|Technical detail|<ol>/);
+});
+
+test('walkthrough, PDF handoff and iPhone lock stay scoped to their documented workflows',async()=>{
+  const article=id=>guide.articles.find(x=>x.content.id===id).content;
+  const section=(id,name)=>article(id).sections.find(s=>s.id===name).body;
+  const privacy=await text('spectra-privacy.html');
+  const start=await text('help/getting-started.html');
+  const product=await text('spectra.html');
+  const sessions=await text('help/sessions.html');
+  assert.ok(start.includes('Compare checks and walkthroughs.'));
+  for (const body of [section('choosingCheck','walkthrough'),start,product]) {
+    assert.match(body,/two to six stops/);
+    assert.match(body,/30-second Bluetooth Quick Check/);
+  }
+  for (const body of [privacy,start,product,section('privacy','lock')]) {
+    assert.match(body,/App Lock/);
+    assert.match(body,/Face ID, Touch ID or/);
+    assert.match(body,/background/);
+  }
+  assert.match(privacy,/never receives your passcode or biometric data/);
+  assert.match(privacy,/stop names, plan and recaps in memory/);
+  const exporting=article('exporting');
+  assert.equal(exporting.title,'Analyze findings and share reports');
+  assert.equal(exporting.navigationTitle,'Analysis & export');
+  for (const body of [sessions,product,await text('guide.html')]) {
+    assert.match(body,/guide.html#exporting|href="#exporting"/);
+    assert.ok(body.includes(exporting.title));
+  }
+  for (const body of [section('exporting','selected-pdf'),privacy,product,sessions]) {
+    for (const phrase of ['Create PDF report','up to 24','confidence labels','identifiers','exact times','locations']) {
+      assert.ok(body.includes(phrase),phrase);
+    }
+  }
+  assert.match(sessions,/Preview PDF/);
+  assert.match(privacy,/Share PDF/);
 });
 
 test('icon guidance and reset copy preserve confirmed-selection and default semantics',async()=>{

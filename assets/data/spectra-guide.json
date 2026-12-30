@@ -156,6 +156,11 @@
             "title" : "Monitor This Area"
           },
           {
+            "body" : "Compare two to six stops. Start a 30-second Bluetooth Quick Check at each, then review the recap. Your saving preference applies to each check. The plan stays in memory only.",
+            "id" : "walkthrough",
+            "title" : "Guided Walkthrough"
+          },
+          {
             "body" : "**Smart Glasses** and **Watches & Wearables** are 30-second Bluetooth checks with results focused on that device type. No pairing required. On iPhone, **Quick Check** and **Area Sweep** can also recognize these broadcasts when Bluetooth is selected. Open **Review Bluetooth matches** in their results to see possible matches without another scan.",
             "id" : "focused-checks",
             "title" : "Focused Bluetooth checks"
@@ -165,7 +170,7 @@
 
         ],
         "symbol" : "questionmark.circle",
-        "takeaway" : "Choose a snapshot, self-paced exploration, stationary monitoring, or a focused Bluetooth check.",
+        "takeaway" : "Choose a check based on what you want to learn.",
         "technicalSections" : [
 
         ],
@@ -1016,6 +1021,11 @@
         "navigationTitle" : "Analysis & export",
         "sections" : [
           {
+            "body" : "In a saved session, choose **Create PDF report**. Select up to 24 findings. Preview the report and its measurement coverage before sharing. It uses general categories and confidence labels. Broadcast names, identifiers, exact times, locations, personal notes and AI insights stay out. Once shared, a copy can remain outside Spectra.",
+            "id" : "selected-pdf",
+            "title" : "Share a PDF of selected findings"
+          },
+          {
             "body" : "Completed checks and saved sessions put findings and measurements first. Below them, **Bluetooth proximity** lets you investigate an eligible recorded Bluetooth identity while nearby. **Analyze a finding** offers **Analyze on Device** and **Use Another App**. The latter prepares one finding for review before you choose **Share** or **Copy**. **Export results** saves or shares the scan. These are independent options, not required steps. A device’s details can open proximity or analysis with that finding already selected. In either analysis picker, search by name, type or source. If a saved session has eligible pins, use **Findings with pins** to narrow the list. A group appears if any signal in it is pinned. Pins and personal notes stay out of the prompt.",
             "id" : "result-tools",
             "title" : "Explore first, then choose a tool"
@@ -1108,7 +1118,7 @@
           "Tap **Export JSON** and wait for preparation to finish. In the share sheet, choose **Save to Files** or a recipient you trust."
         ],
         "symbol" : "square.and.arrow.up",
-        "takeaway" : "Explain one finding on device, share or copy it for another AI app, or export JSON. Choose what to share; nothing uploads automatically.",
+        "takeaway" : "Explain one finding on device, share a selected PDF report, copy a finding for another AI app, or export JSON. Choose what to share; nothing uploads automatically.",
         "technicalSections" : [
           {
             "body" : "The export identifies its schema and producing app build. The technical archive uses ISO 8601 UTC timestamps, RSSI in dBm, magnetic field in microteslas (µT), and durations in seconds. Payload bytes use base64. Missing fields mean not recorded or unavailable, not zero. Reduced exports are a separate allowlisted shape, not a full report with blank names.",
@@ -1131,7 +1141,7 @@
             "title" : "What a graph can explain"
           }
         ],
-        "title" : "Analyze findings and export JSON"
+        "title" : "Analyze findings and share reports"
       }
     },
     {
@@ -1156,6 +1166,11 @@
             "body" : "Set up access in Spectra’s **Settings** tab or when you start a check. Spectra checks selected sources again before scanning and explains when a source cannot run. Setup does not create a saved session. The camera and microphone are not accessed.",
             "id" : "permissions",
             "title" : "You choose what gets measured"
+          },
+          {
+            "body" : "Turn on **App Lock** under **Settings** → **Privacy & storage**. Use Face ID, Touch ID or your iPhone passcode to unlock Spectra at launch or when returning from the background. iOS checks your identity. Spectra never receives your passcode or biometric data. The lock applies to Spectra on this iPhone. It does not cover your Watch or files you’ve shared.",
+            "id" : "lock",
+            "title" : "Lock Spectra on iPhone"
           },
           {
             "body" : "Completed iPhone checks are saved locally by default. Turning saving off stops automatic saving of future iPhone checks; it does not delete reports you already saved. **Save Session** on an unsaved completed check keeps that one result without changing your automatic-saving preference. Deliberate **Import Sessions** actions, rechecks, and Watch sweeps save independently of this preference. Saved sessions are not automatically removed to make room. Individual deletion in the main **Sessions** list offers a brief **Undo** using one temporary in-memory copy after removing the saved copy. Leaving **Sessions** or switching away from Spectra ends Undo; bulk erasure and reset also clear it. **Largest Sessions** uses confirmed deletion without Undo. No Recently Deleted folder is kept. The Sessions guide explains the time window and separate copies.",
@@ -1312,8 +1327,8 @@
       }
     }
   ],
-  "build" : "1129",
-  "buildIdentifier" : "1G1129",
+  "build" : "1130",
+  "buildIdentifier" : "1G1130",
   "minimumOS" : "iOS 27 or later",
   "minimumWatchOS" : "watchOS 27 or later",
   "privacyPolicyURL" : "https://arcsignal.app/spectra-privacy.html",
