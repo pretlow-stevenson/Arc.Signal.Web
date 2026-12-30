@@ -69,6 +69,28 @@ test('candidate Guide describes the default Illustrated layout and keeps Compact
   assert.match(publication.nativeSourceCommit,/^[a-f0-9]{40}$/);
 });
 
+test('Library, comparison eligibility and preset privacy are explicit',async()=>{
+  const library=guide.articles.find(x=>x.content.id==='sessions').content;
+  const section=id=>library.sections.find(x=>x.id===id).body;
+  const help=await text('help/sessions.html');
+  for (const body of [help,section('organize'),await text('spectra.html')]) {
+    for (const phrase of ['Library','Space']) assert.ok(body.includes(phrase),phrase);
+  }
+  for (const body of [help,section('compare-sessions')]) {
+    for (const phrase of ['Bluetooth','earlier checks','recognition rules']) assert.ok(body.includes(phrase),phrase);
+  }
+  for (const body of [help,section('review-library')]) {
+    for (const phrase of ['name or category','Revisit','Reviewed','Review status starts fresh']) assert.ok(body.includes(phrase),phrase);
+  }
+  for (const body of [await text('help/getting-started.html'),setup.sections.find(x=>x.id==='presets').body]) {
+    assert.match(body,/Presets/);
+    assert.match(body,/cannot grant permissions or turn on location tagging/);
+  }
+  const policy=await text('spectra-privacy.html');
+  assert.match(policy,/Group membership and review status stay out of exports and AI explanations/);
+  assert.match(policy,/Deleting sessions keeps presets/);
+});
+
 test('Quick Check recap and saved pin help describe the candidate features accurately',async()=>{
   const product=await text('spectra.html');
   const findings=await text('help/findings.html');

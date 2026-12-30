@@ -60,6 +60,11 @@
             "title" : "Start from the Home Screen"
           },
           {
+            "body" : "Choose your measurements for **Quick Check**, **Area Sweep**, or **Monitor This Area**. Open **Presets** to name that combination. Next time, choose it in the same mode and review your selections before tapping **Continue**. A preset saves only measurement choices. It cannot grant permissions or turn on location tagging.",
+            "id" : "presets",
+            "title" : "Reuse measurement choices"
+          },
+          {
             "body" : "In **Settings** → **Preferences** → **Scan animation**, tap a style to preview and select it. Choose **Scan Frame** (the default), **Double Helix**, **Living Contour**, **Pixel Tide**, **Lissajous**, or **Tapered Ends**. Living Contour responds to signal observations and changes from the magnetic reference when available. Use the readings for measurements. The animation alone cannot tell you what is nearby. With **Reduce Motion** on, the design stays still. During **Quick Check** or **Area Sweep**, tap the expand arrows to enlarge the display. Timing and measurement coverage stay the same.",
             "id" : "scan-animation",
             "title" : "Choose a scan animation"
@@ -824,6 +829,21 @@
             "title" : "Confirm a check was saved"
           },
           {
+            "body" : "Open **Sessions** → **Library**. Create a **Space** to group saved checks by a place you name. Each session can belong to one space. Use **Collections** for overlapping groups, like a trip or project. Removing a group keeps its checks. Group names and marked moments stay on this iPhone.",
+            "id" : "organize",
+            "title" : "Spaces and collections"
+          },
+          {
+            "body" : "In **Library**, choose **Compare sessions** or open a space to explore its usual range. Spectra compares Bluetooth signal identities from original, complete checks with compatible coverage, timing, hardware and recognition rules. A range needs at least three comparable earlier checks. Differences describe observations. They do not count physical arrivals or departures.",
+            "id" : "compare-sessions",
+            "title" : "Compare saved checks"
+          },
+          {
+            "body" : "Open **Library** → **Findings**. Search by name or category, or browse pinned findings. You can mark a finding **Revisit** or **Reviewed** independently of its pin. Rechecking a session preserves its group memberships, moments and matching findings’ pins and notes. Review status starts fresh for the new interpretation.",
+            "id" : "review-library",
+            "title" : "Find a signal across saved checks"
+          },
+          {
             "body" : "**Sessions** groups checks by their original capture day, newest first, with the newest capture times first inside each day. The most recent day starts open. You can tap any date heading to show or hide its sessions. A closed day with one session can show its check type when space allows. Totals include rechecks. You can keep several days open, and your choices stay in place while moving between tabs or opening and returning from a session. These choices are not saved across app launches. A new most-recent day starts open; deleting all history or changing time zone can reset the day groups. Each row keeps its check-type or Watch-origin icon even after you rename it.",
             "id" : "browsing",
             "title" : "Find a check by day"
@@ -1292,8 +1312,8 @@
       }
     }
   ],
-  "build" : "1128",
-  "buildIdentifier" : "1G1128",
+  "build" : "1129",
+  "buildIdentifier" : "1G1129",
   "minimumOS" : "iOS 27 or later",
   "minimumWatchOS" : "watchOS 27 or later",
   "privacyPolicyURL" : "https://arcsignal.app/spectra-privacy.html",
