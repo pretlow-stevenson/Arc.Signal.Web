@@ -12,13 +12,40 @@ test('the Scan animation picker follows the native styles and respects Reduce Mo
   const help=await text('help/getting-started.html');
   const product=await text('spectra.html');
   for (const body of [picker,help,product]) {
-    for (const phrase of ['Scan animation','Scan Frame','default','Reduce Motion','signal strength']) {
+    for (const phrase of ['Scan animation','Scan Frame','default','Reduce Motion']) {
       assert.ok(body.includes(phrase),phrase);
     }
   }
-  for (const phrase of ['Double Helix','Contour Field','Pixel Tide','Lissajous','number of findings']) {
+  for (const body of [help,product]) assert.match(body,/cannot measure signal strength/);
+  assert.match(picker,/Use the readings for measurements/);
+  assert.match(picker,/cannot tell you what is nearby/);
+  for (const body of [help, picker]) {
+    assert.match(body,/expand arrows/);
+    assert.doesNotMatch(body,/movement is independent of|Contour Field/);
+  }
+  for (const phrase of ['Double Helix','Living Contour','Pixel Tide','Lissajous','changes from the magnetic reference','Tapered Ends']) {
     assert.ok(picker.includes(phrase) && help.includes(phrase),phrase);
   }
+});
+
+test('magnetic comparisons, bookmarks and icon colors follow the current Guide',async()=>{
+  const magnetic=guide.articles.find(a=>a.content.id==='magnetic').content;
+  const section=id=>magnetic.sections.find(s=>s.id===id).body;
+  const start=await text('help/getting-started.html');
+  for (const color of ['Cobalt','Black','Crimson','Burnt Orange','Teal','Violet']) {
+    assert.ok(start.includes(color));
+    assert.ok(setup.sections.find(x=>x.id==='app-icon').body.split('**Rolled Paint**')[1].includes('**'+color+'**'));
+  }
+  for (const body of [section('studio'),await text('help/magnetic-meter.html')]) {
+    for (const phrase of ['Set A','more than two seconds','gap or reference change']) assert.ok(body.includes(phrase),phrase);
+  }
+  for (const body of [section('moments'),await text('help/sessions.html')]) assert.match(body,/24 moments, one per second/);
+  for (const body of [start,setup.sections.find(s=>s.id==='action-feedback').body]) {
+    assert.match(body,/Action haptics/);
+    assert.match(body,/skips taps that could disturb magnetic readings/);
+  }
+  for (const body of [start,await text('spectra.html')]) assert.match(body,/Jump to Collection/);
+  assert.match(await text('spectra-privacy.html'),/Marked moments save elapsed times/);
 });
 
 test('candidate Guide describes the default Illustrated layout and keeps Compact available',async()=>{
@@ -72,7 +99,7 @@ test('the short mode comparison remains complete without empty reference blocks'
 test('icon guidance and reset copy preserve confirmed-selection and default semantics',async()=>{
   const icons=setup.sections.find(x=>x.id==='app-icon').body;
   for(const phrase of ['**Classic** is the default on iPhone','Apple Watch always uses **Classic**','**Satin Monochrome**',
-    '55 choices','checkmark identifies the icon confirmed by iOS',
+    '61 choices','**Rolled Paint**','**Jump to Collection**','checkmark identifies the icon confirmed by iOS',
     'confirmed icon also appears on Spectra’s privacy cover'])assert.ok(icons.includes(phrase),phrase);
   const policy=await text('spectra-privacy.html');
   assert.match(policy,/restore the default app icon/);

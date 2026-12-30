@@ -60,12 +60,17 @@
             "title" : "Start from the Home Screen"
           },
           {
-            "body" : "In **Settings** → **Preferences** → **Scan animation**, tap a style to preview and select it. Choose **Scan Frame** (the default), **Double Helix**, **Contour Field**, **Pixel Tide**, or **Lissajous**. The animation shows when your iPhone is scanning. Its movement is independent of signal strength and the number of findings. With **Reduce Motion** on, the design stays still.",
+            "body" : "In **Settings** → **Preferences** → **Scan animation**, tap a style to preview and select it. Choose **Scan Frame** (the default), **Double Helix**, **Living Contour**, **Pixel Tide**, **Lissajous**, or **Tapered Ends**. Living Contour responds to signal observations and changes from the magnetic reference when available. Use the readings for measurements. The animation alone cannot tell you what is nearby. With **Reduce Motion** on, the design stays still. During **Quick Check** or **Area Sweep**, tap the expand arrows to enlarge the display. Timing and measurement coverage stay the same.",
             "id" : "scan-animation",
             "title" : "Choose a scan animation"
           },
           {
-            "body" : "In **Settings** → **Preferences** → **App icon**, tap one of the 55 choices. A checkmark identifies the icon confirmed by iOS. A spinner shows a change in progress. The confirmed icon also appears on Spectra’s privacy cover. Your selection changes the app icon, not the colors inside Spectra. Your iPhone’s icon appearance settings may adjust the colors.\n\n**Classic** is the default on iPhone. Apple Watch always uses **Classic**. **Reset Spectra** erases local data and returns to **Welcome** first, then asks iOS to restore **Classic**. If iOS takes longer than expected, Spectra reports the unconfirmed change. Check the selected icon again after setup.\n\n**Signature** — **Satin Monochrome**, **Classic**, **Midnight Signal**, **Dimensional Cobalt**, **Spectra Blue**, **Light**, **Blue on White**, **Ferrofluid**, **Field Notes**, **Ink on Black**.\n\n**Patterns** — **Canopy**, **Ocean**, **Terrazzo**, **Contour**, **Night Sky**.\n\n**Mesh** — **Cobalt Mesh**, **Graphite Mesh**.\n\n**Seasonal** — **Pumpkin Patch**, **Candy Cane**, **Christmas Tree**, **Snowfall**, **Gingerbread**, **Winter Knit**, **Celebration Gold**, **Harvest Leaves**, **Holiday Lights**, **Velvet Ribbon**, **Cherry Blossom**, **Spring Rain**, **New Growth**, **Poolside**, **Solstice**, **Palm Shade**.\n\n**Instruments** — **Phosphor**, **Spectrum**, **Frequency**, **Infrared**, **Blueprint**, **Aerospace**.\n\n**Materials** — **Titanium**, **Obsidian**, **Kintsugi**, **Porcelain**, **Carbon**, **Rose Gold**.\n\n**Art** — **Vermilion**, **Ukiyo-e**, **Aurora**, **Desert**, **Bauhaus**, **Retrograde**.\n\n**Special Editions** — **Arc Signal**, **Tokyo**, **First Light**, **Founder’s Edition**.",
+            "body" : "Turn on **Action haptics** in **Settings** for light feedback when you mark a moment, pin a finding, save or finish a comparison with your accessory. Spectra skips taps that could disturb magnetic readings. The completion haptic is a separate option.",
+            "id" : "action-feedback",
+            "title" : "Feel a tap for actions"
+          },
+          {
+            "body" : "In **Settings** → **Preferences** → **App icon**, tap one of the 61 choices. Use **Jump to Collection** to find a set or go back to your current icon. A checkmark identifies the icon confirmed by iOS. A spinner shows a change in progress. The confirmed icon also appears on Spectra’s privacy cover. Your selection changes the app icon, not the colors inside Spectra. Your iPhone’s icon appearance settings may adjust the colors.\n\n**Classic** is the default on iPhone. Apple Watch always uses **Classic**. **Reset Spectra** erases local data and returns to **Welcome** first, then asks iOS to restore **Classic**. If iOS takes longer than expected, Spectra reports the unconfirmed change. Check the selected icon again after setup.\n\n**Signature** — **Satin Monochrome**, **Classic**, **Midnight Signal**, **Dimensional Cobalt**, **Spectra Blue**, **Light**, **Blue on White**, **Ferrofluid**, **Field Notes**, **Ink on Black**.\n\n**Patterns** — **Canopy**, **Ocean**, **Terrazzo**, **Contour**, **Night Sky**.\n\n**Mesh** — **Cobalt Mesh**, **Graphite Mesh**.\n\n**Seasonal** — **Pumpkin Patch**, **Candy Cane**, **Christmas Tree**, **Snowfall**, **Gingerbread**, **Winter Knit**, **Celebration Gold**, **Harvest Leaves**, **Holiday Lights**, **Velvet Ribbon**, **Cherry Blossom**, **Spring Rain**, **New Growth**, **Poolside**, **Solstice**, **Palm Shade**.\n\n**Instruments** — **Phosphor**, **Spectrum**, **Frequency**, **Infrared**, **Blueprint**, **Aerospace**.\n\n**Materials** — **Titanium**, **Obsidian**, **Kintsugi**, **Porcelain**, **Carbon**, **Rose Gold**.\n\n**Art** — **Vermilion**, **Ukiyo-e**, **Aurora**, **Desert**, **Bauhaus**, **Retrograde**.\n\n**Special Editions** — **Arc Signal**, **Tokyo**, **First Light**, **Founder’s Edition**.\n\n**Rolled Paint** — **Cobalt**, **Black**, **Crimson**, **Burnt Orange**, **Teal**, **Violet**.",
             "id" : "app-icon",
             "title" : "Choose an app icon"
           },
@@ -575,7 +580,17 @@
             "title" : "A fluctuation is not always an event"
           },
           {
-            "body" : "During a sweep, choose **Inspect retained readings** to explore a snapshot with the slider or VoiceOver while measurement continues. Gaps and missing reference values stay unknown. The saved graph keeps a limited sample of display readings, separately from detector events. Expand **Magnetic graph** in completed or saved results, switch **Actual field** or **Δ Reference**, and move the slider to inspect a reading. Reference changes and missing readings break the line. Older checks without graph data cannot recreate it.",
+            "body" : "Freeze the display or open a saved trace. Pick a measurement and place the cursor on a steady section. Choose **Set A** and move the cursor more than two seconds away. The difference compares the middle readings in those two short windows. Stay on the same side of any gap or reference change.",
+            "id" : "studio",
+            "title" : "Compare two sections"
+          },
+          {
+            "body" : "In **Area Sweep** or **Monitor This Area**, tap **Mark a moment** to bookmark the elapsed time. You can mark up to 24 moments, one per second. On a magnetic graph, marks appear within the retained time range. Save the check to keep and label your marks on this iPhone. They stay out of shared scan files.",
+            "id" : "moments",
+            "title" : "Mark a moment"
+          },
+          {
+            "body" : "During a sweep, open **Magnetic Field Studio** and choose **Freeze Display** to explore a snapshot with the slider or VoiceOver while measurement continues. Choose **Follow Live** to return. Gaps and missing reference values stay unknown. The saved graph keeps a limited sample of display readings, separately from detector events. Expand **Magnetic graph** in completed or saved results, switch **Actual field** or **Δ Reference**, and move the slider to inspect a reading. Reference changes and missing readings break the line. Older checks without graph data cannot recreate it.",
             "id" : "replay",
             "title" : "Inspect live and saved readings"
           }
@@ -1277,8 +1292,8 @@
       }
     }
   ],
-  "build" : "1127",
-  "buildIdentifier" : "1G1127",
+  "build" : "1128",
+  "buildIdentifier" : "1G1128",
   "minimumOS" : "iOS 27 or later",
   "minimumWatchOS" : "watchOS 27 or later",
   "privacyPolicyURL" : "https://arcsignal.app/spectra-privacy.html",

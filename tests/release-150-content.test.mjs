@@ -22,7 +22,7 @@ test('first check keeps location off and allows a deliberate access review', () 
     assert.match(copy, /location (?:stays )?off/i);
     assert.doesNotMatch(copy, /choose Get Started/);
   }
-  contains(start, ['55 designs', '16 seasonal icons', 'privacy cover', 'Larger Text']);
+  contains(start, ['61 designs', 'Rolled Paint', '16 seasonal icons', 'privacy cover', 'Larger Text']);
 });
 
 test('repeat collects a fresh reading and withholds incompatible comparisons', () => {
@@ -45,7 +45,7 @@ test('reviewing recorded matches and starting a focused check are distinct', () 
 
 test('magnetic history distinguishes gaps from quiet readings', () => {
   for (const copy of [topic('magnetic','replay'), plain('help/magnetic-meter.html')]) {
-    contains(copy, ['Inspect retained readings', 'slider or VoiceOver', 'Magnetic graph', 'Gaps', 'unknown']);
+    contains(copy, ['Magnetic Field Studio', 'Freeze Display', 'Follow Live', 'slider or VoiceOver', 'Magnetic graph', 'Gaps', 'unknown']);
   }
 });
 
