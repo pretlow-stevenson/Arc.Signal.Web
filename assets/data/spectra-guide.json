@@ -35,6 +35,11 @@
             "title" : "Read Coverage"
           },
           {
+            "body" : "When a source was unavailable or measured only part of a check, you may be able to retry it from the results. A follow-up is a separate measurement. It leaves the original coverage and findings intact.",
+            "id" : "finish-coverage",
+            "title" : "Follow up on a gap"
+          },
+          {
             "body" : "When choosing measurements for an iPhone check, you can turn on **Tag location**. It starts off and only requests location access if you turn it on. Starting with Bluetooth from Welcome or repeating a Quick Check keeps it off. Approximate access is supported; scanning still works if permission is denied or a usable fix is unavailable. Spectra requests a single position near collection start and stops requesting it after a short window. **Scan start location** shows coordinates and estimated accuracy, not an address, route, room, or detected-device position. You can separately enable automatic map previews of saved areas through Apple Maps; this does not request your current location. Watch captures do not receive the phone’s location when imported. Location is not required for Bluetooth, local-network, or magnetic measurements.",
             "id" : "tag-location",
             "title" : "Remember where a check began"
@@ -177,7 +182,7 @@
             "title" : "Built to keep getting better"
           },
           {
-            "body" : "A supported name can be more useful when other advertised clues agree. Spectra can combine a transmitted Bluetooth name with company data or offered services from the same broadcast, or read model fields in a supported local-network service. These offline checks can suggest a **Possible** family or model while keeping the evidence and uncertainty visible.",
+            "body" : "A supported name can be more useful when other advertised clues agree. Spectra can combine a transmitted Bluetooth name with company data or offered services from the same broadcast, or read model fields in a supported local-network service. These offline checks can suggest a **Possible** family or model while keeping the evidence and uncertainty visible. Open the clue breakdown when available to see which recorded details support a suggestion.",
             "id" : "combined-clues",
             "title" : "Put clues together"
           },
@@ -476,6 +481,16 @@
             "body" : "**Bluetooth Proximity** starts a fresh, unsaved listen; it never reuses an old reading as a live measurement. New Bluetooth captures saved on this iPhone can retain a private reference so their framework identities can be recognized after reopening, including from a recheck. A changed identity or silent device may still be unavailable. Older sessions, imported files, and Watch captures may offer possible matches based on a broadcast name, a separately labeled **System name**, or supported payload evidence. Confirm a suggestion before following it; similar names or bytes do not prove it is the same physical device.",
             "id" : "saved-proximity",
             "title" : "Follow a signal from a saved check"
+          },
+          {
+            "body" : "Open the interactive example in the iPhone Bluetooth guide. Try a pocket, a turn or a pause to see how reception can change even when a watch stays put. The example uses simulated readings.",
+            "id" : "experiment",
+            "title" : "Try a signal experiment"
+          },
+          {
+            "body" : "In **Check Bluetooth Proximity**, choose **Is This My Device?** when available. Keep your iPhone still. Follow the prompts to measure your accessory at its starting spot, farther away and back. An unclear pattern or too few readings is inconclusive. Even a consistent pattern cannot verify ownership.",
+            "id" : "compare-accessory",
+            "title" : "Compare an accessory you own"
           },
           {
             "body" : "Use **Quick Check** or **Area Sweep** with Bluetooth selected, or **Monitor** while stationary. Recognizable names for AirTag, Tile, Chipolo, Pebblebee, Galaxy SmartTag, and eufy SmartTrack can appear as Possible item-tracker matches. **Finding-network accessory** and **Finding-network broadcast** describe recognized formats, not a specific tracker; phones, computers and headphones may also participate. Open a finding for its evidence or select it for **Bluetooth Proximity**. These results describe nearby signal presence, not ownership or movement with you. Trackers may change identifiers or omit recognizable names, so Spectra cannot identify every tracker or rule one out when no match appears.",
@@ -854,7 +869,7 @@
             "title" : "Your original stays unchanged"
           },
           {
-            "body" : "In a saved recheck with recorded changes, open **What changed?** to compare its previous and updated interpretations. The comparison uses that recheck’s immediate source session, which may itself be a recheck. Each entry keeps its recorded labels and available confidence; **Recorded interpretation details** expands supporting context. Use the change number and session alias to distinguish repeated model labels. **View updated finding** opens that exact saved finding when it is available within the check’s scope. No new scan runs. At most 64 change details are retained; when there are more, the view states how many are shown and how many are unavailable. Skipped records were not reassessed, not confirmed unchanged. If the source was deleted or cannot be loaded, recorded labels remain available, but missing previous confidence and supporting details are not guessed. A new identification is not a newly arrived device, and a match no longer supported does not prove a device left.",
+            "body" : "In a saved recheck with recorded changes, open **What changed?** to compare its previous and updated interpretations. The comparison uses that recheck’s immediate source session, which may itself be a recheck. Each entry keeps its recorded labels and available confidence; **Recorded interpretation details** expands supporting context. Use the change number and session alias to distinguish repeated model labels. **View updated finding** opens that exact saved finding when it is available within the check’s scope. No new scan runs. At most 64 change details are retained; when there are more, the view states how many are shown and how many are unavailable. Skipped records were not reassessed, not confirmed unchanged. If the source was deleted or cannot be loaded, recorded labels remain available, but missing previous confidence and supporting details are not guessed. A new identification is not a newly arrived device, and a match no longer supported does not prove a device left. When there are several kinds of changes, filter the saved details to review one kind at a time. These changes describe a new interpretation of earlier evidence.",
             "id" : "recheck-changes",
             "title" : "Review what changed"
           },
@@ -1262,8 +1277,8 @@
       }
     }
   ],
-  "build" : "1126",
-  "buildIdentifier" : "1G1126",
+  "build" : "1127",
+  "buildIdentifier" : "1G1127",
   "minimumOS" : "iOS 27 or later",
   "minimumWatchOS" : "watchOS 27 or later",
   "privacyPolicyURL" : "https://arcsignal.app/spectra-privacy.html",

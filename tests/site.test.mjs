@@ -273,9 +273,9 @@ test('app screenshots have matching dimensions and explicit simulated-data discl
   }
   assertCaptureReview(review, provenance, guide);
   assert.equal(provenance.minimumOSVersion, '27.0');
-  assert.equal(provenance.bundleBuild, '1126');
-  assert.equal(provenance.buildIdentifier, '1G1126');
-  assert.equal(provenance.appSourceCommit, '38af47597f9f439440c174a961b584f1d5f06a01');
+  assert.equal(provenance.bundleBuild, '1127');
+  assert.equal(provenance.buildIdentifier, '1G1127');
+  assert.equal(provenance.appSourceCommit, '27ed523bec8f65977a7c0e44b5ffaffd8ab9bc73');
   assert.equal(review.reviewedGuideSourceCommit, publication.nativeSourceCommit);
   assert.equal(review.iPhoneCaptureSources['02-smart-glasses'].originalCapture, 'glasses-results.png');
   for (const shot of provenance.items) {
@@ -351,10 +351,10 @@ test('Watch screenshots preserve current native dimensions and identify experime
   assert.match(provenance.transformation, /every RGBA pixel preserved/);
   assert.deepEqual(provenance.items.map(item => item.id), ['watch-start', 'watch-complete']);
   const [start, complete] = provenance.items;
-  assert.equal(provenance.buildIdentifier, '1G1126');
+  assert.equal(provenance.buildIdentifier, '1G1127');
   assert.ok(!section.includes(provenance.buildIdentifier));
-  assert.equal(provenance.bundleBuild, '1126');
-  assert.equal(provenance.appSourceCommit, '38af47597f9f439440c174a961b584f1d5f06a01');
+  assert.equal(provenance.bundleBuild, '1127');
+  assert.equal(provenance.appSourceCommit, '27ed523bec8f65977a7c0e44b5ffaffd8ab9bc73');
   assert.equal(reviewedGallery(provenance, guide, publication, review), true);
   assert.equal(review.reviewedGuideSourceCommit, publication.nativeSourceCommit);
   assert.equal(review.watchCaptureEquivalence.runtimeInputManifestSHA256, review.sources.watchOS.runtimeInputManifestSHA256);
@@ -422,8 +422,8 @@ test('the native Guide and both retained galleries match the exact files reviewe
     const bytes = await readFile(join(root, 'assets/data', file));
     assert.equal(createHash('sha256').update(bytes).digest('hex'), review.reviewedSHA256[file], file);
   }
-  assert.equal(review.reviewedGuideBuildIdentifier, '1G1126');
-  assert.equal(review.reviewedSHA256['spectra-guide.json'], 'df7699086eed53caf6f47db443f31500601a4de480351b707944c7ab3a0b7080');
+  assert.equal(review.reviewedGuideBuildIdentifier, '1G1127');
+  assert.equal(review.reviewedSHA256['spectra-guide.json'], '53ab08f818b50f56dc6b992f0ef1cf2002bc7954a58b4b40d75a74e438a0ca8f');
 });
 
 test('Watch reuse rejects stale reviews, relabeled producers and altered capture details', async () => {
