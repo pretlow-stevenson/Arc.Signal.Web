@@ -16,27 +16,27 @@ this is not access control. Keep it crawlable so search engines can read that di
 
 ## Development
 
-### Spectra 1.6.0 · Build 1131 · Private website preview
+### Spectra 1.6.0 · Build 1132 · Private website preview
 
 The [publication record](content/guide-publication.json) identifies the public
 App Store version as 1.5.0 (1F1125). The deployed website may still be older.
 Keep this preview off the publishing branch until the owner authorizes
 publication and the matching release is verified in the App Store.
 
-The 14 native Guide topics and website help now cover the five scan animations,
+The 14 native Guide topics and website help now cover the six scan animations,
 Reduce Motion, the With notes filter, finding selection for analysis, and which
 network services appear in a shared prompt. Personal finding notes stay out of
 text search. A pin can narrow a list without including the pin in a prompt.
 
 The [screenshot review](docs/screenshot-content-review.json) binds the Guide to
-the phone and Watch capture manifests. The default iPhone capture identity is version 1.6.0 / 1G1131 / 1131,
-captured from reviewed source `42e6ed59c079365629b1e9dc957d5326318a22d8`.
+the phone and Watch capture manifests. The default iPhone capture identity is version 1.6.0 / 1G1132 / 1132,
+captured from reviewed source `3302c0db6f14ca7377bdfe927768d177d9ade372`.
 The four 1320 × 2868 dark screens show Illustrated Scan, Smart Glasses, magnetic
 Area Sweep and Monitor. The last three use disclosed examples. Magnetic meter
 help uses the same example as the product page.
 
 Both 416 × 496 Watch screens come from the 46 mm Series 10 simulator running
-1G1131. Start Sweep is the normal launch screen. The completion example shows
+1G1132. Start Sweep is the normal launch screen. The completion example shows
 **Processed on iPhone**. Check **Added to Sessions** on the phone to confirm
 that the result is available. All six WebP files preserve native screenshot
 pixels. Examples do not establish radio coverage or paired-device delivery.
@@ -70,7 +70,7 @@ pixel of `App/Spectra/Assets.xcassets/AppIconClassic.appiconset/AppIcon-1024.png
 Use `cwebp -lossless -exact -q 100 -m 6 -metadata icc` for this asset.
 
 For the approved release only, verify the exact public app and build first.
-If this exact build ships, set `status` to `released`, `publicVersion` to `1.6.0`, `publicBuild` to `1131`,
+If this exact build ships, set `status` to `released`, `publicVersion` to `1.6.0`, `publicBuild` to `1132`,
 and both `holds.manualRelease` and `holds.websitePublication` to `false` in
 `content/guide-publication.json`. Run `npm run guide && npm run support && npm run build`.
 Inspect the labels on the home, product, privacy, Guide and support pages.

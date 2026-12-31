@@ -56,8 +56,8 @@ test('Guide distinguishes the preview and public versions and names the current 
   const preview = publication.status === 'release-candidate';
   assert.deepEqual(publication.holds, { manualRelease: preview, websitePublication: preview });
   assert.equal(publication.documentationVersion, '1.6.0');
-  assert.equal(publication.documentationBuild, '1131');
-  assert.equal(publication.nativeSourceCommit, '42e6ed59c079365629b1e9dc957d5326318a22d8');
+  assert.equal(publication.documentationBuild, '1132');
+  assert.equal(publication.nativeSourceCommit, '3302c0db6f14ca7377bdfe927768d177d9ade372');
   if (preview) {
     assert.equal(publication.publicVersion, '1.5.0');
     assert.equal(publication.publicBuild, '1125');

@@ -4,23 +4,23 @@
   "sources": {
     "iOS": {
       "appVersion": "1.6.0",
-      "bundleBuild": "1131",
-      "buildIdentifier": "1G1131",
-      "appSourceCommit": "42e6ed59c079365629b1e9dc957d5326318a22d8",
-      "bundleInfoPlistSHA256": "7832024de358cf66e8d278fbdcc998bd86176c1c3ba9cc3587d74270f3a4f31e",
-      "bundleExecutableSHA256": "9b626de4e17038988693c7229a1f28b0c3474f951cb6602aa416194ce4c833f1",
-      "bundleDebugRuntimeSHA256": "3c83a59c3aee04540a1a5e6cbfa58f5b13f3c87a9a3782cdfed5f133f5e3d1b8",
-      "runtimeInputManifestSHA256": "07d3d2119d4c79d81d04acfaeb1ed8d6735d3f8fce5752ecfa60f5fe25e8c724"
+      "bundleBuild": "1132",
+      "buildIdentifier": "1G1132",
+      "appSourceCommit": "3302c0db6f14ca7377bdfe927768d177d9ade372",
+      "bundleInfoPlistSHA256": "734f809d0defa64de1223fc282ea0f7ca437cb2e32ae0d37369726da16d91c3b",
+      "bundleExecutableSHA256": "1f7c6a8e378080e73b354d3cbeda2f634a21ddfcf8d01f37849dafcab431028c",
+      "bundleDebugRuntimeSHA256": "bf526e7e219cb1ed67805e7b3de88e5fd9ccf0ad16b3304e1fe43c183b915524",
+      "runtimeInputManifestSHA256": "4013ef8a7c481a3f8fc47dc7bf358597460ae9a5512c3ad23ac6e5d0f4fecbde"
     },
     "watchOS": {
       "appVersion": "1.6.0",
-      "bundleBuild": "1131",
-      "buildIdentifier": "1G1131",
-      "appSourceCommit": "42e6ed59c079365629b1e9dc957d5326318a22d8",
-      "bundleInfoPlistSHA256": "1bf483d1d4cb6dedb983edd316b19d6543f39d65d77ac7e9c579e989a71ec52a",
+      "bundleBuild": "1132",
+      "buildIdentifier": "1G1132",
+      "appSourceCommit": "3302c0db6f14ca7377bdfe927768d177d9ade372",
+      "bundleInfoPlistSHA256": "697d8ec2241b195b75ac601097dae9d003463a91926a4b70cadcd512fa375b58",
       "bundleExecutableSHA256": "d1eefd43999757584fed36ac226a257b12fa90a2006608bafd981e61d031b589",
-      "bundleDebugRuntimeSHA256": "56e03722c882bb4a54110ee32aa38e296a841a1995f5e352af0c0a90898eed45",
-      "runtimeInputManifestSHA256": "07d3d2119d4c79d81d04acfaeb1ed8d6735d3f8fce5752ecfa60f5fe25e8c724",
+      "bundleDebugRuntimeSHA256": "a133527d435052512eb0366db2e75fc11458eb5a56e49a6ad79a86244a80d339",
+      "runtimeInputManifestSHA256": "4013ef8a7c481a3f8fc47dc7bf358597460ae9a5512c3ad23ac6e5d0f4fecbde",
       "bundleAssetsSHA256": "5c24c78099aa7bd63a013128486d21e6cbe561068cad898be083770b0c817fb9"
     }
   },
@@ -28,39 +28,39 @@
     "watchOS": {
       "watch-start": {
         "appVersion": "1.6.0",
-        "bundleBuild": "1131",
-        "buildIdentifier": "1G1131",
-        "appSourceCommit": "42e6ed59c079365629b1e9dc957d5326318a22d8",
+        "bundleBuild": "1132",
+        "buildIdentifier": "1G1132",
+        "appSourceCommit": "3302c0db6f14ca7377bdfe927768d177d9ade372",
         "minimumOSVersion": "27.0",
         "bundleIdentifier": "dev.arcsignal.Spectra.watchkitapp",
-        "bundleInfoPlistSHA256": "1bf483d1d4cb6dedb983edd316b19d6543f39d65d77ac7e9c579e989a71ec52a",
+        "bundleInfoPlistSHA256": "697d8ec2241b195b75ac601097dae9d003463a91926a4b70cadcd512fa375b58",
         "bundleExecutableSHA256": "d1eefd43999757584fed36ac226a257b12fa90a2006608bafd981e61d031b589",
-        "bundleDebugRuntimeSHA256": "56e03722c882bb4a54110ee32aa38e296a841a1995f5e352af0c0a90898eed45",
-        "runtimeInputManifestSHA256": "07d3d2119d4c79d81d04acfaeb1ed8d6735d3f8fce5752ecfa60f5fe25e8c724",
+        "bundleDebugRuntimeSHA256": "a133527d435052512eb0366db2e75fc11458eb5a56e49a6ad79a86244a80d339",
+        "runtimeInputManifestSHA256": "4013ef8a7c481a3f8fc47dc7bf358597460ae9a5512c3ad23ac6e5d0f4fecbde",
         "bundleAssetsSHA256": "5c24c78099aa7bd63a013128486d21e6cbe561068cad898be083770b0c817fb9",
         "captureDevice": "Apple Watch Series 10 (46mm)",
         "captureRuntime": "watchOS 27.2 Simulator · Xcode 27.3",
         "captureMethod": "xcrun simctl io screenshot",
-        "captureTimestamp": 1798659690.4079049,
+        "captureTimestamp": 1798757849.9107559,
         "launchArguments": [],
         "fixtureDisclosure": "Native Start Sweep screen. No measurement or example data."
       },
       "watch-complete": {
         "appVersion": "1.6.0",
-        "bundleBuild": "1131",
-        "buildIdentifier": "1G1131",
-        "appSourceCommit": "42e6ed59c079365629b1e9dc957d5326318a22d8",
+        "bundleBuild": "1132",
+        "buildIdentifier": "1G1132",
+        "appSourceCommit": "3302c0db6f14ca7377bdfe927768d177d9ade372",
         "minimumOSVersion": "27.0",
         "bundleIdentifier": "dev.arcsignal.Spectra.watchkitapp",
-        "bundleInfoPlistSHA256": "1bf483d1d4cb6dedb983edd316b19d6543f39d65d77ac7e9c579e989a71ec52a",
+        "bundleInfoPlistSHA256": "697d8ec2241b195b75ac601097dae9d003463a91926a4b70cadcd512fa375b58",
         "bundleExecutableSHA256": "d1eefd43999757584fed36ac226a257b12fa90a2006608bafd981e61d031b589",
-        "bundleDebugRuntimeSHA256": "56e03722c882bb4a54110ee32aa38e296a841a1995f5e352af0c0a90898eed45",
-        "runtimeInputManifestSHA256": "07d3d2119d4c79d81d04acfaeb1ed8d6735d3f8fce5752ecfa60f5fe25e8c724",
+        "bundleDebugRuntimeSHA256": "a133527d435052512eb0366db2e75fc11458eb5a56e49a6ad79a86244a80d339",
+        "runtimeInputManifestSHA256": "4013ef8a7c481a3f8fc47dc7bf358597460ae9a5512c3ad23ac6e5d0f4fecbde",
         "bundleAssetsSHA256": "5c24c78099aa7bd63a013128486d21e6cbe561068cad898be083770b0c817fb9",
         "captureDevice": "Apple Watch Series 10 (46mm)",
         "captureRuntime": "watchOS 27.2 Simulator · Xcode 27.3",
         "captureMethod": "xcrun simctl io screenshot",
-        "captureTimestamp": 1798659695.9257123,
+        "captureTimestamp": 1798757855.4317944,
         "launchArguments": [
           "--watch-capture-preview",
           "--watch-example-complete",
@@ -70,32 +70,32 @@
       }
     }
   },
-  "reviewedGuideBuild": "1131",
-  "reviewedGuideBuildIdentifier": "1G1131",
-  "reviewedGuideSourceCommit": "42e6ed59c079365629b1e9dc957d5326318a22d8",
-  "reviewedOn": "2026-12-30",
+  "reviewedGuideBuild": "1132",
+  "reviewedGuideBuildIdentifier": "1G1132",
+  "reviewedGuideSourceCommit": "3302c0db6f14ca7377bdfe927768d177d9ade372",
+  "reviewedOn": "2026-12-31",
   "reviewedSHA256": {
-    "spectra-guide.json": "aa6bd61a370a7e1d0227ad904c1e3d85ff3e30aaf3e52bc47f7c9e50458b9e0b",
-    "spectra-screenshots.json": "a9559aeec29f336f60137c73d165917502ef61ca53d4fe1b857242748d435309",
-    "spectra-watch-screenshots.json": "0fc581bd164af5e023ceae81d90148fa700209260f4ebb039a1ee4dd0d4c8fb3"
+    "spectra-guide.json": "c60dc83449270fdfecad03f0e8972cdcac5e8218269577c79897330e69a436ec",
+    "spectra-screenshots.json": "f4c3164d5010fb275b6ff1acedec670ca02dcd0dba60a92d3563415571a48569",
+    "spectra-watch-screenshots.json": "c7c9aa4de4af897eb9f210cb0cb038613d756b39be9d2c0af9fb4a725cd32c7d"
   },
   "reason": "All six screens come from the current candidate. Illustrated Scan and Start Sweep show no measurements. Smart Glasses, magnetic Area Sweep, Monitor and the Watch completion use disclosed examples. Magnetic meter help reuses the gallery capture. The Watch example shows Processed on iPhone. Confirm Added to Sessions on iPhone separately.",
   "watchCaptureEquivalence": {
-    "candidateSourceCommit": "42e6ed59c079365629b1e9dc957d5326318a22d8",
+    "candidateSourceCommit": "3302c0db6f14ca7377bdfe927768d177d9ade372",
     "runtimeInputCount": 753,
     "unchangedRuntimeInputCount": 753,
-    "runtimeInputManifestSHA256": "07d3d2119d4c79d81d04acfaeb1ed8d6735d3f8fce5752ecfa60f5fe25e8c724",
+    "runtimeInputManifestSHA256": "4013ef8a7c481a3f8fc47dc7bf358597460ae9a5512c3ad23ac6e5d0f4fecbde",
     "validationInputCount": 966,
-    "validationInputSHA256": "72b5c9b426c9e85d4fdfc3447da7e11178e2489143ca7c9e8affeb19e9df40cb",
+    "validationInputSHA256": "1e7742b83495ba89f5a10213c7b6fee95aa9533874e67aeac6127869aa313fcb",
     "scope": "The successful Debug QA run used the same validation inputs as the frozen release commit. All application inputs matched the release manifest. Both Watch screens came from the same native simulator bundle, separate from the distribution binary."
   },
   "sourceEquivalence": {
-    "candidateSourceCommit": "42e6ed59c079365629b1e9dc957d5326318a22d8",
+    "candidateSourceCommit": "3302c0db6f14ca7377bdfe927768d177d9ade372",
     "runtimeInputCount": 753,
     "unchangedRuntimeInputCount": 753,
-    "runtimeInputManifestSHA256": "07d3d2119d4c79d81d04acfaeb1ed8d6735d3f8fce5752ecfa60f5fe25e8c724",
+    "runtimeInputManifestSHA256": "4013ef8a7c481a3f8fc47dc7bf358597460ae9a5512c3ad23ac6e5d0f4fecbde",
     "validationInputCount": 966,
-    "validationInputSHA256": "72b5c9b426c9e85d4fdfc3447da7e11178e2489143ca7c9e8affeb19e9df40cb",
+    "validationInputSHA256": "1e7742b83495ba89f5a10213c7b6fee95aa9533874e67aeac6127869aa313fcb",
     "captureHarnessDifferences": {
       "Tests/SpectraUITests/AppStoreCaptureTests.swift": {
         "committedSHA256": "edcc8f6e69c915c3f94c72609d32f91e7cc362cd2d6bec20d7df57aab79a6605",
@@ -108,9 +108,9 @@
     "01-quick-check": {
       "captureRun": "large",
       "originalCapture": "home-standard.png",
-      "sourceSHA256": "40f0abb88cd175a36906e6c7a75ebf95bc15f2fc0ea45f6aef2dac3b97042b69",
-      "outputSHA256": "827ed7c7a2e053be733d70ed3809ae6622c9bf479d88d84d620a0b4f6255d649",
-      "pixelSHA256": "9f2d3c1098608091840efe47df36862ec85a0a4bf2bfce00be5fb7f5df1a35fb"
+      "sourceSHA256": "3d436a4981efdb498324bf3e19158a8e3f05d06c5e6d81d67d537ba6d3776ca1",
+      "outputSHA256": "2d445e47e268fb074a38f059f58238284872fa2af9f1cb9ae2a288bda4515b6b",
+      "pixelSHA256": "99f8e74dfef6bd4eac60d20f0b2689cf2daba0ee986a3e3f631ed46a3057efe1"
     },
     "02-smart-glasses": {
       "captureRun": "large",
@@ -122,30 +122,30 @@
     "03-magnetic-sweep": {
       "captureRun": "large",
       "originalCapture": "03-magnetic-sweep.png",
-      "sourceSHA256": "8d4c647de5c4afa3ecc1a85151525c85d247759dc162361601fea2dfa280451b",
-      "outputSHA256": "a99f5cbbccc16e01b08eda0311eef24875b4082ec810ed0a48f606eb5e2c3dc3",
-      "pixelSHA256": "7d96fdc52f0f0e846f260962ceebae2f6a5f1489eafc1591cd56f312364cdb2b"
+      "sourceSHA256": "d5a5682665740e1d1caa0e3a1116ac4697272f084a2199aab25008149bc8cf23",
+      "outputSHA256": "639762008f513ae9b3747cf8a8d29906919ef68b064dd4fa5755695c4d40c2f8",
+      "pixelSHA256": "5b5b7e219d0729ee2ed290d4e48b4d6c60e9f73dc5ed441b93050c8403955ab5"
     },
     "05-monitor": {
       "captureRun": "large",
       "originalCapture": "05-monitor.png",
-      "sourceSHA256": "e1f6bd97810b21fc65248f2d647004d00e90050904446f3c77ea12b90f4a5206",
-      "outputSHA256": "6e038ff1514b982e4c700445ca4c99de77506d74e40c0a1c694b951a1d2c7e26",
-      "pixelSHA256": "73e2b11ed42511d7762e0f89e94293793bf488ff2d5d8b5c9f4c3c0843c9b313"
+      "sourceSHA256": "6f7ceba1730c5a8ac32c25f5f51142cb3898459892ca0884822a4100365ebffb",
+      "outputSHA256": "c20280e79ecdcaa1ad5db16e2ef3fe86c7cd6ee2ee5a10658760d1def909c5eb",
+      "pixelSHA256": "c2955ee119b3fbda988216d31a3994629563e7e77282634ac31f7ff58a8b0ca2"
     }
   },
   "watchCaptureSources": {
     "watch-start": {
       "originalCapture": "home.png",
-      "sourceSHA256": "d92d01ab20c1a0cbf9472be7926067d73fe49b816581c531bc14a4a88e72c747",
-      "outputSHA256": "4c3eddc2ebe1de7a9286f1b31ddd5dd67a6409e4fc39e1cd5fb5f8a84d07746b",
-      "pixelSHA256": "318656390e120c52bc1e5e85eca38f982745e7bdd5640eea9b3cae5939546067"
+      "sourceSHA256": "62199bf1b5020e3b54f2360b41513f898e7494c8caca04076373ed9d8e66d9b7",
+      "outputSHA256": "5642a3b2061ab39677b02612074968f0c13f7680ddf2e04b74ca8a2461395eeb",
+      "pixelSHA256": "66ab85a4f21e887cbf0e0d691d47d807e9dcdaf6b83bd3665c5710a95aca0a43"
     },
     "watch-complete": {
       "originalCapture": "complete.png",
-      "sourceSHA256": "fa12ab1718d7fb68d7ba1efb8eb146640ea1727761b40aff7ca98a91e05ab796",
-      "outputSHA256": "ca1931e75ff8428db6700a3edb595b0725200df2796a8737de2b7ae46b2bfa9e",
-      "pixelSHA256": "675fba1eecc7785946677515b077a9e50ad742170f93f0cb44543b545ca39e10"
+      "sourceSHA256": "8c9f1dbff87796b9d59cde695bb773d8874cedbbd86bd001bb2f0d176f111b1f",
+      "outputSHA256": "9c5f887146ff144873e5384f5ca3c075c8d7323b509189e403690a50b0576500",
+      "pixelSHA256": "920cecf3db466cc740c1893f120f097f45b03730db2c379a80710287ef577766"
     }
   }
 }
