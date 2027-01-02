@@ -1332,8 +1332,8 @@
       }
     }
   ],
-  "build" : "1135",
-  "buildIdentifier" : "1G1135",
+  "build" : "1136",
+  "buildIdentifier" : "1G1136",
   "minimumOS" : "iOS 27 or later",
   "minimumWatchOS" : "watchOS 27 or later",
   "privacyPolicyURL" : "https://arcsignal.app/spectra-privacy.html",
