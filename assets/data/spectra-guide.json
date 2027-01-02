@@ -85,7 +85,12 @@
             "title" : "Choose your Scan layout"
           },
           {
-            "body" : "Swipe through up to five saved sessions. Tap a card to review it or **All sessions** to open your library. The counts follow each check’s scope. Focused checks count matching signals.\n\nTouch and hold a card to rename the session or pin it to the front. You can also pin from the session’s options. Pinning another session replaces the pin. **Repeat** takes new Bluetooth readings. **Recheck** uses saved evidence. These shortcuts appear only for eligible sessions.\n\nRelease tips come with the app. Tap the close button to dismiss a tip or turn off **Show tips in Highlights** in **Settings** → **Preferences**. Your session cards stay in place.",
+            "body" : "Open **Scan** → **Guided Walkthrough** and choose two to six stops. For a custom stop, enter a name and tap **Add**. Tap **Review Stops** when your list is ready.\n\nAt each stop, tap **Start 30-second check**. Stay still and keep Spectra open. When the Bluetooth check finishes, tap **Return to Walkthrough**. Read the recap, then tap **Mark Reviewed**.\n\nFrom **Scan**, choose **Resume Walkthrough** to continue or **View Walkthrough Recap** after reviewing every stop. **Recheck This Stop** starts a fresh check when you confirm. It replaces only that stop’s recap.\n\nLocation tagging stays off. Each check follows your saving preference. Ending the walkthrough or quitting Spectra clears the plan and recaps. Saved checks stay in **Sessions**.",
+            "id" : "walkthrough-steps",
+            "title" : "Complete a walkthrough"
+          },
+          {
+            "body" : "Swipe through up to five saved sessions. Tap one to review it or choose **All sessions** to see your full history. Counts reflect the scope of each check. Cards omit custom names, notes, locations and device names.\n\nTouch and hold a session to choose **Rename session** or **Pin to Highlights**. A pin keeps one session first among saved checks, after any tip. Use **Session options** to replace or remove the pin.\n\nOn eligible cards, **Repeat this check** takes new Bluetooth readings. **Recheck saved signals** creates a separate result from saved evidence.\n\nOn the **New in Spectra** tip, tap **Explore Highlights** to open this Guide. The tip expires 14 days after it first appears. Tap the close button to dismiss it or **Undo** to bring it back while the message is visible. To hide tips and keep saved cards, turn off **Show tips in Highlights** in **Settings** → **Preferences**.\n\nWith VoiceOver, focus the **Highlight** page indicator below the cards and swipe up or down to change cards.",
             "id" : "highlights",
             "title" : "Highlights on Scan"
           },
@@ -254,7 +259,7 @@
         ],
         "steps" : [
           "Choose a 30-second radio **Quick Check**, a self-paced **Area Sweep** with an extendable 30-minute limit, or **Monitor** to watch one area.",
-          "Choose measurements; Quick Check records every supported category. Filter completed results by recorded measurement or search names, or use a focused Bluetooth check. Keep Spectra visible while scanning.",
+          "Choose your measurements and keep Spectra visible while scanning. Quick Check can recognize several categories when Bluetooth is selected. Filter completed results by measurement or search by name.",
           "Review what stood out, then open **Coverage** to see what was—and was not—measured."
         ],
         "symbol" : "point.3.connected.trianglepath.dotted",
@@ -1332,8 +1337,8 @@
       }
     }
   ],
-  "build" : "1136",
-  "buildIdentifier" : "1G1136",
+  "build" : "1137",
+  "buildIdentifier" : "1G1137",
   "minimumOS" : "iOS 27 or later",
   "minimumWatchOS" : "watchOS 27 or later",
   "privacyPolicyURL" : "https://arcsignal.app/spectra-privacy.html",

@@ -7,8 +7,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://arcsignal.app/guide.html">
-  <link rel="stylesheet" href="assets/css/site.css?v=6360e0369524">
-  <link rel="stylesheet" href="assets/css/guide.css?v=2478424f3e90">
+  <link rel="stylesheet" href="assets/css/site.css?v=d9dca7712475">
+  <link rel="stylesheet" href="assets/css/guide.css?v=5c8e5cfbc12b">
   <link rel="icon" href="assets/images/spectra-icon.png" type="image/png">
 </head><body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -30,7 +30,7 @@
   <main id="main" tabindex="-1" class="shell guide-page">
     <div class="guide-intro"><p class="eyebrow">Spectra / Guide</p><h1>Understand what<br>you’re <em>seeing.</em></h1>
     <p class="lead">Choose a topic for practical steps, clear explanations, and the limits that matter.</p>
-    <p class="caption">Guide for version 1.6.0 · Build 1G1136 · Also available offline in the app.</p>
+    <p class="caption">Guide for version 1.6.0 · Build 1G1137 · Also available offline in the app.</p>
     <p class="caption">This Guide covers the 1.6.0 release candidate. The public App Store version is 1.5.0. Some screens and options described here are not yet in that version.</p>
     <p class="caption">iPhone · iOS 27 or later</p>
     <p class="caption">Optional Experimental Watch companion · watchOS 27 or later · Paired iPhone required</p></div>
@@ -85,11 +85,22 @@
 In both layouts, <b class="ui-label">Guided Walkthrough</b> follows <b class="ui-label">Quick Check</b>. The next card groups <b class="ui-label">Area Sweep</b>, <b class="ui-label">Monitor This Area</b>, <b class="ui-label">Smart Glasses</b> and <b class="ui-label">Watches &amp; Wearables</b>. The two columns can switch to a single column with larger text or less space.
 
 Both layouts offer the same checks, measurement choices and access requirements. For a short comparison, open <b class="ui-label">Which check should I use?</b> in <b class="ui-label">Guide</b>. Travel guidance remains in <b class="ui-label">Guide</b>.</p></section>
-<section><h3>Highlights on Scan</h3><p>Swipe through up to five saved sessions. Tap a card to review it or <b class="ui-label">All sessions</b> to open your library. The counts follow each check’s scope. Focused checks count matching signals.
+<section><h3>Complete a walkthrough</h3><p>Open <b class="ui-label">Scan</b> → <b class="ui-label">Guided Walkthrough</b> and choose two to six stops. For a custom stop, enter a name and tap <b class="ui-label">Add</b>. Tap <b class="ui-label">Review Stops</b> when your list is ready.
 
-Touch and hold a card to rename the session or pin it to the front. You can also pin from the session’s options. Pinning another session replaces the pin. <b class="ui-label">Repeat</b> takes new Bluetooth readings. <b class="ui-label">Recheck</b> uses saved evidence. These shortcuts appear only for eligible sessions.
+At each stop, tap <b class="ui-label">Start 30-second check</b>. Stay still and keep Spectra open. When the Bluetooth check finishes, tap <b class="ui-label">Return to Walkthrough</b>. Read the recap, then tap <b class="ui-label">Mark Reviewed</b>.
 
-Release tips come with the app. Tap the close button to dismiss a tip or turn off <b class="ui-label">Show tips in Highlights</b> in <b class="ui-label">Settings</b> → <b class="ui-label">Preferences</b>. Your session cards stay in place.</p></section>
+From <b class="ui-label">Scan</b>, choose <b class="ui-label">Resume Walkthrough</b> to continue or <b class="ui-label">View Walkthrough Recap</b> after reviewing every stop. <b class="ui-label">Recheck This Stop</b> starts a fresh check when you confirm. It replaces only that stop’s recap.
+
+Location tagging stays off. Each check follows your saving preference. Ending the walkthrough or quitting Spectra clears the plan and recaps. Saved checks stay in <b class="ui-label">Sessions</b>.</p></section>
+<section><h3>Highlights on Scan</h3><p>Swipe through up to five saved sessions. Tap one to review it or choose <b class="ui-label">All sessions</b> to see your full history. Counts reflect the scope of each check. Cards omit custom names, notes, locations and device names.
+
+Touch and hold a session to choose <b class="ui-label">Rename session</b> or <b class="ui-label">Pin to Highlights</b>. A pin keeps one session first among saved checks, after any tip. Use <b class="ui-label">Session options</b> to replace or remove the pin.
+
+On eligible cards, <b class="ui-label">Repeat this check</b> takes new Bluetooth readings. <b class="ui-label">Recheck saved signals</b> creates a separate result from saved evidence.
+
+On the <b class="ui-label">New in Spectra</b> tip, tap <b class="ui-label">Explore Highlights</b> to open this Guide. The tip expires 14 days after it first appears. Tap the close button to dismiss it or <b class="ui-label">Undo</b> to bring it back while the message is visible. To hide tips and keep saved cards, turn off <b class="ui-label">Show tips in Highlights</b> in <b class="ui-label">Settings</b> → <b class="ui-label">Preferences</b>.
+
+With VoiceOver, focus the <b class="ui-label">Highlight</b> page indicator below the cards and swipe up or down to change cards.</p></section>
 <section><h3>An optional touch when a check ends</h3><p>In Spectra’s iPhone <b class="ui-label">Settings</b> → <b class="ui-label">Preferences</b>, turn on <b class="ui-label">Completion haptic</b> for a short touch when an iPhone check ends. It is off by default and separate from the Watch’s setting. iOS may suppress feedback or the device may not support it. Feedback does not confirm that the session was saved, that coverage was complete, or that an area is safe. Read the completed results and saved status.</p></section>
         <details><summary>Technical detail</summary><section><h3>Why does Wi-Fi name ask for Location?</h3><p>Showing an optional Wi-Fi name uses Apple’s Access Wi-Fi Information rules, including Precise Location While Using the App when required. This is not needed for Bluetooth, magnetic exploration, or Bonjour browsing. The Wi-Fi-name action does not request geographic coordinates or save the name. <b class="ui-label">Tag location</b> is a separate, per-check request for coordinates; granting permission alone does not enable it. iOS may withhold a Wi-Fi name even when local discovery can operate.</p></section>
 <section><h3>When can a location tag be saved?</h3><p>Spectra accepts a fix at most ten seconds old and waits up to twelve seconds from collection start. A fix must report estimated horizontal accuracy of 5 km or better. Approximate permission can produce a broad region, and indoor reception may yield no usable fix. These are freshness and quality bounds, not a guarantee of accuracy. No automatic address lookup is performed. If no fix qualifies, the check continues without a tag. Starting another check never reuses a prior session’s position as its own.</p></section>
@@ -114,7 +125,7 @@ Release tips come with the app. Tap the close button to dismiss a tip or turn of
 <article id="detection" class="guide-topic">
         <h2>How detection works</h2><p class="guide-takeaway">Spectra helps you investigate nearby signals. A signal is a clue—not proof of a hidden device.</p>
         <aside class="guide-important"><strong>Important to know</strong><p>An observation does not prove that a device is recording or malicious. A quiet check cannot prove that a space is clear.</p></aside>
-        <section><h3>What to try</h3><ol><li>Choose a 30-second radio <b class="ui-label">Quick Check</b>, a self-paced <b class="ui-label">Area Sweep</b> with an extendable 30-minute limit, or <b class="ui-label">Monitor</b> to watch one area.</li><li>Choose measurements; Quick Check records every supported category. Filter completed results by recorded measurement or search names, or use a focused Bluetooth check. Keep Spectra visible while scanning.</li><li>Review what stood out, then open <b class="ui-label">Coverage</b> to see what was—and was not—measured.</li></ol></section>
+        <section><h3>What to try</h3><ol><li>Choose a 30-second radio <b class="ui-label">Quick Check</b>, a self-paced <b class="ui-label">Area Sweep</b> with an extendable 30-minute limit, or <b class="ui-label">Monitor</b> to watch one area.</li><li>Choose your measurements and keep Spectra visible while scanning. Quick Check can recognize several categories when Bluetooth is selected. Filter completed results by measurement or search by name.</li><li>Review what stood out, then open <b class="ui-label">Coverage</b> to see what was—and was not—measured.</li></ol></section>
         <section><h3>Observe without connecting</h3><p>Spectra reads broadcasts, advertised network services, and iPhone sensor measurements. It does not pair with or open sessions to discovered devices.</p></section>
 <section><h3>Built to keep getting better</h3><p>We regularly improve Spectra’s device catalog and detection engine to help you make better sense of nearby signals. These improvements are included in app updates at no additional charge. Install updates through the App Store; there is no separate catalog download or subscription. Newer recognition can also help you revisit eligible saved sessions with <b class="ui-label">Recheck session</b>, without changing the original. An update does not guarantee a match or make every device detectable.</p></section>
 <section><h3>Put clues together</h3><p>A supported name can be more useful when other advertised clues agree. Spectra can combine a transmitted Bluetooth name with company data or offered services from the same broadcast, or read model fields in a supported local-network service. These offline checks can suggest a <b class="ui-label">Possible</b> family or model while keeping the evidence and uncertainty visible. Open the clue breakdown when available to see which recorded details support a suggestion.</p></section>

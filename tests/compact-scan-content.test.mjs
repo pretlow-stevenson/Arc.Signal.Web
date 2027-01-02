@@ -65,7 +65,8 @@ test('Illustrated and Compact share the walkthrough and four checks below Quick 
   assert.match(support,/<strong>Guided Walkthrough<\/strong> just below <strong>Quick Check<\/strong>/);
   assert.match(support,/Bluetooth for 30 seconds and shows possible matches first/);
   for (const page of ['index.html','spectra.html']) {
-    assert.match(await text(page),/alt="[^"]*Quick Check[^"]*Guided Walkthrough[^"]*grid/);
+    const home=await text(page);
+    assert.match(home,/aria-describedby="scan-preview"><img [^>]*alt="[^"]*Quick Check[^"]*Guided Walkthrough[^"]*grid[^"]*New in Spectra[^"]*Highlights[^"]*"[^>]*id="scan-preview"/);
   }
   assert.match(support,/<strong>Settings → Preferences → Scan layout<\/strong>/);
   assert.match(support,/<strong>Illustrated<\/strong> is the default for fresh installs/);
@@ -77,6 +78,14 @@ test('Illustrated and Compact share the walkthrough and four checks below Quick 
   assert.equal(publication.documentationVersion,guide.appVersion);
   assert.equal(publication.documentationBuild,guide.build);
   assert.match(publication.nativeSourceCommit,/^[a-f0-9]{40}$/);
+});
+
+test('the Scan preview reserves a separate caption row below the entire screenshot on desktop and mobile',async()=>{
+  const css=await text('assets/css/site.css');
+  assert.match(css,/\.product-card-visual \{[^}]*grid-template-rows: 1fr auto;/);
+  assert.doesNotMatch(css,/\.product-card-visual \{[^}]*\b(?:height|max-height):/);
+  assert.doesNotMatch(css,/\.visual-caption \{[^}]*position: absolute/);
+  assert.match(css,/@media \(max-width: 760px\)[^@]*\.product-card-visual img \{[^}]*width: min\(\d+px, \d+%\)/);
 });
 
 test('Highlights opens saved sessions on Scan and the check comparison stays in Guide',async()=>{
@@ -95,16 +104,35 @@ test('Highlights opens saved sessions on Scan and the check comparison stays in 
   for (const body of [highlights,gettingStarted,sessions,product]) {
     assert.match(body,/up to five saved sessions/i);
     assert.match(body,/Touch and hold/i);
-    assert.match(body,/pin [^.]{1,32}to the front/i);
+    if (body === highlights) {
+      assert.match(body,/\*\*Pin to Highlights\*\*/);
+      assert.match(body,/first among saved checks, after any tip/);
+    } else {
+      assert.match(body,/pin [^.]{1,32}to the front/i);
+    }
   }
   for (const body of [gettingStarted,product]) assert.match(body,/guide\.html#choosingCheck">Which check should I use\?/);
-  assert.ok(highlights.includes('**All sessions**'));
+  for (const name of ['All sessions','New in Spectra','Explore Highlights','Undo','Recheck saved signals']) {
+    assert.ok(highlights.includes(`**${name}**`),name);
+  }
+  assert.match(highlights,/14 days/);
+  for (const body of [highlights,gettingStarted]) assert.match(body,/VoiceOver[^.]*page indicator/);
+  const findings=await text('help/findings.html');
+  for (const name of ['Why this appeared','Explore the clues','Why this matched']) {
+    assert.ok(findings.includes(`<strong>${name}</strong>`),name);
+  }
   assert.ok(sessions.includes('<strong>All sessions</strong>'));
   for (const action of ['Pin to Highlights','Replace pinned session','Unpin from Highlights',
     'Repeat this check','Recheck saved signals']) {
     assert.ok(sessions.includes(`<strong>${action}</strong>`),action);
   }
   assert.ok(gettingStarted.includes('<strong>Explore Highlights</strong>'));
+  assert.match(gettingStarted,/pin a session[^.]*<strong>Action haptics<\/strong>/);
+  assert.match(gettingStarted,/14 days after it first appears[^<]*\. Tap [^.]*<strong>Undo<\/strong>/);
+  assert.ok(product.includes('href="help/getting-started.html#highlights"'));
+  assert.ok(product.includes('href="help/sessions.html#session-highlights"'));
+  assert.ok(product.includes('href="help/sessions.html#repeat-or-recheck"'));
+  assert.match(sessions,/<strong>Recheck saved signals<\/strong>, then <strong>Recheck session<\/strong>[^<]*No new measurements are taken/);
   assert.match(privacy,/reads saved evidence locally to prepare Highlights/);
   assert.match(privacy,/Custom session names, notes, locations and individual device names stay off the cards/);
   assert.match(privacy,/Update tips come with the app/);
@@ -166,7 +194,16 @@ test('walkthrough, PDF handoff and iPhone lock stay scoped to their documented w
   const start=await text('help/getting-started.html');
   const product=await text('spectra.html');
   const sessions=await text('help/sessions.html');
-  assert.ok(start.includes('Compare checks and walkthroughs.'));
+  const comparison=article('choosingCheck');
+  assert.ok(start.includes(`href="/guide.html#${comparison.id}">${comparison.title}</a>`));
+  assert.doesNotMatch(start,/Look for “Compare checks and walkthroughs/);
+  assert.ok(product.includes('href="help/getting-started.html#guided-walkthrough"'));
+  for (const action of ['Review Stops','Start 30-second check','Return to Walkthrough','Mark Reviewed',
+    'Resume Walkthrough','View Walkthrough Recap','Recheck This Stop']) {
+    assert.ok(start.includes(`<strong>${action}</strong>`),action);
+    assert.ok(section('setup','walkthrough-steps').includes(`**${action}**`),action);
+  }
+  assert.ok(sessions.includes('href="/help/getting-started.html#guided-walkthrough"'));
   for (const body of [section('choosingCheck','walkthrough'),start,product]) {
     assert.match(body,/two to six stops/);
     assert.match(body,/30-second Bluetooth Quick Check/);

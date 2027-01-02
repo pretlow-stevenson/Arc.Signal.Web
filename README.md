@@ -16,18 +16,20 @@ this is not access control. Keep it crawlable so search engines can read that di
 
 ## Development
 
-### Spectra 1.6.0 · Build 1136 · Private website preview
+### Spectra 1.6.0 · Build 1137 · Private website preview
 
 The [publication record](content/guide-publication.json) identifies the public
 App Store version as 1.5.0 (1F1125). The deployed website may still be older.
 Keep this preview off the publishing branch until the owner authorizes
 publication and the matching release is verified in the App Store.
 
-On Scan, Highlights offers shortcuts to up to five saved sessions. The help
-pages explain how to pin one session, reopen it and use the available repeat
-and recheck actions. The blue **New in Spectra** tip opens the offline Guide.
-The check comparison remains in the Guide. Keep the approved Contour Field banner in its separate
-App Store header slot.
+On Scan, Highlights shows up to five saved sessions. The product page and
+help explain the blue **New in Spectra** tip, how to pin a session, and
+when a recheck uses saved evidence. The quick comparison stays brief.
+Search the Guide for **Return to Walkthrough** to find the steps for a
+multi-stop check. **Recheck This Stop** starts a new Bluetooth check.
+
+Keep the approved Contour Field banner in its separate App Store header slot.
 
 The 14 native Guide topics and website help now cover the six scan animations,
 Reduce Motion, the With notes filter, finding selection for analysis, and which
@@ -35,14 +37,14 @@ network services appear in a shared prompt. Personal finding notes stay out of
 text search. A pin can narrow a list without including the pin in a prompt.
 
 The [screenshot review](docs/screenshot-content-review.json) binds the Guide to
-the phone and Watch capture manifests. The default iPhone capture identity is version 1.6.0 / 1G1136 / 1136,
-captured from reviewed source `cd07518995f1eaa1961f4045294f0e97d76f9232`.
+the phone and Watch capture manifests. The default iPhone capture identity is version 1.6.0 / 1G1137 / 1137,
+captured from reviewed source `3a4c388393e74d68ec7a2631148f48c2c03d01c4`.
 The four 1320 × 2868 dark screens show Illustrated Scan, Smart Glasses, magnetic
 Area Sweep and Monitor. The last three use disclosed examples. Magnetic meter
 help uses the same example as the product page.
 
 Both 416 × 496 Watch screens come from the 46 mm Series 10 simulator running
-1G1136. Start Sweep is the normal launch screen. The completion example shows
+1G1137. Start Sweep is the normal launch screen. The completion example shows
 **Processed on iPhone**. Check **Added to Sessions** on the phone to confirm
 that the result is available. All six WebP files preserve native screenshot
 pixels. Examples do not establish radio coverage or paired-device delivery.
@@ -76,7 +78,7 @@ pixel of `App/Spectra/Assets.xcassets/AppIconClassic.appiconset/AppIcon-1024.png
 Use `cwebp -lossless -exact -q 100 -m 6 -metadata icc` for this asset.
 
 For the approved release only, verify the exact public app and build first.
-If this exact build ships, set `status` to `released`, `publicVersion` to `1.6.0`, `publicBuild` to `1136`,
+If this exact build ships, set `status` to `released`, `publicVersion` to `1.6.0`, `publicBuild` to `1137`,
 and both `holds.manualRelease` and `holds.websitePublication` to `false` in
 `content/guide-publication.json`. Run `npm run guide && npm run support && npm run build`.
 Inspect the labels on the home, product, privacy, Guide and support pages.

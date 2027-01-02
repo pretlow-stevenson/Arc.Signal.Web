@@ -106,6 +106,9 @@ test('support styles retain complete narrow-screen identity and exact cache fing
   assert.match(guideStyle, /\.guide-contents a \{[^}]*min-width: 0; overflow-wrap: anywhere;/);
   assert.match(guideStyle, /\.guide-layout \{ grid-template-columns: minmax\(0, 1fr\); gap: 2rem; \}/);
   assert.match(guideStyle, /\.guide-intro \.eyebrow \{ overflow-wrap: anywhere; \}/);
+  assert.match(guideStyle, /\.guide-articles article\.guide-topic section > p \{ white-space: pre-line; \}/);
+  assert.match(guideStyle, /\.support-article h2 \{[^}]*scroll-margin-top: 7rem;/);
+  assert.match(guideStyle, /@media \(max-width: 760px\)[\s\S]*?\.support-article h2 \{ scroll-margin-top: 1rem; \}/);
   for (const path of ['assets/css/site.css', 'assets/css/guide.css']) {
     const hash = createHash('sha256').update(await readFile(join(root, path))).digest('hex').slice(0, 12);
     for (const file of [...supportDocuments, 'guide.html']) {
