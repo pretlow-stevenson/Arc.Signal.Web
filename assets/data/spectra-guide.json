@@ -70,7 +70,7 @@
             "title" : "Choose a scan animation"
           },
           {
-            "body" : "Turn on **Action haptics** in **Settings** for light feedback when you mark a moment, pin a finding, save or finish a comparison with your accessory. Spectra skips taps that could disturb magnetic readings. The completion haptic is a separate option.",
+            "body" : "Turn on **Action haptics** in **Settings** for light feedback when you mark a moment, pin a finding or a session, save or finish a comparison with your accessory. Spectra skips taps that could disturb magnetic readings. The completion haptic is a separate option.",
             "id" : "action-feedback",
             "title" : "Feel a tap for actions"
           },
@@ -80,9 +80,14 @@
             "title" : "Choose an app icon"
           },
           {
-            "body" : "Open **Settings** → **Preferences** → **Scan layout**. Choose **Compact** for a smaller **Quick Check** card or **Illustrated** for a larger card with artwork. Illustrated is the default. Your choice stays on this iPhone across launches. **Reset Spectra** restores Illustrated.\n\nIn both layouts, **Guided Walkthrough** follows **Quick Check**. The next card groups **Area Sweep**, **Monitor This Area**, **Smart Glasses** and **Watches & Wearables**. The two columns can switch to a single column with larger text or less space.\n\nBoth layouts offer the same checks, measurement choices and access requirements. Tap **Which check should I use?** below the card for a short comparison. Travel guidance remains in **Guide**.",
+            "body" : "Open **Settings** → **Preferences** → **Scan layout**. Choose **Compact** for a smaller **Quick Check** card or **Illustrated** for a larger card with artwork. Illustrated is the default. Your choice stays on this iPhone across launches. **Reset Spectra** restores Illustrated.\n\nIn both layouts, **Guided Walkthrough** follows **Quick Check**. The next card groups **Area Sweep**, **Monitor This Area**, **Smart Glasses** and **Watches & Wearables**. The two columns can switch to a single column with larger text or less space.\n\nBoth layouts offer the same checks, measurement choices and access requirements. For a short comparison, open **Which check should I use?** in **Guide**. Travel guidance remains in **Guide**.",
             "id" : "compact-scan",
             "title" : "Choose your Scan layout"
+          },
+          {
+            "body" : "Swipe through up to five saved sessions. Tap a card to review it or **All sessions** to open your library. The counts follow each check’s scope. Focused checks count matching signals.\n\nTouch and hold a card to rename the session or pin it to the front. You can also pin from the session’s options. Pinning another session replaces the pin. **Repeat** takes new Bluetooth readings. **Recheck** uses saved evidence. These shortcuts appear only for eligible sessions.\n\nRelease tips come with the app. Tap the close button to dismiss a tip or turn off **Show tips in Highlights** in **Settings** → **Preferences**. Your session cards stay in place.",
+            "id" : "highlights",
+            "title" : "Highlights on Scan"
           },
           {
             "body" : "In Spectra’s iPhone **Settings** → **Preferences**, turn on **Completion haptic** for a short touch when an iPhone check ends. It is off by default and separate from the Watch’s setting. iOS may suppress feedback or the device may not support it. Feedback does not confirm that the session was saved, that coverage was complete, or that an area is safe. Read the completed results and saved status.",
@@ -1327,8 +1332,8 @@
       }
     }
   ],
-  "build" : "1134",
-  "buildIdentifier" : "1G1134",
+  "build" : "1135",
+  "buildIdentifier" : "1G1135",
   "minimumOS" : "iOS 27 or later",
   "minimumWatchOS" : "watchOS 27 or later",
   "privacyPolicyURL" : "https://arcsignal.app/spectra-privacy.html",

@@ -53,7 +53,7 @@ test('Illustrated and Compact share the walkthrough and four checks below Quick 
   for(const phrase of ['**Settings** → **Preferences** → **Scan layout**','**Compact**','**Illustrated**',
     'Illustrated is the default','**Guided Walkthrough** follows **Quick Check**',
     'same checks, measurement choices and access requirements',
-    'across launches','**Reset Spectra** restores Illustrated','**Which check should I use?**']){
+    'across launches','**Reset Spectra** restores Illustrated','**Which check should I use?** in **Guide**']){
     assert.ok(compact.includes(phrase),phrase);
   }
   const support=await text('help/getting-started.html');
@@ -77,6 +77,37 @@ test('Illustrated and Compact share the walkthrough and four checks below Quick 
   assert.equal(publication.documentationVersion,guide.appVersion);
   assert.equal(publication.documentationBuild,guide.build);
   assert.match(publication.nativeSourceCommit,/^[a-f0-9]{40}$/);
+});
+
+test('Highlights opens saved sessions on Scan and the check comparison stays in Guide',async()=>{
+  const highlights=setup.sections.find(s=>s.id==='highlights').body;
+  const layout=setup.sections.find(s=>s.id==='compact-scan').body;
+  const gettingStarted=await text('help/getting-started.html');
+  const sessions=await text('help/sessions.html');
+  const product=await text('spectra.html');
+  const privacy=await text('spectra-privacy.html');
+  for (const body of [highlights,gettingStarted,product,privacy]) {
+    assert.ok(body.includes('Show tips in Highlights'));
+  }
+  for (const body of [layout,gettingStarted,product]) {
+    assert.doesNotMatch(body,/Which check should I use\?[^.]{0,40}below the (?:four checks|card)/i);
+  }
+  for (const body of [highlights,gettingStarted,sessions,product]) {
+    assert.match(body,/up to five saved sessions/i);
+    assert.match(body,/Touch and hold/i);
+    assert.match(body,/pin [^.]{1,32}to the front/i);
+  }
+  for (const body of [gettingStarted,product]) assert.match(body,/guide\.html#choosingCheck">Which check should I use\?/);
+  assert.ok(highlights.includes('**All sessions**'));
+  assert.ok(sessions.includes('<strong>All sessions</strong>'));
+  for (const action of ['Pin to Highlights','Replace pinned session','Unpin from Highlights',
+    'Repeat this check','Recheck saved signals']) {
+    assert.ok(sessions.includes(`<strong>${action}</strong>`),action);
+  }
+  assert.ok(gettingStarted.includes('<strong>Explore Highlights</strong>'));
+  assert.match(privacy,/reads saved evidence locally to prepare Highlights/);
+  assert.match(privacy,/Custom session names, notes, locations and individual device names stay off the cards/);
+  assert.match(privacy,/Update tips come with the app/);
 });
 
 test('Library, comparison eligibility and preset privacy are explicit',async()=>{
